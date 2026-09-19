@@ -1,0 +1,1 @@
+import{n as c,t as i}from"./pixel-sprites.CKvKehrK.js";var d=window.matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll(".page-head__icon").forEach(e=>{const r=i.find(a=>a.section===e.dataset.sprite),t=Number(e.dataset.scale);!r||!t||new c(e,{sprite:r,reduced:d,scale:t})});

@@ -39,13 +39,63 @@ const externalLinks = {
 };
 
 export default defineConfig({
+  // === SEO & SITE CONFIGURATION ===
   site: "https://akshatt.in",
-  prefetch: true,
+  trailingSlash: "ignore",
+  compressHTML: true,
+
+  // === PREFETCH & PERFORMANCE ===
+  prefetch: {
+    prefetchAll: true,
+  },
+
+  // === REDIRECTS ===
   redirects: {
     "/reading": "/writing",
     "/work": "/build",
   },
+
+  // === BUILD & OUTPUT ===
+  output: "static",
+  build: {
+    // Optimize for production builds
+    format: "directory",
+    inlineStylesheets: "auto",
+  },
+
+  // === VITE CONFIG FOR OPTIMIZATION ===
+  vite: {
+    build: {
+      // Use default minifier (esbuild) instead of terser
+      minify: "esbuild",
+      // CSS optimization
+      cssCodeSplit: true,
+      // Source maps disabled in production for better performance
+      sourcemap: false,
+    },
+    // Image optimization configuration
+    ssr: {
+      external: ["sharp"],
+    },
+  },
+
+  // === MARKDOWN CONFIGURATION ===
   markdown: {
     processor: satteri({ hastPlugins: [externalLinks] }),
+    // Syntax highlighting configuration
+    syntaxHighlight: "shiki",
+    shikiConfig: {
+      theme: "github-dark",
+      wrap: true,
+    },
+    // Optimize markdown rendering
+    remarkPlugins: [],
+    rehypePlugins: [],
   },
+
+  // === INTEGRATIONS & PERFORMANCE ===
+  integrations: [
+    // Note: Add integrations here as needed (image optimization, etc.)
+  ],
+
 });
