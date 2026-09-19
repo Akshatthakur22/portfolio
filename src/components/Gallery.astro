@@ -1,13 +1,21 @@
 ---
 import type { Photo } from "../data/site";
-
 interface Props {
   photos: readonly Photo[];
 }
-
 const { photos } = Astro.props;
----
 
+// Generate responsive image srcset
+const generateSrcset = (src: string) => {
+  return `${src}?w=480 480w, ${src}?w=768 768w, ${src}?w=1024 1024w, ${src}?w=1536 1536w`;
+};
+
+// Generate WebP srcset
+const generateWebpSrcset = (src: string) => {
+  const webpSrc = src.replace(/\.(jpg|jpeg|png)$/i, ".webp");
+  return `${webpSrc}?w=480 480w, ${webpSrc}?w=768 768w, ${webpSrc}?w=1024 1024w, ${webpSrc}?w=1536 1536w`;
+};
+---
 <div class="photo-grid">
   {photos.map((photo, index) => (
     <button
@@ -18,18 +26,29 @@ const { photos } = Astro.props;
       data-photo-alt={photo.alt}
       aria-label={`Open photograph: ${photo.alt}`}
     >
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        loading={index < 2 ? "eager" : "lazy"}
-        decoding="async"
-      />
+      <picture>
+        <!-- WebP format for modern browsers -->
+        <source
+          srcset={generateWebpSrcset(photo.src)}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw"
+          type="image/webp"
+        />
+        <!-- Fallback to original format -->
+        <img
+          src={photo.src}
+          srcset={generateSrcset(photo.src)}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw"
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading={index < 2 ? "eager" : "lazy"}
+          decoding="async"
+          fetchpriority={index < 2 ? "high" : "auto"}
+        />
+      </picture>
     </button>
   ))}
 </div>
-
 <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-dialog-caption">
   <div class="photo-dialog__panel">
     <div class="photo-dialog__bar">
@@ -43,7 +62,6 @@ const { photos } = Astro.props;
     </div>
   </div>
 </dialog>
-
 <style>
   .photo-grid {
     display: grid;
@@ -51,7 +69,6 @@ const { photos } = Astro.props;
     gap: 0.5rem;
     padding-bottom: clamp(1rem, 2vw, 1.5rem);
   }
-
   /* Alternating rows of two wide tiles and three narrow ones. */
   .photo-tile {
     grid-column: span 2;
@@ -63,12 +80,10 @@ const { photos } = Astro.props;
     background: var(--rule);
     cursor: zoom-in;
   }
-
   .photo-tile:nth-child(5n + 1),
   .photo-tile:nth-child(5n + 2) {
     grid-column: span 3;
   }
-
   .photo-tile img {
     width: 100%;
     height: 100%;
@@ -76,7 +91,6 @@ const { photos } = Astro.props;
     filter: saturate(0.85);
     transition: filter 220ms var(--ease), transform 320ms var(--ease);
   }
-
   .photo-dialog {
     width: min(94vw, 76rem);
     max-width: none;
@@ -91,18 +105,15 @@ const { photos } = Astro.props;
     color: var(--ink);
     box-shadow: 0 2rem 6rem rgba(20, 18, 14, 0.28);
   }
-
   .photo-dialog::backdrop {
     background: rgba(24, 22, 18, 0.62);
     backdrop-filter: blur(3px);
   }
-
   .photo-dialog__panel {
     display: grid;
     height: 100%;
     grid-template-rows: auto minmax(0, 1fr);
   }
-
   .photo-dialog__bar {
     display: flex;
     align-items: center;
@@ -111,14 +122,12 @@ const { photos } = Astro.props;
     border-bottom: 1px solid var(--rule);
     padding: 0.7rem 0.7rem 0.7rem 1.1rem;
   }
-
   .photo-dialog__bar p {
     margin: 0;
     color: var(--muted);
     font-size: 0.82rem;
     line-height: 1.4;
   }
-
   .photo-dialog__close {
     flex: none;
     border: 1px solid var(--rule);
@@ -131,12 +140,10 @@ const { photos } = Astro.props;
     cursor: pointer;
     transition: border-color 130ms ease, color 130ms ease;
   }
-
   .photo-dialog__close:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
-
   .photo-dialog__image {
     position: relative;
     min-width: 0;
@@ -144,7 +151,6 @@ const { photos } = Astro.props;
     overflow: hidden;
     padding: 0.9rem;
   }
-
   .photo-dialog__image img {
     position: absolute;
     inset: 0.9rem;
@@ -155,32 +161,27 @@ const { photos } = Astro.props;
     object-fit: contain;
     border-radius: 4px;
   }
-
   @media (hover: hover) and (pointer: fine) {
     .photo-tile:hover img {
       filter: saturate(1);
       transform: scale(1.02);
     }
   }
-
   @media (max-width: 780px) {
     .photo-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.4rem;
     }
-
     .photo-tile,
     .photo-tile:nth-child(5n + 1),
     .photo-tile:nth-child(5n + 2) {
       grid-column: span 1;
     }
-
     .photo-dialog {
       width: calc(100vw - 1rem);
       height: calc(100vh - 1rem);
       height: calc(100dvh - 1rem);
     }
-
     .photo-dialog__bar p {
       min-width: 0;
       overflow-wrap: anywhere;
@@ -189,25 +190,24 @@ const { photos } = Astro.props;
     }
   }
 </style>
-
 <script>
   const dialog = document.querySelector<HTMLDialogElement>("#photo-dialog");
   const image = document.querySelector<HTMLImageElement>("#photo-dialog-image");
   const caption = document.querySelector<HTMLElement>("#photo-dialog-caption");
   const close = document.querySelector<HTMLButtonElement>("#photo-dialog-close");
-
   document.querySelectorAll<HTMLButtonElement>("[data-photo-src]").forEach((button) => {
     button.addEventListener("click", () => {
       if (!dialog || !image || !caption) return;
+      const webpSrc = button.dataset.photoSrc?.replace(/\.(jpg|jpeg|png)$/i, ".webp") || "";
+      // Try loading WebP first, fallback to original
+      image.srcset = `${webpSrc} 1x, ${button.dataset.photoSrc} 1x`;
       image.src = button.dataset.photoSrc ?? "";
       image.alt = button.dataset.photoAlt ?? "Community photograph";
       caption.textContent = button.dataset.photoAlt ?? "";
       dialog.showModal();
     });
   });
-
   close?.addEventListener("click", () => dialog?.close());
-
   // Click the backdrop (anything outside the panel) to dismiss.
   dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();

@@ -65,12 +65,12 @@ const allNavigation: readonly SiteLink[] = [
 export const navigation: readonly SiteLink[] = allNavigation;
 
 export const profileLinks: readonly SiteLink[] = [
-  { label: "GitHub", href: "https://github.com/Akshatthakur22", preview: "/images/previews/github.png" },
-  { label: "X (Twitter)", href: "https://x.com/akshatt66612958", preview: "/images/previews/x.png" },
+  { label: "GitHub", href: "https://github.com/Akshatthakur22", preview: "/images/previews/github.jpg" },
+  { label: "X (Twitter)", href: "https://x.com/akshatt66612958", preview: "/images/previews/x.jpg" },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/akshatthakur22/",
-    preview: "/images/previews/linkedin.png",
+    preview: "/images/previews/linkedin.jpg",
   },
   { label: "Email", href: "mailto:akshatthakur22@gmail.com" },
 ];
@@ -125,43 +125,43 @@ export const lifeSections: readonly LifeSection[] = [
  */
 export const photos: readonly Photo[] = [
   {
-    src: "/images/1.png",
+    src: "/images/1.jpg",
     alt: "Akshat presenting research from the podium at the ICSEE 2024 conference",
     width: 1536,
     height: 1024,
   },
   {
-    src: "/images/14.png",
+    src: "/images/14.jpg",
     alt: "Live demo and pitch of focal.ai on the projector screen for hackathon judges",
     width: 1280,
     height: 960,
   },
   {
-    src: "/images/3.png",
+    src: "/images/3.jpg",
     alt: "A packed auditorium of student builders and developers attending a tech conference",
     width: 2226,
     height: 1670,
   },
   {
-    src: "/images/11.png",
+    src: "/images/11.jpg",
     alt: "Hackathon team huddled around a screen debugging and reviewing code",
     width: 1600,
     height: 1059,
   },
   {
-    src: "/images/10.png",
+    src: "/images/10.jpg",
     alt: "HackWave computer lab with teams coding and mentors reviewing projects",
     width: 2226,
     height: 1670,
   },
   {
-    src: "/images/13.png",
+    src: "/images/13.jpg",
     alt: "Hackathon teammates seated at the workbench with laptops open",
     width: 1600,
     height: 1059,
   },
   {
-    src: "/images/2.png",
+    src: "/images/2.jpg",
     alt: "Team 7 hackathon crew collaborating with workstations and laptops",
     width: 2226,
     height: 1670,
@@ -173,43 +173,43 @@ export const photos: readonly Photo[] = [
     height: 864,
   },
   {
-    src: "/images/12.png",
+    src: "/images/12.jpg",
     alt: "Brainstorming and sketching architecture on paper during a hackathon sprint",
     width: 1600,
     height: 1059,
   },
   {
-    src: "/images/4.png",
+    src: "/images/4.jpg",
     alt: "Organizers and participants gathered at the Shardeum Proof of Community lab meetup",
     width: 919,
     height: 683,
   },
   {
-    src: "/images/15.png",
+    src: "/images/15.jpg",
     alt: "Late-night coffee break with hackathon teammates taking a breather",
     width: 1279,
     height: 847,
   },
   {
-    src: "/images/6.png",
+    src: "/images/6.jpg",
     alt: "Akshat outdoors under warm cafe patio lights during an evening meetup",
     width: 3024,
     height: 4032,
   },
   {
-    src: "/images/7.png",
+    src: "/images/7.jpg",
     alt: "Akshat beside lush greenery and an arched mirror in the courtyard",
     width: 3120,
     height: 4160,
   },
   {
-    src: "/images/8.png",
+    src: "/images/8.jpg",
     alt: "Akshat in the cafe lounge with holiday installations",
     width: 768,
     height: 1024,
   },
   {
-    src: "/images/9.png",
+    src: "/images/9.jpg",
     alt: "Studio black and white portrait headshot",
     width: 960,
     height: 1200,
@@ -231,19 +231,19 @@ export const photos: readonly Photo[] = [
  */
 export const stripPhotos: readonly Photo[] = [
   {
-    src: "/images/1.png",
+    src: "/images/1.jpg",
     alt: "Akshat presenting from the podium at ICSEE 2024",
     width: 1536,
     height: 1024,
   },
   {
-    src: "/images/3.png",
+    src: "/images/3.jpg",
     alt: "A packed auditorium of student builders attending a tech event",
     width: 2226,
     height: 1670,
   },
   {
-    src: "/images/13.png",
+    src: "/images/13.jpg",
     alt: "Hackathon teammates seated at the workbench with laptops open",
     width: 1600,
     height: 1059,

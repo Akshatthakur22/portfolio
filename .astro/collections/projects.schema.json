@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "org": {
+      "type": "string"
+    },
+    "descriptor": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "hackathon",
+        "program",
+        "community",
+        "system",
+        "personal"
+      ]
+    },
+    "group": {
+      "type": "string"
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean"
+    },
+    "href": {
+      "type": "string",
+      "format": "uri"
+    },
+    "links": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "label",
+          "href"
+        ]
+      }
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "org",
+    "descriptor",
+    "summary",
+    "year",
+    "order",
+    "category"
+  ]
+}

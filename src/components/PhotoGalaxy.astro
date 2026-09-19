@@ -6,45 +6,65 @@
  * text, and take no pointer events. Whatever is slotted in sits above them.
  */
 import type { Photo } from "../data/site";
-
 interface Props {
   photos: readonly Photo[];
   /** How many of them join the field. More is denser, not bigger. */
   count?: number;
 }
-
 const { photos, count = 18 } = Astro.props;
 const field = photos.slice(0, count);
----
 
+// Generate responsive image srcset for smaller gallery items
+const generateSrcset = (src: string) => {
+  return `${src}?w=256 256w, ${src}?w=512 512w, ${src}?w=768 768w`;
+};
+
+// Generate WebP srcset
+const generateWebpSrcset = (src: string) => {
+  const webpSrc = src.replace(/\.(jpg|jpeg|png)$/i, ".webp");
+  return `${webpSrc}?w=256 256w, ${webpSrc}?w=512 512w, ${webpSrc}?w=768 768w`;
+};
+---
 <div class="galaxy-band">
   <div class="galaxy" data-galaxy aria-hidden="true">
     {field.map((photo) => (
       <div class="galaxy__item">
-        <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+        <picture>
+          <!-- WebP format for modern browsers -->
+          <source
+            srcset={generateWebpSrcset(photo.src)}
+            sizes="(max-width: 640px) 128px, (max-width: 1024px) 256px, 512px"
+            type="image/webp"
+          />
+          <!-- Fallback to original format -->
+          <img
+            src={photo.src}
+            srcset={generateSrcset(photo.src)}
+            sizes="(max-width: 640px) 128px, (max-width: 1024px) 256px, 512px"
+            alt=""
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <span class="galaxy__veil"></span>
       </div>
     ))}
   </div>
-
   <div class="galaxy-head column">
     <slot />
   </div>
 </div>
-
 <script>
   import { ImageGalaxy } from "../scripts/image-galaxy";
-
   const stage = document.querySelector<HTMLElement>("[data-galaxy]");
-
   if (stage) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = Array.from(stage.querySelectorAll<HTMLElement>(".galaxy__item"));
     const veils = items.map((el) => el.querySelector<HTMLElement>(".galaxy__veil"));
-
     const galaxy = new ImageGalaxy(stage, items, veils, undefined, { reduced });
     galaxy.start();
-
     // The engine exposes addScroll but the reference never called it, so the
     // field only ever auto-drifted. Feeding it the wheel lets it answer to the
     // reader as well.
@@ -53,12 +73,10 @@ const field = photos.slice(0, count);
       (event) => galaxy.addScroll(event.deltaY * 0.35, Math.sign(event.deltaY)),
       { passive: true },
     );
-
     new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting) galaxy.start();
       else galaxy.stop();
     }).observe(stage);
-
     let resizeTimer = 0;
     window.addEventListener("resize", () => {
       window.clearTimeout(resizeTimer);
@@ -66,7 +84,6 @@ const field = photos.slice(0, count);
     });
   }
 </script>
-
 <style>
   .galaxy-band {
     position: relative;
@@ -76,7 +93,6 @@ const field = photos.slice(0, count);
     margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
     overflow: hidden;
   }
-
   /* The z offsets in the engine mean nothing without this. */
   .galaxy {
     position: absolute;
@@ -86,20 +102,17 @@ const field = photos.slice(0, count);
     transform-style: preserve-3d;
     pointer-events: none;
   }
-
   .galaxy__item {
     position: absolute;
     width: clamp(4.5rem, 9vw, 8rem);
     will-change: transform;
   }
-
   .galaxy__item img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 6px;
   }
-
   /* Depth read as haze: the further back, the more page colour sits in front.
      A veil in the page's own colour rather than lowered opacity, so an image
      never shows whatever is behind the band through itself. */
@@ -109,7 +122,6 @@ const field = photos.slice(0, count);
     border-radius: 6px;
     background: var(--page);
   }
-
   /* The 3D transforms give each image its own stacking context, so without an
      explicit order the ones at positive z paint over the words. */
   .galaxy-head {

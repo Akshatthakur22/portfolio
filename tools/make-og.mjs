@@ -35,7 +35,7 @@ const portrait = readFileSync("public/portrait/sketch.jpg").toString("base64");
 const NAME = "Akshat Thakur";
 const ROLE = "Software Developer & Full-Stack Engineer";
 const HANDLES = ["github.com/Akshatthakur22", "x.com/akshatt66612958", "linkedin.com/in/akshatthakur22"];
-const SITE = "akshatthakur.dev";
+const SITE = "akshatt.in";
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">
   <defs>

@@ -39,7 +39,7 @@ const externalLinks = {
 };
 
 export default defineConfig({
-  site: "https://akshatthakur.dev",
+  site: "https://akshatt.in",
   prefetch: true,
   redirects: {
     "/reading": "/writing",

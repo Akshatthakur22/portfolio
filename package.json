@@ -7,13 +7,17 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "og": "node tools/make-og.mjs"
+    "og": "node tools/make-og.mjs",
+    "optimize": "node tools/optimize-images.mjs",
+    "responsive": "node tools/generate-responsive.mjs",
+    "images": "npm run optimize && npm run responsive"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.3.4",
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
     "@fontsource-variable/geist": "5.3.0",
-    "astro": "^7.1.1"
+    "astro": "^7.1.1",
+    "sharp": "^0.35.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
