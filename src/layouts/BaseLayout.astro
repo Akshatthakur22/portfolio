@@ -5,6 +5,7 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SoundEffects from "../components/SoundEffects.astro";
 import { profileLinks, site } from "../data/site";
+import { generateBreadcrumbs, generateBreadcrumbSchema } from "../lib/breadcrumbs";
 
 interface Props {
   title: string;
@@ -27,6 +28,10 @@ const year = new Date().getFullYear();
 /** Absolute, because scrapers do not resolve relative image paths. */
 const ogImage = new URL("/og.jpg", Astro.site ?? "https://akshatt.in").href;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+// Generate breadcrumbs for schema
+const breadcrumbs = generateBreadcrumbs(Astro.url.pathname);
+const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
 ---
 
 <!doctype html>
@@ -95,6 +100,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
           "jobTitle": site.role,
           "url": "https://akshatt.in",
           "image": ogImage,
+          "email": site.email,
+          "telephone": site.phone,
           "sameAs": [
             "https://github.com/Akshatthakur22",
             "https://x.com/akshatt66612958",
@@ -113,12 +120,31 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
           "url": "https://akshatt.in",
           "name": site.fullName,
           "description": description,
-          "publisher": {
+          "creator": {
+            "@id": "https://akshatt.in/#person"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://akshatt.in/build",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://akshatt.in/#organization",
+          "name": site.fullName,
+          "url": "https://akshatt.in",
+          "logo": ogImage,
+          "description": "Portfolio and project showcase for Akshat Thakur, a full-stack software developer",
+          "founder": {
             "@id": "https://akshatt.in/#person"
           }
         }
       ]
     })} />
+    {breadcrumbs.length > 1 && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+    )}
     <title>{pageTitle}</title>
   </head>
   <body>

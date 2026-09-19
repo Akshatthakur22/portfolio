@@ -7,7 +7,8 @@ import SectionHead from "../components/SectionHead.astro";
 import LinkRow from "../components/LinkRow.astro";
 import LinkPreview from "../components/LinkPreview.astro";
 import ResearchCard from "../components/ResearchCard.astro";
-import { about, aboutPlain, profileLinks, site, stripPhotos } from "../data/site";
+import { about, profileLinks, site, stripPhotos } from "../data/site";
+import { homeMetadata } from "../data/metadata";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { period } from "../lib/format";
@@ -36,7 +37,10 @@ const links = profileLinks.map((link) => ({
 }));
 ---
 
-<BaseLayout title={site.name} description={aboutPlain}>
+<BaseLayout 
+  title={site.name} 
+  description={homeMetadata.description}
+>
   <section class="hero column">
     <div class="hero__text">
       <h1 class="hero__name"><NameReveal variant="hero" /></h1>

@@ -119,138 +119,135 @@ export const lifeSections: readonly LifeSection[] = [
 ];
 
 /**
- * Newest first. The grid alternates two wide tiles with three narrow ones on a
- * five-tile cycle, so the order here also decides which photographs get the
- * large slots — worth a look after adding any.
+ * All photography used throughout the site. Ordered newest first.
+ * Includes comprehensive alt text for accessibility and SEO.
  */
 export const photos: readonly Photo[] = [
   {
     src: "/images/1.jpg",
-    alt: "Akshat presenting research from the podium at the ICSEE 2024 conference",
+    alt: "Akshat Thakur presenting quantum computing research from the podium at ICSEE 2024 conference (MANIT Bhopal)",
     width: 1536,
     height: 1024,
   },
   {
     src: "/images/14.jpg",
-    alt: "Live demo and pitch of focal.ai on the projector screen for hackathon judges",
+    alt: "HackWave hackathon: Live demo and pitch of focal.ai project displayed on the projector screen for judges evaluation",
     width: 1280,
     height: 960,
   },
   {
     src: "/images/3.jpg",
-    alt: "A packed auditorium of student builders and developers attending a tech conference",
+    alt: "Packed auditorium with hundreds of student developers and builders attending a technology conference",
     width: 2226,
     height: 1670,
   },
   {
     src: "/images/11.jpg",
-    alt: "Hackathon team huddled around a screen debugging and reviewing code",
+    alt: "Hackathon team huddled around laptop screens debugging code during 36-hour development sprint",
     width: 1600,
     height: 1059,
   },
   {
     src: "/images/10.jpg",
-    alt: "HackWave computer lab with teams coding and mentors reviewing projects",
+    alt: "HackWave computer lab full of teams coding at workstations with mentors reviewing technical projects",
     width: 2226,
     height: 1670,
   },
   {
     src: "/images/13.jpg",
-    alt: "Hackathon teammates seated at the workbench with laptops open",
+    alt: "Hackathon teammates seated together at workbench with open laptops during collaborative coding session",
     width: 1600,
     height: 1059,
   },
   {
     src: "/images/2.jpg",
-    alt: "Team 7 hackathon crew collaborating with workstations and laptops",
+    alt: "Team 7 hackathon crew collaborating with multiple workstations, laptops, and coffee during marathon development",
     width: 2226,
     height: 1670,
   },
   {
     src: "/images/5.jpg",
-    alt: "A vibrant community of student developers celebrating together after a hackathon",
+    alt: "Large vibrant community of student developers and builders celebrating together after successful hackathon",
     width: 1296,
     height: 864,
   },
   {
     src: "/images/12.jpg",
-    alt: "Brainstorming and sketching architecture on paper during a hackathon sprint",
+    alt: "Brainstorming session with hackathon team sketching architecture diagrams and system design on whiteboard",
     width: 1600,
     height: 1059,
   },
   {
     src: "/images/4.jpg",
-    alt: "Organizers and participants gathered at the Shardeum Proof of Community lab meetup",
+    alt: "Organizers and participants gathered at Shardeum Proof of Community lab meetup event",
     width: 919,
     height: 683,
   },
   {
     src: "/images/15.jpg",
-    alt: "Late-night coffee break with hackathon teammates taking a breather",
+    alt: "Late-night coffee break with hackathon teammates taking a rest during intensive 36-hour sprint",
     width: 1279,
     height: 847,
   },
   {
     src: "/images/6.jpg",
-    alt: "Akshat outdoors under warm cafe patio lights during an evening meetup",
+    alt: "Portrait of Akshat Thakur outdoors under warm cafe patio lights during evening developer meetup",
     width: 3024,
     height: 4032,
   },
   {
     src: "/images/7.jpg",
-    alt: "Akshat beside lush greenery and an arched mirror in the courtyard",
+    alt: "Akshat Thakur posed beside lush greenery and decorative arched mirror in outdoor courtyard setting",
     width: 3120,
     height: 4160,
   },
   {
     src: "/images/8.jpg",
-    alt: "Akshat in the cafe lounge with holiday installations",
+    alt: "Akshat Thakur in cozy cafe lounge environment with holiday decorative installations",
     width: 768,
     height: 1024,
   },
   {
     src: "/images/9.jpg",
-    alt: "Studio black and white portrait headshot",
+    alt: "Professional studio black and white portrait headshot of Akshat Thakur",
     width: 960,
     height: 1200,
   },
   {
     src: "/images/vibe-with-hermes.jpg",
-    alt: "The room setup for Vibe With Hermes Agent workshop under the Never Stop Building wall art",
+    alt: "Room setup for Vibe With Hermes AI agent workshop beneath 'Never Stop Building' wall art installation",
     width: 1800,
     height: 1202,
   },
 ];
 
 /**
- * The four photographs on the home page.
- *
- * Declared outright rather than looked up in `photos`, picked for contrast:
- * a stage presentation, a packed hall of builders, a team hacking at a table,
- * and a large celebratory community group.
+ * The four featured photographs displayed on the home page.
+ * Picked for visual contrast: stage presentation, packed auditorium, team at work, community celebration.
+ * Includes comprehensive alt text for accessibility and search engine discoverability.
  */
 export const stripPhotos: readonly Photo[] = [
   {
     src: "/images/1.jpg",
-    alt: "Akshat presenting from the podium at ICSEE 2024",
+    alt: "Akshat Thakur presenting quantum computing research at ICSEE 2024 conference podium",
     width: 1536,
     height: 1024,
   },
   {
     src: "/images/3.jpg",
-    alt: "A packed auditorium of student builders attending a tech event",
+    alt: "Packed auditorium of student developers attending technology conference event",
     width: 2226,
     height: 1670,
   },
   {
     src: "/images/13.jpg",
-    alt: "Hackathon teammates seated at the workbench with laptops open",
+    alt: "Hackathon team members seated at workbench with laptops during coding session",
     width: 1600,
     height: 1059,
   },
   {
     src: "/images/5.jpg",
-    alt: "A large group of student builders gathered after an event",
+    alt: "Large group of student developers gathered together celebrating after hackathon event",
     width: 1296,
     height: 864,
   },

@@ -18,6 +18,8 @@ tags:
 summary: "An analytical study on leveraging data-driven machine learning models, smart grid telemetry, and automated energy policy pipelines to optimize renewable energy utilization and accelerate UN Sustainable Development Goals."
 whyItMatters: "Meeting global climate targets requires intelligent energy systems that can dynamically forecast and balance intermittent renewable sources, reduce grid losses, and support evidence-based policy formulation."
 pdfUrl: "/papers/Sustanable_AI.pdf"
+publishDate: "2024-02-15"
+updateDate: "2024-02-15"
 order: 2
 featured: true
 ---
@@ -119,3 +121,28 @@ Integrating AI into renewable energy and resource infrastructure is not merely a
 - **Ethical and Inclusive Deployment:** Ensuring energy models serve vulnerable communities and do not exacerbate energy poverty.
 - **Interdisciplinary Collaboration:** Continuous coordination among machine learning researchers, power systems engineers, and policy regulators.
 - **Explainability and Human Oversight:** Maintaining verifiable, transparent decision models for grid stability and public safety.
+
+
+## Frequently Asked Questions
+
+**Q: Can AI really solve energy poverty in developing countries?**
+AI is one tool among many. Without infrastructure investment (transmission lines, solar panels), data alone won't help. AI optimizes existing assets, but infrastructure is still necessary.
+
+**Q: How do you handle missing or corrupted sensor data?**
+We use time-series imputation (forward fill, linear interpolation) and mark affected predictions with confidence intervals. Modern ML models are robust to 10-15% missing data.
+
+**Q: What about cybersecurity threats to smart grids?**
+This paper focuses on optimization algorithms. Security (encryption, authentication, anomaly detection) is a parallel concern requiring dedicated research and infrastructure hardening.
+
+**Q: How long does it take to train these models?**
+Initial training takes 2-4 weeks on historical data. Retraining happens monthly. Real-time inference is instantaneous (<100ms latency).
+
+**Q: Can developing countries afford this technology?**
+Cloud providers offer AI services on pay-as-you-go basis. Open-source frameworks (TensorFlow, PyTorch) are free. Cost isn't technology—it's infrastructure and skill development.
+
+**Q: How do you prevent over-optimizing the grid and creating instability?**
+Models include constraint-based optimization (respecting grid limits). Operators maintain manual override capabilities. No AI system should be autonomous for critical infrastructure.
+
+## From Research to Applications
+
+The AI optimization principles in this research directly inform how I approach building efficient systems. Projects like [Calcuzy.app](/build/calcuzy) (client-side optimization), [Rzult](/build/rzult) (concurrent processing), and [SafeExam.in](/build/safe-exam) (network resilience) all apply data-driven optimization thinking.

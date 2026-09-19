@@ -5,7 +5,7 @@
  * Used with SEOHead and StructuredData components.
  */
 
-import { site, about } from './site';
+import { site } from './site';
 
 export interface PageMetadata {
   title: string;
@@ -24,17 +24,27 @@ export interface PageMetadata {
  */
 export const homeMetadata: PageMetadata = {
   title: `${site.name} — ${site.role}`,
-  description: about.bio,
+  description: "Akshat Thakur — Full-stack developer & software engineer from Indore. Building MailMyCertificate, SafeExam.in, and 37+ utilities. Research on quantum computing & sustainable energy. GitHub, LinkedIn, X.",
   keywords: [
     'Akshat Thakur',
     'software developer',
     'full-stack engineer',
     'backend systems',
-    'Python automation',
+    'Python',
+    'JavaScript',
+    'TypeScript',
+    'Next.js',
+    'FastAPI',
+    'web development',
     'AI integration',
+    'automation',
     'Indore developer',
     'portfolio',
     'projects',
+    'quantum computing research',
+    'sustainable energy',
+    'certificate automation',
+    'exam proctoring',
   ],
   image: '/og.jpg',
   imageAlt: `${site.name} - ${site.role}`,

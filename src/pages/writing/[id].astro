@@ -1,6 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import StructuredData from "../../components/StructuredData.astro";
+import { generateDynamicBreadcrumbs, generateBreadcrumbSchema } from "../../lib/breadcrumbs";
+import { extractFAQsFromContent } from "../../lib/faq";
 
 export async function getStaticPaths() {
   const posts = await getCollection("writing");
@@ -14,12 +17,46 @@ const { post } = Astro.props;
 const { data } = post;
 const { Content } = await render(post);
 const authorsList = data.authors?.length ? data.authors.join(", ") : undefined;
+
+// Format dates for schema
+const publishDate = (data as any).publishDate ? new Date((data as any).publishDate).toISOString().split('T')[0] : undefined;
+const updateDate = (data as any).updateDate ? new Date((data as any).updateDate).toISOString().split('T')[0] : undefined;
+
+// Generate breadcrumbs for this article
+const breadcrumbs = generateDynamicBreadcrumbs('/writing', data.title);
+
+// Extract FAQs from article content
+const articleContent = post.body || '';
+const faqs = extractFAQsFromContent(articleContent);
 ---
 
 <BaseLayout
   title={`${data.title} · Writing`}
   description={data.summary}
 >
+  <StructuredData 
+    type="article"
+    title={data.title}
+    description={data.summary}
+    datePublished={publishDate}
+    dateModified={updateDate}
+    author={data.authors?.[0]}
+    institution={data.institution}
+    tags={data.tags}
+    pdfUrl={data.pdfUrl}
+  />
+  {breadcrumbs.length > 1 && (
+    <StructuredData 
+      type="breadcrumb"
+      items={breadcrumbs}
+    />
+  )}
+  {faqs.length > 0 && (
+    <StructuredData 
+      type="faq"
+      items={faqs}
+    />
+  )}
   <article class="article-page column column--wide">
     <nav class="article-nav" aria-label="Breadcrumb">
       <a href="/writing" class="back-link" data-sfx="nav">
