@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LiquidCards from "../../components/LiquidCards.astro";
+import { lifeSections } from "../../data/site";
+---
+
+<BaseLayout title="Other parts of my life" description="Passions, quirky obsessions, street food standards, and things that make Akshat who he is outside the terminal.">
+  <header class="page-head column">
+    <h1>Other parts of my life</h1>
+    <p>Passions, quirky obsessions, street food standards, and the things that make me tick outside of code.</p>
+  </header>
+
+  <section class="section column" aria-label="Life notes">
+    <LiquidCards sections={lifeSections} />
+    <p class="life-hint">Drag a card, or focus one and use the arrow keys.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .life-hint {
+    margin: 1.2rem 0 0;
+    color: var(--faint);
+    font-size: 0.78rem;
+    font-style: italic;
+  }
+  @media (pointer: coarse) {
+    .life-hint { display: none; }
+  }
+</style>

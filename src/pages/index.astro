@@ -1,0 +1,425 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Portrait from "../components/Portrait.astro";
+import NameReveal from "../components/NameReveal.astro";
+import SectionHead from "../components/SectionHead.astro";
+import LinkRow from "../components/LinkRow.astro";
+import LinkPreview from "../components/LinkPreview.astro";
+import ResearchCard from "../components/ResearchCard.astro";
+import { about, aboutPlain, profileLinks, site, stripPhotos } from "../data/site";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { period } from "../lib/format";
+
+const roles = (await getCollection("roles")).sort(
+  (a, b) => a.data.displayOrder - b.data.displayOrder,
+);
+
+const strip = stripPhotos;
+
+/** Research papers and writing items. */
+const posts = (await getCollection("writing"))
+  .sort((a, b) => (a.data.order ?? 1) - (b.data.order ?? 1));
+
+/**
+ * A preview is only offered when its screenshot is actually on disk. Trusting
+ * the data alone would hand a visitor an empty browser frame for any link whose
+ * image had not been added yet, which looks broken rather than unfinished.
+ */
+const links = profileLinks.map((link) => ({
+  ...link,
+  preview:
+    link.preview && existsSync(join(process.cwd(), "public", link.preview))
+      ? link.preview
+      : undefined,
+}));
+---
+
+<BaseLayout title={site.name} description={aboutPlain}>
+  <section class="hero column">
+    <div class="hero__text">
+      <h1 class="hero__name"><NameReveal variant="hero" /></h1>
+
+      <p class="lede hero__intro">{about.greeting}</p>
+
+      <p class="lede hero__intro">
+        {about.bio}
+      </p>
+
+      <nav class="hero__links" aria-label="Elsewhere">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            data-sfx="nav"
+            data-preview={link.preview}
+            target={link.href.startsWith("http") ? "_blank" : undefined}
+            rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+          >
+            {link.label}
+            {link.href.startsWith("http") && <span class="sr-only"> (opens in a new tab)</span>}
+          </a>
+        ))}
+      </nav>
+    </div>
+
+    <div class="hero__figure">
+      <Portrait alt={`${site.name}, drawn in coloured pencil`} />
+    </div>
+  </section>
+
+  <section class="section column" aria-labelledby="home-work">
+    <SectionHead id="home-work" label="Work experience" />
+    <ul class="rows">
+      {roles.map((role) => (
+        <LinkRow
+          title={role.data.organization}
+          aside={period(role.data.start, role.data.end)}
+          note={role.data.role}
+          href={role.data.href ?? "/build"}
+        />
+      ))}
+    </ul>
+  </section>
+
+  <section class="section column" aria-labelledby="home-building">
+    <SectionHead id="home-building" label="Build" href="/build" seeAll="see everything" />
+    <p class="build-note">Things I&rsquo;ve worked on.</p>
+    <ul class="rows">
+      {[
+        {
+          title: "Full-Stack & Backend Systems",
+          aside: "Production",
+          note: "Certificate automation (MailMyCertificate), proctoring systems (SafeExam.in), and client NGO web infrastructure.",
+          href: "/build#systems-and-platforms",
+        },
+        {
+          title: "Automations & AI Pipelines",
+          aside: "Python / Vision",
+          note: "High-concurrency result parsers (Rzult), ONNX CAPTCHA recognition, and client-side web utility suites (Calcuzy.app).",
+          href: "/build#automation-and-tools",
+        },
+        {
+          title: "Hackathons & Community",
+          aside: "Initiatives",
+          note: "Hackwave 36-Hour National Hackathon, GFG Technical Head sessions, and Google Student Ambassador initiatives.",
+          href: "/build#hackathons-and-research",
+        },
+      ].map((project) => (
+        <LinkRow
+          title={project.title}
+          aside={project.aside}
+          note={project.note}
+          href={project.href}
+        />
+      ))}
+    </ul>
+  </section>
+
+  <section class="section column" aria-labelledby="home-writing">
+    <SectionHead id="home-writing" label="Writing & Research" href="/writing" seeAll="see all research" />
+    <p class="writing-note">
+      Research papers and technical analysis on quantum hardware bottlenecks, crystalline materials, and AI-driven sustainable energy.
+    </p>
+    <div class="home-research-list">
+      {posts.map((post) => (
+        <ResearchCard post={post} variant="home" />
+      ))}
+    </div>
+  </section>
+
+  <section class="section column" aria-labelledby="home-pictures">
+    <SectionHead id="home-pictures" label="Pictures" href="/pictures" seeAll="see the full gallery" />
+    <p class="pictures-note">A few frames from hackathons, technical conferences, and builder communities I&rsquo;ve been part of.</p>
+    <a class="strip" href="/pictures" data-sfx="row" aria-label="Open the pictures page">
+      {strip.map((photo, index) => (
+        <img
+          src={photo.src}
+          alt=""
+          width={photo.width}
+          height={photo.height}
+          loading={index === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ))}
+    </a>
+  </section>
+
+  <section class="section column" aria-label="Other parts of my life">
+    <a class="life-link" href="/life" data-sfx="row">Other parts of my life <span aria-hidden="true">→</span></a>
+  </section>
+
+  <LinkPreview />
+</BaseLayout>
+
+
+<style>
+  /* Layout B: text on the spine of the page, portrait to the right. Shares the
+     same column width as every section below, so the hero doesn't sit on a
+     different axis to the rest of the page. */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 4.5rem);
+  }
+
+  .hero__figure {
+    width: 12.5rem;
+  }
+
+  .hero__name {
+    margin: 0;
+    line-height: 1;
+  }
+
+  .hero__intro {
+    max-width: 40ch;
+    margin: 1.3rem 0 0;
+    text-align: start;
+    hyphens: manual;
+  }
+
+
+  .hero__intro a {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 130ms ease;
+  }
+
+  .hero__intro a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin-top: 1.6rem;
+  }
+
+  .hero__links a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 0.3rem;
+    border-bottom: 1px solid transparent;
+    transition: color 130ms ease, border-color 130ms ease;
+  }
+
+  .hero__links a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /*
+   * The phrase carries the colour and the quote hangs off it. Focusable as well
+   * as hoverable, because a card that only a mouse can reach is a card half the
+   * visitors never see.
+   */
+  .pop {
+    position: relative;
+    color: var(--pop);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: color-mix(in oklab, var(--pop) 45%, transparent);
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+  }
+
+  .pop__card {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: 0;
+    z-index: 40;
+    width: max-content;
+    max-width: min(23rem, 72vw);
+    border: 1px solid var(--rule-strong);
+    border-radius: 9px;
+    background: var(--page);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 30px rgb(0 0 0 / 0.09);
+    padding: 0.7rem 0.85rem;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    font-weight: 400;
+    line-height: 1.55;
+    /* The card is its own sentence; the justification of the paragraph it sits
+       inside would otherwise stretch it. */
+    text-align: left;
+    text-decoration: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+    transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 160ms;
+  }
+
+  .pop:hover .pop__card,
+  .pop:focus .pop__card {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  /* The half that turns the insult into a compliment. */
+  .pop__card mark {
+    background: color-mix(in oklab, var(--pop) 16%, transparent);
+    border-radius: 3px;
+    padding: 0.05em 0.15em;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pop__card {
+      transition-duration: 1ms;
+      transform: none;
+    }
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+
+  .build-note,
+  .reading-note,
+  .writing-note,
+  .pictures-note {
+    max-width: 54ch;
+    margin: -0.7rem 0 1.35rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .home-research-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .life-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    padding: 0.65rem 0.95rem;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-decoration: none;
+    transition: border-color 130ms ease, color 130ms ease;
+  }
+
+  .life-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .strip img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    filter: saturate(0.85);
+    transition: filter 200ms var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .strip:hover img {
+      filter: saturate(1);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "title figure"
+        "greeting greeting"
+        "bio bio"
+        "links links";
+      align-items: center;
+      gap: 0.65rem 1rem;
+      padding-block: 1.4rem 2.2rem;
+    }
+
+    .hero__text {
+      display: contents;
+    }
+
+    .hero__name {
+      grid-area: title;
+      margin: 0;
+      font-size: clamp(2.1rem, 7.8vw, 3rem);
+      line-height: 1.05;
+      align-self: center;
+    }
+
+    .hero__figure {
+      grid-area: figure;
+      width: clamp(7.25rem, 26vw, 9.25rem);
+      margin: 0;
+      align-self: center;
+      justify-self: end;
+    }
+
+    .hero__intro:first-of-type {
+      grid-area: greeting;
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .hero__intro:last-of-type {
+      grid-area: bio;
+      max-width: 100%;
+      margin: 0.4rem 0 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .hero__links {
+      grid-area: links;
+      gap: 0.4rem 0.9rem;
+      margin-top: 1.2rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .hero__links a { min-height: 44px; display: inline-flex; align-items: center; }
+  }
+
+  @media (max-width: 640px) {
+    .hero__links a { min-height: 40px; display: inline-flex; align-items: center; }
+    .pop__card {
+      position: fixed;
+      inset: auto 1rem 1rem;
+      width: auto;
+      max-width: none;
+    }
+
+    .strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .life-link {
+      width: 100%;
+      justify-content: center;
+      padding: 0.75rem 1rem;
+    }
+  }
+</style>

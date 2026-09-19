@@ -1,0 +1,30 @@
+---
+import { navigation } from "../data/site";
+import NameReveal from "./NameReveal.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isActive = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
+
+// The home page already shows the name at hero scale; a second one in the
+// header just reads as a duplicate. Every other page keeps it as the way back.
+const isHome = currentPath === "/";
+---
+
+<header class:list={["site-header", "column", { "site-header--bare": isHome }]}>
+  {!isHome && <NameReveal variant="mark" href="/" noteId="alias-note" />}
+  <div class="header-right">
+    <nav class="main-nav" aria-label="Primary">
+      {navigation.map((item) => (
+        <a href={item.href} data-sfx="nav" aria-current={isActive(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>

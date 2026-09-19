@@ -1,0 +1,1 @@
+import{n as e,t}from"./pixel-sprites.2MJui0D4.js";var n=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;document.querySelectorAll(`.head-icon`).forEach(r=>{let i=t.find(e=>e.section===r.dataset.sprite),a=Number(r.dataset.scale);!i||!a||(r.style.width=`${16*a}px`,r.style.height=`${16*a}px`,new e(r,{sprite:i,reduced:n,scale:a}))});

@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PixelHeading from "../../components/PixelHeading.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import ResearchCard from "../../components/ResearchCard.astro";
+
+const papers = (await getCollection("writing")).sort(
+  (a, b) => (a.data.order ?? 1) - (b.data.order ?? 1),
+);
+---
+
+<BaseLayout
+  title="Writing & Research"
+  description="Research papers, technical analysis, and exploratory writing by Akshat Thakur on quantum computing hardware, superconducting materials, and sustainable AI systems."
+>
+  <header class="page-head column">
+    <PixelHeading title="Writing" section="Writing" />
+    <p class="writing-intro">
+      I don&rsquo;t only build software and run operations. I also spend time understanding systems from first principles&mdash;exploring physical bottlenecks in quantum hardware and data-driven architectures for sustainable energy.
+    </p>
+  </header>
+
+  <main id="main" class="section column" aria-labelledby="research-papers">
+    <SectionHead id="research-papers" label="Research Papers & Technical Analysis" />
+    <p class="section-note">
+      Detailed reading versions extracted directly from source research documents, structured with key findings, material comparisons, and original PDF downloads.
+    </p>
+
+    <div class="research-grid">
+      {papers.map((paper) => (
+        <ResearchCard post={paper} variant="full" />
+      ))}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .writing-intro {
+    max-width: 65ch;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .section-note {
+    max-width: 65ch;
+    margin: -0.7rem 0 1.5rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .research-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+</style>

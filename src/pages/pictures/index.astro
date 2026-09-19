@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PixelHeading from "../../components/PixelHeading.astro";
+import PhotoGalaxy from "../../components/PhotoGalaxy.astro";
+import Gallery from "../../components/Gallery.astro";
+import { photos } from "../../data/site";
+---
+
+<BaseLayout
+  title="Pictures"
+  description="A visual archive of the builder communities, events, and rooms Akshat helped bring together."
+>
+  <PhotoGalaxy photos={photos}>
+    <PixelHeading title="Pictures" section="Pictures" scale={4} />
+    <p class="galaxy-copy">
+      A few frames from the hackathons I&rsquo;ve been lucky to be around.
+    </p>
+  </PhotoGalaxy>
+
+  <section class="column column--wide" aria-label="Photographs">
+    <Gallery photos={photos} />
+  </section>
+</BaseLayout>
+
+<style>
+  .galaxy-copy {
+    max-width: 46ch;
+    margin: 1rem auto 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+</style>
+

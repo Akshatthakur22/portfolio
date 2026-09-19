@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page Not Found" description="The page you are looking for does not exist.">
+  <section class="error-page column">
+    <div class="error-badge">404</div>
+    <h1 class="error-title">Page not found</h1>
+    <p class="error-text">
+      The link you followed may be broken, or the page may have been moved or updated.
+    </p>
+
+    <div class="error-actions">
+      <a href="/" class="btn-primary" data-sfx="nav">← Back to Home</a>
+      <a href="/build" class="btn-secondary" data-sfx="nav">View Projects & Build</a>
+      <a href="/writing" class="btn-secondary" data-sfx="nav">View Writing & Research</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error-page {
+    padding-top: clamp(3rem, 8vw, 6rem);
+    padding-bottom: clamp(4rem, 10vw, 8rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .error-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: var(--ink);
+    color: var(--page);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+  }
+
+  .error-title {
+    margin: 0 0 1rem;
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .error-text {
+    margin: 0 0 2rem;
+    max-width: 48ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.1rem;
+    background: var(--ink);
+    color: var(--page);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.1rem;
+    background: var(--page);
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+  }
+</style>

@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./pixel-sprites.2MJui0D4.js";var r=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;document.querySelectorAll(`.pixel-field`).forEach(t=>{let i=n.find(e=>e.section===t.dataset.sprite);i&&new e(t,{sprite:i,reduced:r})});var i=document.getElementById(`pixel-mute`);i?.addEventListener(`change`,()=>t(i.checked));

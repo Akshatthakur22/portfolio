@@ -1,0 +1,1460 @@
+/* ------------------------------------------------------------------
+   Tokens
+   Three colours, on purpose: one ground and two text weights. Rules,
+   selection and hover tints are all `ink` at low alpha rather than
+   separate hues, so nothing new has to be chosen or kept in sync.
+   The portrait is the only colour on the page.
+------------------------------------------------------------------ */
+:root {
+  color-scheme: light;
+
+  --page: #fcfcfc;
+  --ink: #141414;
+  --muted: #6b6b6b;
+
+  /* Derived, not chosen. */
+  --faint: var(--muted);
+  --rule: color-mix(in srgb, var(--ink) 11%, transparent);
+  --rule-strong: color-mix(in srgb, var(--ink) 22%, transparent);
+  --accent: var(--ink);
+  --accent-soft: color-mix(in srgb, var(--ink) 12%, transparent);
+
+  /*
+   * Ground blooms. Each is one of the portrait's three dominant hues taken to
+   * ~94% white: blue #679fd4 (water and sky), teal #7fc4b7 (the railing),
+   * amber #85520a (sunflowers). Pale enough that text contrast is untouched.
+   */
+  --bloom-blue: #e2eef9;
+  --bloom-teal: #eaf6f2;
+  --bloom-amber: #faf2e6;
+
+  /*
+   * The one deliberate exception to the three-colour rule: the revealed half of
+   * the name. Railing teal from the portrait, darkened to 5.3:1 on the bloom it
+   * sits over. Teal rather than the water blue on purpose — blue at this weight
+   * reads as a hyperlink, and it would sit on top of the blue bloom behind the
+   * name, losing separation from its own background.
+   */
+  --name-accent: #217163;
+
+  /*
+   * The one vibrant note, on the hero phrase that opens the quote card.
+   *
+   * The sunflowers on the shirt in the portrait, at the hue this file already
+   * samples them at. A brighter, truer sunflower was tried and measures 1.82:1
+   * against the page ground, which is unreadable as body text; this is 6.38:1.
+   */
+  --pop: #85520a;
+
+  /* Written every frame by the portrait engine; used only by the tile and
+     its halo, so the image can bleed a little colour without the page
+     palette depending on it. */
+  --style-bg: #f0eeea;
+  --style-glow: #b8a06a;
+
+  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif,
+    system-ui, sans-serif;
+  --sans: "Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --column: min(100% - 2.5rem, 46rem);
+  --wide: min(100% - 2.5rem, 60rem);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --name-gradient: linear-gradient(105deg, #217163 0%, #2f6aa6 100%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #0d0e12;
+  --ink: #f2f2f5;
+  --muted: #9aa0af;
+  --faint: #6c7280;
+
+  --rule: color-mix(in srgb, var(--ink) 13%, transparent);
+  --rule-strong: color-mix(in srgb, var(--ink) 24%, transparent);
+  --accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--ink) 15%, transparent);
+
+  --bloom-blue: #142236;
+  --bloom-teal: #112d26;
+  --bloom-amber: #2b1f10;
+
+  --name-accent: #5eead4;
+  --pop: #f6ad55;
+
+  --style-bg: #16171d;
+  --style-glow: #e6a73c;
+  --name-gradient: linear-gradient(105deg, #5eead4 0%, #60a5fa 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --page: #0d0e12;
+    --ink: #f2f2f5;
+    --muted: #9aa0af;
+    --faint: #6c7280;
+
+    --rule: color-mix(in srgb, var(--ink) 13%, transparent);
+    --rule-strong: color-mix(in srgb, var(--ink) 24%, transparent);
+    --accent: #ffffff;
+    --accent-soft: color-mix(in srgb, var(--ink) 15%, transparent);
+
+    --bloom-blue: #142236;
+    --bloom-teal: #112d26;
+    --bloom-amber: #2b1f10;
+
+    --name-accent: #5eead4;
+    --pop: #f6ad55;
+
+    --style-bg: #16171d;
+    --style-glow: #e6a73c;
+    --name-gradient: linear-gradient(105deg, #5eead4 0%, #60a5fa 100%);
+  }
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono[wght].ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Italic[wght].ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ------------------------------------------------------------------
+   Theme View Transition Animation (Expanding Circular Wave)
+------------------------------------------------------------------ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+[data-theme="dark"]::view-transition-old(root) {
+  z-index: 9999;
+}
+
+[data-theme="dark"]::view-transition-new(root) {
+  z-index: 1;
+}
+
+@keyframes fadeInUpPage {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main#main {
+  animation: fadeInUpPage 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body {
+  margin: 0;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  overflow-x: clip;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * The page ground. Fixed to the viewport rather than scrolling with the
+ * content: the home page is ~2500px tall, and a gradient that scrolls would
+ * band and repeat. Sits behind everything and takes no pointer events.
+ */
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /*
+   * Mirrored horizontally: the portrait sits top-right and is the most vivid
+   * thing on the page, so keeping the blue bloom there stacked all the visual
+   * weight on one side. Blue now balances it from the left.
+   */
+  background:
+    radial-gradient(46% 52% at 18% 12%, var(--bloom-blue) 0%, transparent 62%),
+    radial-gradient(44% 48% at 90% 74%, var(--bloom-teal) 0%, transparent 60%),
+    radial-gradient(40% 44% at 54% 100%, var(--bloom-amber) 0%, transparent 62%),
+    var(--page);
+}
+
+
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/*
+ * Images carry real width/height attributes (good — they reserve layout space
+ * and stop CLS), but those attributes also act as a presentational `height`.
+ * Without this, any `aspect-ratio` on an image is ignored, because
+ * aspect-ratio only applies when one dimension is auto.
+ */
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--page);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 140ms var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.column {
+  width: var(--column);
+  margin-inline: auto;
+}
+
+.column--wide {
+  width: var(--wide);
+}
+
+/* ------------------------------------------------------------------
+   Typography primitives
+------------------------------------------------------------------ */
+.display {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.03rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------
+   Header
+------------------------------------------------------------------ */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.6rem;
+}
+
+/* No wordmark on the home page, so the nav holds the right edge on its own. */
+.site-header--bare {
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------
+   Name reveal
+   "Akshat" is the name; hovering grows it into "Akshat Thakur" and shows the note.
+   Shared by the small header wordmark and the large hero name.
+------------------------------------------------------------------ */
+.name-reveal {
+  position: relative;
+  display: inline-block;
+  /* The hover gradient. Stops chosen to stay legible at both ends. */
+  --name-gradient: linear-gradient(105deg, #217163 0%, #2f6aa6 100%);
+}
+
+.name-reveal__name {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.name-reveal__rest {
+  display: inline-block;
+  white-space: pre;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: var(--name-accent);
+  transition: max-width 320ms var(--ease), opacity 220ms ease;
+}
+
+.name-reveal:hover .name-reveal__rest,
+.name-reveal.is-active .name-reveal__rest,
+.name-reveal__name:focus-visible .name-reveal__rest {
+  max-width: 6ch;
+  opacity: 1;
+}
+
+/*
+ * A single gradient on hover/active, clipped to the glyphs. Defined as one token so
+ * swapping it is a one-line change; direction and stops both live in the value.
+ */
+.name-reveal:hover .name-reveal__name,
+.name-reveal.is-active .name-reveal__name,
+.name-reveal__name:focus-visible {
+  background-image: var(--name-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* The revealed half and the wordmark's full stop carry their own colours, which
+   would paint over the clipped gradient. Hand them back to it. */
+.name-reveal:hover .name-reveal__rest,
+.name-reveal.is-active .name-reveal__rest,
+.name-reveal__name:focus-visible .name-reveal__rest,
+.name-reveal:hover .name-reveal__name::after,
+.name-reveal.is-active .name-reveal__name::after,
+.name-reveal__name:focus-visible::after {
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+}
+
+.name-reveal__note {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  z-index: 60;
+  width: max-content;
+  max-width: min(21rem, calc(100vw - 3rem));
+  border: 1px solid var(--rule-strong);
+  border-radius: 9px;
+  background: var(--page);
+  padding: 0.5rem 0.7rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: normal;
+  line-height: 1.45;
+  text-align: left;
+  text-wrap: pretty;
+  box-shadow: 0 6px 20px -8px rgba(20, 18, 14, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 220ms var(--ease);
+}
+
+.name-reveal__hand {
+  white-space: nowrap;
+}
+
+/* Small header wordmark — note hangs from the left edge. */
+.name-reveal--mark {
+  font-size: 1.3rem;
+}
+
+.name-reveal--mark .name-reveal__name {
+  font-weight: 650;
+}
+
+.name-reveal--mark .name-reveal__name::after {
+  content: ".";
+  color: var(--accent);
+}
+
+.name-reveal--mark .name-reveal__note {
+  left: 0;
+  transform: translateY(-3px);
+}
+
+.name-reveal--mark:hover .name-reveal__note,
+.name-reveal--mark.is-active .name-reveal__note,
+.name-reveal--mark .name-reveal__name:focus-visible ~ .name-reveal__note {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Large hero name. The size lives on the wrapper, not the text, so the trail
+   and sparks can be sized in `em` against the display size. */
+.name-reveal--hero {
+  font-size: clamp(2.4rem, 8vw, 3.9rem);
+}
+
+.name-reveal--hero .name-reveal__name {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* Opens upward, flush with the page's left spine: dropping it down would cover
+   the "About me" block directly beneath, and centring it on the name would
+   overhang the column edge now that the hero is left-aligned. */
+.name-reveal--hero .name-reveal__note {
+  top: auto;
+  bottom: calc(100% + 0.7rem);
+  left: 0;
+  transform: translateY(3px);
+}
+
+.name-reveal--hero:hover .name-reveal__note,
+.name-reveal--hero.is-active .name-reveal__note {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.main-nav a {
+  position: relative;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-decoration: none;
+  padding-block: 0.35rem;
+  transition: color 130ms ease;
+}
+
+.main-nav a:hover {
+  color: var(--ink);
+}
+
+.main-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.main-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.05rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+   Sections
+------------------------------------------------------------------ */
+.section {
+  padding-block: clamp(2.75rem, 6vw, 4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+}
+
+/* Display face at a real size, so a section heading clearly outranks the row
+   titles beneath it instead of reading as another line of meta text. */
+.section-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.see-all {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--faint);
+  text-decoration: none;
+  transition: color 130ms ease;
+}
+
+.see-all:hover {
+  color: var(--accent);
+}
+
+.section-note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* A section with nothing in it yet shouldn't take a full section's worth of
+   vertical space and read as a crater. */
+.section--bare {
+  padding-block: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+
+.section--bare .section-head {
+  margin-bottom: 0.7rem;
+}
+
+/* ------------------------------------------------------------------
+   Rows — the arlan-style dated list
+------------------------------------------------------------------ */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  border-top: 1px solid var(--rule);
+}
+
+.rows > .row:first-child {
+  border-top: 0;
+}
+
+.row__link,
+.row__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  padding-block: 0.85rem;
+  text-decoration: none;
+  width: 100%;
+}
+
+.row__title {
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: color 130ms ease;
+}
+
+.row__year {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.row__note {
+  grid-column: 1 / 2;
+  display: block;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.row__arrow {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--faint);
+  transition: transform 160ms var(--ease), color 130ms ease;
+}
+
+/* ------------------------------------------------------------------
+   Footer
+------------------------------------------------------------------ */
+/*
+ * A deliberate run of empty space before the footer, so content can be scrolled
+ * up to a comfortable eyeline instead of stopping dead at the fold. The padding
+ * is the feature; the note is there to explain it rather than leave it looking
+ * like a layout bug.
+ */
+.blank-space {
+  padding-block: clamp(12rem, 38vh, 24rem) 0;
+  text-align: center;
+}
+
+.blank-space__mark {
+  margin: 0;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+}
+
+.blank-space__note {
+  /* No max-width: the column already bounds it, and 48ch broke the sentence
+     across two uneven lines on desktop. */
+  margin: 0.5rem auto 0;
+  color: var(--faint);
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 2.5rem 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer__end {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+}
+
+.footer-links a {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 130ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+   Motion / hover — only where a pointer can actually hover
+------------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .row__link:hover .row__title {
+    color: var(--accent);
+  }
+
+  .row__link:hover .row__arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --column: min(100% - 2rem, 46rem);
+    --wide: min(100% - 2rem, 60rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Page headers
+------------------------------------------------------------------ */
+.page-head {
+  padding-block: clamp(1.5rem, 5vw, 3rem) clamp(1.1rem, 2.6vw, 1.6rem);
+}
+
+.page-head h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  letter-spacing: -0.032em;
+  line-height: 1.03;
+}
+
+.page-head p {
+  max-width: 62ch;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------
+   Prose — long-form markdown inside a disclosure
+   Not scoped: this styles HTML rendered from markdown at runtime.
+------------------------------------------------------------------ */
+.prose {
+  max-width: 40rem;
+  padding-block: 0.5rem 1.75rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose h2 {
+  margin: 2rem 0 0.75rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+
+.prose h3 {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.prose p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1rem;
+  padding-left: 1.15rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+/* ------------------------------------------------------------------
+   Note — a whole page written as markdown (the Build page)
+   Not scoped, for the same reason as .prose: this styles HTML rendered
+   from markdown at runtime.
+
+   The hierarchy is the note's own — h2 for the two halves of the work,
+   h3 for a section, h4 for a heading inside one — so the sizes below
+   only have to keep three levels apart from each other and from body
+   text. Nesting is carried by indentation alone — no rules, no guides.
+------------------------------------------------------------------ */
+.note {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.note > :first-child {
+  margin-top: 0;
+}
+
+.note > :last-child {
+  margin-bottom: 0;
+}
+
+.note h2 {
+  margin: clamp(2.75rem, 6vw, 3.75rem) 0 1.25rem;
+  padding-top: clamp(2.5rem, 6vw, 3.5rem);
+  border-top: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.note > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.note h3 {
+  margin: clamp(2rem, 4.5vw, 2.75rem) 0 0.9rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.4vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.note h4 {
+  margin: 1.6rem 0 0.7rem;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.note p {
+  max-width: 62ch;
+  margin: 0 0 1.15rem;
+  text-wrap: pretty;
+}
+
+.note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.note ul {
+  margin: 0 0 1.15rem;
+  padding-left: 1.3rem;
+  list-style: none;
+}
+
+.note li {
+  position: relative;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.note li + li {
+  margin-top: 0.5rem;
+}
+
+/* The dot is drawn rather than a list marker, so its colour and size can
+   sit down relative to the text instead of competing with it. */
+.note li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: -0.95rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+}
+
+/* A nested list belongs to the line above it, so it tucks under that line.
+   Indentation carries the nesting on its own. */
+.note li > ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.note a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+/* Matches the ↗ used on every other external link on the site. The plugin in
+   astro.config.mjs sets the target and adds the screen-reader text. */
+.note a[target="_blank"]::after {
+  content: "↗";
+  margin-left: 0.15em;
+  font-size: 0.82em;
+  text-decoration: none;
+  vertical-align: 0.08em;
+}
+
+/* ------------------------------------------------------------------
+   Page heading icon
+   The canvas is created by the pixel engine and never carries Astro's
+   scope attribute, so these rules have to live out here.
+
+   Centring is cap alignment for this face: at line-height 1.03 the cap
+   centre and the line-box centre both land at ~0.515em from the top of
+   the line, so `align-items: center` puts the sprite on the caps.
+------------------------------------------------------------------ */
+.page-head__line {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+/* Reserved up front so the heading doesn't shift when the engine sizes the
+   canvas. The box is the full 16×16 sprite, not just its inked rows — pixels
+   shoved off the icon need somewhere to land, and clipping them would make the
+   effect look broken at the edges. Sizes are 16 × HEAD_SCALES (see
+   scripts/pixel-field.ts); keep the two in step. */
+.page-head__icon {
+  position: relative;
+  display: block;
+  flex: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* a — the icon comes down to the heading. */
+.page-head__line--a .page-head__icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* b — the icon leads and the heading grows to meet it. The type scales by the
+   same 3:2 as the sprite, so the pair keeps its proportions. */
+.page-head__line--b {
+  gap: 0.9rem;
+}
+
+.page-head__line--b h1 {
+  font-size: clamp(2.4rem, 6.5vw, 3.6rem);
+}
+
+.page-head__line--b .page-head__icon {
+  width: 48px;
+  height: 48px;
+}
+
+.page-head__icon canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Anything clickable that never set a cursor for itself. */
+a,
+button,
+summary,
+label,
+select,
+[role="button"] {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------
+   Liquid surface
+   Cards poured into one shape. These rules are global because the cards
+   are slotted in from whichever page uses the surface, and slotted
+   content keeps its own page's scope rather than the component's —
+   scoped styles in LiquidSurface would never reach them.
+------------------------------------------------------------------ */
+.liquid {
+  position: relative;
+  touch-action: none;
+}
+
+.liquid__paint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* No border and no background: the generated shape underneath is the surface.
+   A card is only ever its content and its hit area. */
+.liquid-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.liquid--draggable .liquid-card {
+  cursor: grab;
+}
+
+.liquid--draggable .liquid-card[data-dragging] {
+  cursor: grabbing;
+}
+
+.liquid-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 9px;
+}
+
+/* ------------------------------------------------------------------
+   Pictures banner
+   The heading inside the drifting field runs much larger than a normal
+   page head, and its line centres rather than sitting left. Global
+   because the heading is slotted into PhotoGalaxy from the page.
+------------------------------------------------------------------ */
+.galaxy-head .page-head__line {
+  justify-content: center;
+  gap: clamp(0.7rem, 2vw, 1.2rem);
+}
+
+.galaxy-head .page-head__line h1 {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+/* The field runs behind the words, so they need a ground of their own to stay
+   readable when a photograph drifts under them. */
+.galaxy-head h1,
+.galaxy-head p {
+  text-shadow:
+    0 0 12px var(--page),
+    0 0 28px var(--page);
+}
+
+/* ------------------------------------------------------------------
+   Footer reach-out
+------------------------------------------------------------------ */
+.footer-hello {
+  margin-top: 0.4rem !important;
+  font-size: 0.92rem;
+}
+
+/* ------------------------------------------------------------------
+   Note extras
+   The logo beside a heading, and the hover card on an aside. Global
+   because both are written as raw HTML inside the markdown note.
+------------------------------------------------------------------ */
+.note__logo {
+  display: inline-block;
+  width: auto;
+  height: 0.88em;
+  margin-left: 0.3em;
+  vertical-align: -0.11em;
+}
+
+/* AWS ships a wordmark rather than a square mark, so it comes down a little to
+   sit level with the type beside it. */
+.note__logo--wide {
+  height: 0.72em;
+  vertical-align: -0.05em;
+}
+
+/* Same behaviour as the hero phrase: hoverable, and focusable so it is not a
+   card only a mouse can reach. */
+.note .hint {
+  position: relative;
+  display: inline-block;
+  color: var(--pop);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in oklab, var(--pop) 45%, transparent);
+  text-underline-offset: 0.22em;
+  cursor: help;
+}
+
+.note .hint__card {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  z-index: 40;
+  width: max-content;
+  max-width: min(21rem, 70vw);
+  border: 1px solid var(--rule-strong);
+  border-radius: 9px;
+  background: var(--page);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 30px rgb(0 0 0 / 0.09);
+  padding: 0.65rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 160ms;
+}
+
+.note .hint__card a[target="_blank"]::after {
+  content: none;
+}
+
+.note .hint:hover .hint__card,
+.note .hint:focus .hint__card {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note .hint__card {
+    transition-duration: 1ms;
+    transform: none;
+  }
+}
+
+/* A company mark sitting inline in a row's note. Sized off the text so it
+   tracks the type rather than being pinned to a pixel height. */
+.row__logo {
+  display: inline-block;
+  width: auto;
+  height: 0.92em;
+  margin-left: 0.18em;
+  vertical-align: -0.14em;
+}
+
+/* AWS ships a wordmark rather than a square mark, so it needs more room to
+   stay legible at the same height. */
+.row__logo--wide {
+  height: 0.78em;
+  vertical-align: -0.08em;
+}
+
+/* Responsive content should reflow rather than depend on viewport clipping. */
+.column, .header-right, .site-footer__end, .row__title, .row__note {
+  min-width: 0;
+}
+.row__title, .row__note, .prose, .note, .page-head h1 {
+  overflow-wrap: anywhere;
+}
+.section-head {
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+}
+.prose pre, .note pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --column: min(100% - 1.5rem, 46rem);
+    --wide: min(100% - 1.5rem, 60rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--page) 88%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule);
+    padding-block: 0.65rem 0.6rem;
+    padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand theme"
+      "nav nav";
+    gap: 0.55rem 0.5rem;
+    align-items: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .site-header .name-reveal {
+    grid-area: brand;
+    align-self: center;
+  }
+
+  .site-header .header-right {
+    display: contents;
+  }
+
+  .site-header .theme-toggle {
+    grid-area: theme;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .site-header .main-nav {
+    grid-area: nav;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    width: 100%;
+  }
+
+  .site-header .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-header .main-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .site-header .main-nav a[aria-current="page"] {
+    background: var(--ink);
+    color: var(--page, #fff);
+  }
+
+  .site-header .main-nav a[aria-current="page"]::after {
+    display: none;
+  }
+
+  /* When on home page: no brand wordmark, so nav and theme toggle share single balanced row */
+  .site-header--bare {
+    grid-template-areas: "nav theme";
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .row__link, .row__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--ink) 3%, transparent);
+    margin-bottom: 0.45rem;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background 0.16s ease;
+  }
+
+  .row__link:active {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    transform: scale(0.985);
+  }
+
+  .rows li {
+    border-bottom: none;
+  }
+
+  .row__year {
+    white-space: normal;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  .row__note {
+    grid-column: 1;
+    margin-top: 0.1rem;
+    font-size: 0.84rem;
+    line-height: 1.48;
+  }
+
+  .note h2 {
+    margin: 2rem 0 0.9rem;
+    padding-top: 1.75rem;
+    font-size: 1.35rem;
+  }
+
+  .note h3 {
+    margin: 1.5rem 0 0.65rem;
+    font-size: 1.1rem;
+  }
+
+  .note h4 {
+    margin: 1.25rem 0 0.45rem;
+    font-size: 0.92rem;
+  }
+
+  .note ul {
+    padding-left: 1.05rem;
+  }
+
+  .note li::before {
+    left: -0.75rem;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+
+  .note .hint__card {
+    position: fixed;
+    inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --column: min(100% - 1.4rem, 46rem);
+    --wide: min(100% - 1.4rem, 60rem);
+  }
+
+  .name-reveal--mark {
+    font-size: 1.15rem;
+  }
+
+  .main-nav a {
+    font-size: 0.71rem;
+    padding: 0.2rem 0.48rem;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --column: min(100% - 1rem, 46rem);
+    --wide: min(100% - 1rem, 60rem);
+  }
+
+  .main-nav {
+    gap: 0.2rem;
+  }
+
+  .main-nav a {
+    font-size: 0.68rem;
+    padding: 0.18rem 0.4rem;
+  }
+}
+
+@media (pointer: coarse), (hover: none) {
+  a, button, [role="button"], .photo-tile, .row__link {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:active, button:active, .photo-tile:active {
+    transform: scale(0.975);
+    transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .main-nav a, .footer-links a, .see-all {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .liquid, .page-head__icon {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .liquid--draggable .liquid-card {
+    cursor: auto;
+  }
+}
+
+/* Touch users and mobile screens can read the full name without a hover gesture. */
+@media (hover: none), (max-width: 768px) {
+  .name-reveal--hero .name-reveal__rest {
+    max-width: 20ch;
+    opacity: 1;
+  }
+}
