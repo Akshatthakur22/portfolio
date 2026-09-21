@@ -219,6 +219,12 @@ export const photos: readonly Photo[] = [
     width: 1800,
     height: 1202,
   },
+  {
+    src: "/images/16.png",
+    alt: "Student developers collaborating and networking at technology conference or community event",
+    width: 1444,
+    height: 898,
+  },
 ];
 
 /**
@@ -251,10 +257,5 @@ export const stripPhotos: readonly Photo[] = [
     width: 1296,
     height: 864,
   },
-  {
-    src: "/images/16.png",
-    alt: "Student developers collaborating and networking at technology conference or community event",
-    width: 1444,
-    height: 898,
-  },
+  
 ];
