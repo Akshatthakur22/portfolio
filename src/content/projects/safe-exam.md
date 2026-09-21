@@ -43,12 +43,51 @@ SafeExam.in is a production-grade browser-based examination platform designed fo
 - **Database**: PostgreSQL with optimized queries for exam result aggregation
 - **Infrastructure**: Deployed on Vercel (frontend) with managed PostgreSQL
 
+## Real-World Usage
+
+- Regular deployment: ~50–60 students per test
+- Approximately 7–8 institutional assessments conducted
+- College infrastructure allocation: ₹20,000
+
 ## Impact & Results
 
 - Enables institutions to conduct secure online assessments without expensive proctoring software
 - Reduces server load through intelligent client-side caching and async updates
 - Provides audit trail of student activity for institutional compliance
-- Currently supporting pilot testing with institutional partners
+- Demonstrates understanding of real-world capacity limits
+
+## Learning from Production Reality
+
+### The Incident
+
+During a multi-lab deployment, approximately 150+ students were given exams simultaneously across four campus labs. The system encountered a database connection-pool bottleneck and limited concurrent access.
+
+**What happened:**
+- Database connection pool was configured: size 30, overflow 70 (adequate for typical 50-60 concurrent use)
+- Actual concurrent requests: 150+ students across multiple labs
+- Result: Pool exhausted; subsequent requests queued for available connections
+- Student impact: Some experienced delays accessing exam interface; no data loss occurred
+
+**Why this mattered:**
+The system had been tested with 50–60 students and handled it perfectly. The jump to 150+ exposed an architectural assumption I hadn't questioned: "works in testing" ≠ "works at real-world scale."
+
+### What Changed
+
+1. **Connection pool parameters** — Increased size and overflow based on observed load
+2. **Monitoring** — Added real-time tracking of concurrent connections
+3. **Understanding** — Learned that reliability is an architectural feature, not something you bolt on after the fact
+
+### The Lesson I Carry
+
+Systems fail when real usage patterns meet untested assumptions. That failure was instructive. It changed how I think about:
+
+- **Scalability**: Not "how many can it theoretically handle?" but "do we know the limits and are we honest about them?"
+- **Reliability**: Not "nothing crashed" but "does it degrade gracefully when over capacity?"
+- **Production readiness**: Testing in isolation teaches you about code. Production teaches you about reality.
+
+### Current State
+
+SafeExam now operates with clear understanding of its capacity and behavior under load. The incident made it better—not perfect, but honest about what it can do.
 
 ## Development Timeline
 

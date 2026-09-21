@@ -19,6 +19,18 @@ links:
 
 Priya Sarv Utthan Seva Sansthan is a non-profit organization dedicated to community service and social welfare. This web platform was built to provide a modern, functional digital presence while enabling secure online donations and structured volunteer engagement.
 
+## Real Usage
+
+**GA4 Metrics (Feb 1–Sep 21, 2026):**
+- 382 active users
+- 380 new users
+- 2m 07s average engagement time
+- ~1,000 homepage views
+- 310 donation-page views
+- 196/189 About and Careers page views
+
+**Production Status:** 7 months in production. Live Razorpay donation integration.
+
 ## Challenge
 
 The organization needed:

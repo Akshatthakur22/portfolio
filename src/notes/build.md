@@ -6,83 +6,96 @@
   schema to satisfy, no fields to keep in sync.
 -->
 
-<h2 id="systems-and-platforms">Full-Stack & Backend Systems</h2>
+<h2 id="products-and-systems">Products & Systems</h2>
 
-I build software and backend architectures to solve operational bottlenecks observed firsthand—focusing on performance, reliability, and automated workflows.
+I build software and backend architectures to solve real operational problems—focusing on performance, reliability, and understanding real-world constraints.
 
-### [MailMyCertificate](https://mailmycertificate.tech/)
+### <span class="note__heading-wrapper"><a href="https://mailmycertificate.tech/" data-preview="/images/previews/projects/mailmycertificate.jpg">MailMyCertificate</a><span class="note__heading-date">October 2025 – Present</span></span>
 
-*October 2025 – Present*
-
-- Developed a certificate automation platform to completely eliminate manual certificate generation and distribution overhead.
-- Built a dynamic template editor featuring coordinate-based field mapping for highly customizable certificate layouts.
-- Automated bulk certificate generation and secure email delivery using CSV import, server-side PDF generation, and Gmail OAuth.
-- Implemented a local-first architecture with IndexedDB for highly responsive, offline-capable client-side data management.
+- Built a certificate automation platform that automates generation and distribution of certificates at scale.
+- Real usage: **995 active users** (GA4: Aug 1–Sep 20, 2026); 979 new users; 3m 37s average engagement
+- Dynamic template editor with coordinate-based field mapping for highly customizable certificate layouts.
+- Bulk certificate generation and secure email delivery via Gmail OAuth; server-side PDF generation for reliability.
+- Local-first architecture with IndexedDB for responsive, offline-capable client-side data management.
 - **Stack**: Next.js, FastAPI, Google OAuth, IndexedDB, Python
 
-### [SafeExam.in](https://safexam.in/)
+### <span class="note__heading-wrapper"><a href="https://safexam.in/" data-preview="/images/previews/projects/safexam.jpg">SafeExam.in</a><span class="note__heading-date">February 2026 – Present</span></span>
 
-*February 2026 – Present*
-
-- Developing a browser-based examination platform supporting MCQ assessments for institutional use.
-- Implemented browser activity monitoring to detect tab switching and window focus loss during exams.
-- Built an asynchronous autosave system to persist answers during unstable network conditions, reducing risk of answer loss.
+- Developed a browser-based examination platform for institutional assessments.
+- Real usage: ~50–60 students per regular test; 7–8 institutional assessments conducted; college-allocated budget ₹20,000
+- Implemented browser activity monitoring (tab switching, focus loss) and asynchronous autosave for network resilience.
+- **Learning from production**: A 150+ concurrent student deployment exposed database connection-pool limitations. This incident taught me that architecture decisions matter more than feature velocity, and that real usage patterns expose assumptions faster than any test can.
 - **Stack**: Next.js, FastAPI, PostgreSQL
 
-### [Priya Sarv Utthan Seva Sansthan (NGO Web Platform)](https://priyasarvutthan.org/)
+### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22">Rzult</a><span class="note__heading-date">January 2024 – February 2024</span></span>
 
-*December 2025 – Present (Freelance)*
-
-- Built and deployed an end-to-end production website for a client organization, including public-facing pages and administrative functionality.
-- Implemented a donation workflow with Razorpay payment gateway integration for secure online contributions.
-- Built a volunteer onboarding workflow with form-based registration and data collection.
-- Maintain the site in production with continuous deployment and updates.
-
-<h2 id="automation-and-tools">Automations & AI Pipelines</h2>
-
-### [Rzult](https://github.com/Akshatthakur22)
-
-*January 2024 – February 2024*
-
-- Developed an automated university result processing system to retrieve and organize university results, eliminating repetitive manual workflows.
-- Implemented OCR-based CAPTCHA recognition using OpenCV and ONNX Runtime to automate result retrieval from the university portal.
-- Engineered a multithreaded processing pipeline that retrieved and processed 300+ student results concurrently, reducing result collection from hours to seconds.
+- Developed an automated result retrieval system to solve repetitive university portal workflows.
+- OCR-based CAPTCHA recognition using OpenCV and ONNX Runtime; multithreaded concurrent processing.
+- Current usage: Active with one faculty member; system designed for 300+ concurrent requests.
+- Processing capacity: 300+ student results retrieved in ~45 seconds.
+- **Why archived**: University portal changed; rather than chase UI changes, I documented the learning about concurrent architecture.
 - **Stack**: Python, OpenCV, ONNX Runtime, Multithreading
 
-### [Calcuzy.app](https://calcuzy.app/)
+### <span class="note__heading-wrapper"><a href="https://priyasarvutthan.org/" data-preview="/images/previews/projects/priyasarv.jpg">Priya Sarv Utthan Seva Sansthan</a><span class="note__heading-date">December 2025 – Present (Freelance Client)</span></span>
 
-*January 2026 – Present*
+- Built full-stack production website for a real non-profit organization.
+- Real usage: **382 active users** (GA4: Feb 1–Sep 21, 2026); 380 new users; 2m 07s average engagement; 7 months in production
+- Full-stack implementation across frontend, backend, database, deployment, and ongoing maintenance.
+- Razorpay payment integration for secure online donations; volunteer onboarding workflows; admin dashboard for non-technical staff.
+- This project demonstrated the full scope of software delivery: discovery, design, implementation, deployment, and long-term maintenance.
+- **Stack**: Next.js, Node.js/Express, PostgreSQL, Razorpay, Vercel
 
-- Built a browser-based utility platform offering approximately 37 lightweight, client-side tools requiring no login.
-- Implemented structured JSON-LD metadata across tool pages to improve search indexing and organic discoverability.
-- Optimized tools to run entirely client-side, minimizing server dependency and load time.
+<h2 id="explorations-and-technical-work">Explorations & Technical Work</h2>
+
+### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22/FormSense_AI">FormSense AI</a><span class="note__heading-date">Ongoing</span></span>
+
+- Chrome extension for AI-assisted form filling using classification and heuristic detection.
+- Stack: FastAPI, ML classification (TF-IDF, logistic regression), ONNX
+- Exploration in integrating on-device ML with browser automation.
+
+### <span class="note__heading-wrapper"><a href="https://calcuzy.app/" data-preview="/images/previews/projects/calcuzy.jpg">Calcuzy.app</a><span class="note__heading-date">January 2026 – Present</span></span>
+
+- Browser-based utility platform offering ~37 lightweight client-side tools (unit converters, dev tools, cryptography, text utilities).
+- Zero-login approach; all computation happens client-side for privacy and speed.
+- Rapid experiment in product distribution, SEO, and tool discoverability.
 - **Stack**: Next.js, TypeScript, Tailwind CSS
 
-<h2 id="hackathons-and-research">Hackathons & Initiatives</h2>
+### <span class="note__heading-wrapper"><a href="https://cassette-share.vercel.app/" data-preview="/images/previews/projects/cassette.jpg">Cassette</a><span class="note__heading-date">August 2026 – Present</span></span>
 
-### [Hackwave 36-Hour National Hackathon](https://github.com/Akshatthakur22)
+- Live audio and media sharing platform with real-time peer-to-peer streaming and community features.
+- P2P architecture for low-latency broadcasting; persistent archive with on-demand playback.
+- Creator analytics, monetization tools, and multi-platform support (web, iOS, Android).
+- **Stack**: Node.js, TypeScript, React/React Native, WebRTC, AWS S3, PostgreSQL, Redis
 
-*April 2024*
+### Other Experiments
 
-- Collaborated with Team Tech Titans 2 to design and develop a working software solution during a national-level hackathon.
-- Rapidly architected full-stack features and integrated APIs under intense 36-hour sprint constraints.
+**L8r** — Task scheduling tool
+**IPO Tracker** — Stock market data exploration
 
-### [GFG Student Chapter (CDGI)](https://github.com/Akshatthakur22)
+<h2 id="community-and-leadership">Community & Leadership</h2>
 
-*September 2025 – Present*
+### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22">GFG Student Chapter (CDGI)</a><span class="note__heading-date">September 2025 – Present</span></span>
 
-- Lead technical coordination for workshops, hackathons, and coding events conducted by the GFG Student Chapter.
-- Delivered hands-on sessions on system design, Git version control workflows, and cloud deployment practices.
-- Managed end-to-end event technical operations, registration systems, and participant mentoring.
+- Technical Head leading workshops, hackathons, and coding events.
+- Delivered hands-on sessions on system design, Git workflows, and cloud deployment.
+- **Connection to work**: MailMyCertificate and SafeExam originated from operational problems identified through GFG events.
 
-### [Research Presenter – ICSEE 2024 (MANIT Bhopal)](/writing)
+### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22">Google Student Ambassador</a><span class="note__heading-date">2026 (Official Appointment)</span></span>
 
-*February 2024*
+- Selected to represent Google developer technologies and support student developer communities.
 
-- Presented a research paper on AI-assisted sustainable energy optimization systems at the International Conference on Sustainable Energy Engineering.
-- Explored predictive data-driven architectures for renewable energy grids and UN Sustainable Development Goals.
+### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22">ICSEE 2024 Research Presenter</a><span class="note__heading-date">February 2024 (MANIT Bhopal)</span></span>
 
-<h2 id="skills-and-coursework">Technical Skills & Background</h2>
+- Presented research paper on AI-assisted sustainable energy optimization systems.
+- Topic: Predictive data-driven architectures for renewable energy grids.
+- Publication: International Conference on Sustainable Energy Engineering
+
+### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22">HackWave 36-Hour National Hackathon</a><span class="note__heading-date">April 2024</span></span>
+
+- Collaborated with team (Tech Titans) to design and develop working solutions under sprint constraints.
+- Rapidly architected full-stack features and integrated APIs within 36-hour window.
+
+<h2 id="skills-and-context">Technical Skills & Background</h2>
 
 - **Languages**: Python, JavaScript, TypeScript
 - **Frameworks & Libraries**: Next.js, FastAPI, Flask, OpenCV
@@ -90,4 +103,4 @@ I build software and backend architectures to solve operational bottlenecks obse
 - **Tools & Platforms**: Git, Vercel, Google Workspace Admin
 - **Education**: B.Tech in Computer Science & Engineering (RGPV / CDGI Indore), CGPA: 7.68 / 10.0
 - **Relevant Coursework**: Data Structures & Algorithms, Operating Systems, Database Management Systems, Computer Networks, Software Engineering
-- **Certifications & Training**: Google Student Ambassador (2026), AWS Solutions Architecture Job Simulation (Forage, January 2026), IIT Bombay Spoken Tutorial (Python & Git, Score: 90%), GDSC Generative AI Study Jams (2025), Microsoft Power BI Training (2025)
+- **Professional Development**: Google Student Ambassador (2026), AWS Solutions Architecture Job Simulation (Jan 2026), IIT Bombay Spoken Tutorial Python & Git (Score: 90%), GDSC Generative AI Study Jams (2025)

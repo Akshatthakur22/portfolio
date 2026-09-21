@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PixelHeading from "../../components/PixelHeading.astro";
+import LinkPreview from "../../components/LinkPreview.astro";
 import { Content } from "../../notes/build.md";
 ---
 
@@ -20,4 +21,6 @@ import { Content } from "../../notes/build.md";
   <div class="section column note">
     <Content />
   </div>
+
+  <LinkPreview />
 </BaseLayout>

@@ -28,7 +28,7 @@ export const site = {
   name: "Akshat",
   /** The wordmark expands from `name` to this on hover. */
   fullName: "Akshat Thakur",
-  aliasNote: "Hey, I’m Akshat Thakur, a software developer building full-stack and backend systems.",
+  aliasNote: "Hey, I'm Akshat Thakur, a software developer building full-stack and backend systems.",
   role: "Software Developer & Full-Stack Engineer",
   location: "Indore, MP, India",
   email: "akshatthakur22@gmail.com",
@@ -37,7 +37,7 @@ export const site = {
 
 export const about = {
   greeting: "hey, nice to meet you!",
-  bio: "I’m a Computer Science student and software developer from Indore, India. I enjoy building thoughtful digital products, learning by building, and turning ideas into things that actually work. Currently exploring full-stack development, AI, and product engineering.",
+  bio: "Software developer who finds real operational problems and builds practical software to solve them. I design, ship, and maintain products that people actually use.",
 } as const;
 
 /** The plain-text description. */
@@ -79,7 +79,7 @@ export const profileLinks: readonly SiteLink[] = [
 export const spotify = {
   playlistUrl: "https://open.spotify.com/playlist/16OkASE0kyvjir39bxDYMN?si=WBRymbAFTS2c5lh8AHXSQA",
   embedUrl: "https://open.spotify.com/embed/playlist/16OkASE0kyvjir39bxDYMN?utm_source=generator",
-  title: "Akshat’s listening rotation",
+  title: "Akshat's listening rotation",
 } as const;
 
 /** The non-work bits. Kept personal, witty, and authentic. */
@@ -88,7 +88,7 @@ export const lifeSections: readonly LifeSection[] = [
     title: "Building things",
     eyebrow: "The itch to create",
     note: "I have a hard time leaving ideas sitting in a notes app. When an everyday friction annoys me or an exciting idea strikes, my instinct is to open an editor and hack together a tool that works. Turning random thoughts into working products is my absolute favorite pastime.",
-    link: { label: "Check out what I’ve built", href: "/build" },
+    link: { label: "Check out what I've built", href: "/build" },
   },
   {
     title: "Art & sketching",
@@ -98,7 +98,7 @@ export const lifeSections: readonly LifeSection[] = [
   {
     title: "Cricket & sports",
     eyebrow: "Pitch & courts",
-    note: "Unapologetically a cricket romantic at heart — I can debate field placements, bowling spells, and match tactics for hours. When I’m not glued to a match, you’ll catch me on a badminton court, shooting hoops in basketball, or plotting moves in chess.",
+    note: "Unapologetically a cricket romantic at heart — I can debate field placements, bowling spells, and match tactics for hours. When I'm not glued to a match, you'll catch me on a badminton court, shooting hoops in basketball, or plotting moves in chess.",
   },
   {
     title: "Classic comedies",
@@ -113,7 +113,7 @@ export const lifeSections: readonly LifeSection[] = [
   {
     title: "Curiosity & research",
     eyebrow: "First-principles thinking",
-    note: "I love digging until I hit the physics of how things actually tick under the hood. Explored academic research by presenting a paper at ICSEE 2024 (MANIT Bhopal) on sustainable energy and diving into quantum hardware bottlenecks just to see what’s possible.",
+    note: "I love digging until I hit the physics of how things actually tick under the hood. Explored academic research by presenting a paper at ICSEE 2024 (MANIT Bhopal) on sustainable energy and diving into quantum hardware bottlenecks just to see what's possible.",
     link: { label: "Read the research", href: "/writing" },
   },
 ];
@@ -251,5 +251,10 @@ export const stripPhotos: readonly Photo[] = [
     width: 1296,
     height: 864,
   },
+  {
+    src: "/images/16.png",
+    alt: "Student developers collaborating and networking at technology conference or community event",
+    width: 1444,
+    height: 898,
+  },
 ];
-

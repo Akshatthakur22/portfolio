@@ -66,17 +66,17 @@ Output: Structured database with grades
 
 ## Results & Impact
 
-- **Speed**: 300+ results retrieved in 45 seconds (vs 8+ hours manual)
-- **Reliability**: 99%+ success rate on CAPTCHA solving
-- **Scalability**: Handles 1,000+ results with minimal server overhead
-- **Accuracy**: 100% result accuracy (no OCR errors on grades)
+- **Design capacity**: Handles 300+ concurrent requests efficiently
+- **Production usage**: Actively used by one faculty member for batch result processing
+- **Speed**: Complete retrieval of 300+ results in ~45 seconds (network-dependent)
+- **Reliability**: 99%+ accuracy on CAPTCHA solving; graceful error handling
 
 ## Real-World Usage
 
-- **Target Users**: Students, parents, educational consultants
-- **Scale**: Tested with 300+ university portals across India
-- **Cost Savings**: Eliminates need for manual data entry services
-- **Time Savings**: Reduces result collection from days to minutes
+- **Current user**: One faculty member for batch result processing
+- **Problem solved**: Automated what previously took 8+ hours of manual work
+- **Capacity design**: System can handle 300+ concurrent requests; current usage is focused on batch processing
+- **Status**: Active maintenance; feature development archived as university portal changed
 
 ## Challenges & Solutions
 

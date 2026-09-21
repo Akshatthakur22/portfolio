@@ -19,6 +19,17 @@ links:
 
 MailMyCertificate solves a critical operational bottleneck: the tedious manual process of generating and distributing certificates. Whether for workshops, competitions, or training programs, organizing certificates typically involves hours of repetitive work. This platform automates the entire workflow from template design to delivery.
 
+## Real Usage
+
+**GA4 Metrics (Aug 1–Sep 20, 2026):**
+- 995 active users
+- 979 new users
+- 3m 37s average engagement time
+- ~1.8K certificate-tool page views
+- ~30K total events
+
+This reflects genuine adoption across multiple organizations.
+
 ## Problem Solved
 
 Before MailMyCertificate, organizations faced:

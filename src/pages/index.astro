@@ -87,27 +87,29 @@ const links = profileLinks.map((link) => ({
   </section>
 
   <section class="section column" aria-labelledby="home-building">
-    <SectionHead id="home-building" label="Build" href="/build" seeAll="see everything" />
-    <p class="build-note">Things I&rsquo;ve worked on.</p>
+    <SectionHead id="home-building" label="Selected Work" href="/build" seeAll="see everything" />
+    <p class="build-note">Products I&rsquo;ve built and shipped.</p>
     <ul class="rows">
       {[
         {
-          title: "Full-Stack & Backend Systems",
+          title: "Products & Systems",
           aside: "Production",
-          note: "Certificate automation (MailMyCertificate), proctoring systems (SafeExam.in), and client NGO web infrastructure.",
-          href: "/build#systems-and-platforms",
+          note: "MailMyCertificate (995 active users), SafeExam institutional proctoring, Rzult automation, and client NGO platform.",
+          href: "/build#products-and-systems",
+          preview: "/images/previews/projects/mailmycertificate.jpg",
         },
         {
-          title: "Automations & AI Pipelines",
-          aside: "Python / Vision",
-          note: "High-concurrency result parsers (Rzult), ONNX CAPTCHA recognition, and client-side web utility suites (Calcuzy.app).",
-          href: "/build#automation-and-tools",
+          title: "Explorations & Technical Work",
+          aside: "Learning",
+          note: "FormSense AI (ML classification), Calcuzy utilities (~37 tools), and other technical experiments.",
+          href: "/build#explorations-and-technical-work",
+          preview: "/images/previews/projects/calcuzy.jpg",
         },
         {
-          title: "Hackathons & Community",
+          title: "Community & Leadership",
           aside: "Initiatives",
-          note: "Hackwave 36-Hour National Hackathon, GFG Technical Head sessions, and Google Student Ambassador initiatives.",
-          href: "/build#hackathons-and-research",
+          note: "GFG Technical Head, Google Student Ambassador, ICSEE 2024 research, hackathons.",
+          href: "/build#community-and-leadership",
         },
       ].map((project) => (
         <LinkRow
@@ -115,6 +117,7 @@ const links = profileLinks.map((link) => ({
           aside={project.aside}
           note={project.note}
           href={project.href}
+          preview={project.preview}
         />
       ))}
     </ul>

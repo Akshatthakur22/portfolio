@@ -975,6 +975,87 @@ button {
   vertical-align: 0.08em;
 }
 
+/* Title and date in heading — responsive layout with wrapping on narrow screens */
+.note__heading-wrapper {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.note__heading-wrapper a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  flex: 1 1 auto;
+  min-width: 0;
+  /* Allow title to wrap if extremely long, but stays on one line in normal cases */
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.note__heading-date {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 0.75em;
+  color: var(--faint);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  /* Preserve readability; prevent aggressive squishing */
+  min-width: max-content;
+}
+
+/* Tablet (768px down to 640px) — date stays on same line unless very tight */
+@media (max-width: 768px) {
+  .note__heading-wrapper {
+    gap: 1rem;
+  }
+
+  .note__heading-date {
+    font-size: 0.72em;
+  }
+}
+
+/* Mobile (≤640px) — allow natural wrapping without forcing single line */
+@media (max-width: 640px) {
+  .note__heading-wrapper {
+    /* Keep flex-wrap: wrap to allow date to move to next line if needed */
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    /* On mobile, prefer baseline for consistency with text flow */
+    align-items: baseline;
+  }
+
+  .note__heading-wrapper a {
+    /* Title can use full width or share space; allows natural wrapping */
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: inherit;
+  }
+
+  .note__heading-date {
+    /* Date stays compact; will wrap to next line naturally if space unavailable */
+    flex: 0 0 auto;
+    font-size: 0.68em;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: max-content;
+  }
+}
+
+/* Very small screens (≤480px) — tighter spacing, more comfortable wrapping */
+@media (max-width: 480px) {
+  .note__heading-wrapper {
+    gap: 0.4rem 0.6rem;
+  }
+
+  .note__heading-date {
+    font-size: 0.65em;
+  }
+}
+
 /* ------------------------------------------------------------------
    Page heading icon
    The canvas is created by the pixel engine and never carries Astro's

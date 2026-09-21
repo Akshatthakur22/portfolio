@@ -143,11 +143,31 @@ Web infrastructure platform supporting community initiatives and social impact. 
 
 ---
 
+### 5. Cassette — Live Audio & Media Sharing Platform
+**URL:** https://cassette-share.vercel.app/
+
+Next-generation audio and media sharing platform with real-time peer-to-peer streaming and community features. Capabilities include:
+- Live P2P audio streaming with low latency (<350ms)
+- Persistent archive of broadcasts with on-demand playback
+- Creator analytics and monetization tools
+- Community discovery and following system
+- Multi-platform support (web, iOS, Android)
+- Secure storage and encrypted streaming
+- Real-time transcription and accessibility features
+- DMCA handling and content moderation
+
+**Technology Stack:** Node.js backend, React/React Native frontend, WebRTC for P2P streaming, AWS S3 for archive storage, PostgreSQL and Redis for state management.
+
+**Use Cases:** Music communities, podcast networks, radio broadcasting, DJ performances, language learning groups, social audio communities, independent creators.
+
+---
+
 ### Deployment Status
 - **SafeExam.in**: ✅ Production (active users)
 - **MailMyCertificate**: ✅ Production (active users)
 - **Calcuzy**: ✅ Production (publicly available)
 - **Priya Sarvutthan**: ✅ Production (community active)
+- **Cassette**: ✅ Closed Beta (active development)
 
 ---
 
@@ -171,6 +191,7 @@ Web infrastructure platform supporting community initiatives and social impact. 
     - MailMyCertificate: https://mailmycertificate.tech/
     - Calcuzy: https://calcuzy.app/
     - Priya Sarvutthan: https://priyasarvutthan.org/
+    - Cassette: https://cassette-share.vercel.app/
 
 - **Writing (/writing)**
   - Research papers and technical analysis
@@ -338,6 +359,9 @@ Calcuzy is an AI-powered utility application suite providing intelligent calcula
 **What is Priya Sarvutthan?**
 Priya Sarvutthan is a community-focused NGO platform providing web infrastructure and services for social impact. Visit https://priyasarvutthan.org/
 
+**What is Cassette?**
+Cassette is a live audio and media sharing platform enabling real-time peer-to-peer streaming with community features, creator analytics, and persistent broadcast archives. Available at https://cassette-share.vercel.app/
+
 **Voice Search Ready Phrases:**
 - "Show me Akshat's projects"
 - "What's Akshat Thakur's email"
@@ -347,6 +371,8 @@ Priya Sarvutthan is a community-focused NGO platform providing web infrastructur
 - "Visit SafeExam online proctoring"
 - "Go to MailMyCertificate website"
 - "Open Calcuzy app"
+- "Stream audio on Cassette"
+- "Use Cassette for live audio sharing"
 
 ---
 
@@ -445,6 +471,12 @@ All verifiable information on this site can be confirmed through:
 - MailMyCertificate
 - Calcuzy app
 - Online proctoring
+- Cassette audio platform
+- Live audio streaming
+- P2P streaming
+- Podcast platform
+- Music streaming platform
+- Community audio
 
 **Long-tail Keywords:**
 - "Full-stack developer from Indore"
@@ -456,6 +488,10 @@ All verifiable information on this site can be confirmed through:
 - "MailMyCertificate automation"
 - "Calcuzy calculator app"
 - "Priya Sarvutthan NGO"
+- "Cassette live audio streaming"
+- "P2P audio broadcasting platform"
+- "Independent podcast hosting"
+- "Community music streaming"
 
 ---
 
