@@ -193,7 +193,8 @@ export function mountSound() {
         if (target) {
           const sfx = target.getAttribute("data-sfx") ?? "row";
           play(sfx);
-          haptic(sfx === "name" ? 16 : 8);
+          // Disable haptics on mobile to prevent excessive vibration during scrolling
+          // haptic(sfx === "name" ? 16 : 8);
         }
       }
     },
@@ -209,7 +210,7 @@ export function mountSound() {
       allReveals.forEach((el) => el.classList.remove("is-active"));
       if (willBeActive) {
         nameTarget.classList.add("is-active");
-        haptic(14);
+        // Haptics disabled on mobile - removed: haptic(14);
       }
     } else {
       allReveals.forEach((el) => el.classList.remove("is-active"));
