@@ -1,0 +1,85 @@
+---
+import LinkRow from './LinkRow.astro';
+import { resumeData } from '../data/resume';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showInline?: boolean;
+}
+
+const { 
+  title = "Get my Resume", 
+  description = resumeData.description,
+  showInline = false,
+} = Astro.props;
+---
+
+{showInline ? (
+  <div class="resume-inline">
+    <LinkRow 
+      title={resumeData.title}
+      href={resumeData.filePath}
+      aside="PDF"
+      note={description}
+    />
+  </div>
+) : (
+  <section class="resume-section">
+    <div class="resume-header">
+      <h2 class="resume-title">{title}</h2>
+      {description && <p class="resume-description">{description}</p>}
+    </div>
+    
+    <ul class="resume-links">
+      <LinkRow 
+        title={resumeData.title}
+        href={resumeData.filePath}
+        aside="PDF"
+        note={description}
+      />
+    </ul>
+  </section>
+)}
+
+<style>
+  .resume-section {
+    margin: 3rem 0;
+    padding: 2rem 0;
+  }
+
+  .resume-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .resume-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .resume-description {
+    font-size: 0.95rem;
+    color: var(--text-secondary, #666);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .resume-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .resume-section {
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+    }
+
+    .resume-title {
+      font-size: 1.25rem;
+    }
+  }
+</style>

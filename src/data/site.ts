@@ -214,12 +214,6 @@ export const photos: readonly Photo[] = [
     height: 1200,
   },
   {
-    src: "/images/vibe-with-hermes.jpg",
-    alt: "Room setup for Vibe With Hermes AI agent workshop beneath 'Never Stop Building' wall art installation",
-    width: 1800,
-    height: 1202,
-  },
-  {
     src: "/images/16.png",
     alt: "Student developers collaborating and networking at technology conference or community event",
     width: 1444,
