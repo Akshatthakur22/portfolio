@@ -7,7 +7,6 @@ import SectionHead from "../components/SectionHead.astro";
 import LinkRow from "../components/LinkRow.astro";
 import LinkPreview from "../components/LinkPreview.astro";
 import ResearchCard from "../components/ResearchCard.astro";
-import ResumeDownload from "../components/ResumeDownload.astro";
 import { about, profileLinks, site, stripPhotos } from "../data/site";
 import { homeMetadata } from "../data/metadata";
 import { existsSync } from "node:fs";
@@ -17,8 +16,6 @@ import { period } from "../lib/format";
 const roles = (await getCollection("roles")).sort(
   (a, b) => a.data.displayOrder - b.data.displayOrder,
 );
-
-const strip = stripPhotos;
 
 /** Research papers and writing items. */
 const posts = (await getCollection("writing"))
@@ -87,10 +84,6 @@ const links = profileLinks.map((link) => ({
     </ul>
   </section>
 
-  <section class="section column">
-    <ResumeDownload showInline={true} />
-  </section>
-
   <section class="section column" aria-labelledby="home-building">
     <SectionHead id="home-building" label="Selected Work" href="/build" seeAll="see everything" />
     <p class="build-note">Products I&rsquo;ve built and shipped.</p>
@@ -144,7 +137,7 @@ const links = profileLinks.map((link) => ({
     <SectionHead id="home-pictures" label="Pictures" href="/pictures" seeAll="see the full gallery" />
     <p class="pictures-note">A few frames from hackathons, technical conferences, and builder communities I&rsquo;ve been part of.</p>
     <a class="strip" href="/pictures" data-sfx="row" aria-label="Open the pictures page">
-      {strip.map((photo, index) => (
+      {stripPhotos.map((photo, index) => (
         <img
           src={photo.src}
           alt=""

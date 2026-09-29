@@ -19,6 +19,9 @@ const papers = (await getCollection("writing")).sort(
     <p class="writing-intro">
       I don&rsquo;t only build software and run operations. I also spend time understanding systems from first principles&mdash;exploring physical bottlenecks in quantum hardware and data-driven architectures for sustainable energy.
     </p>
+    <div class="writing-credibility">
+      <p><strong>Research Credibility Note:</strong> Research papers are co-authored and presented at academic conferences. Quantitative data in papers comes from peer-reviewed literature and cited sources, not original experimental measurements. Where our analysis applies domain expertise to literature findings, this is clearly distinguished from published data.</p>
+    </div>
   </header>
 
   <main id="main" class="section column" aria-labelledby="research-papers">
@@ -43,6 +46,27 @@ const papers = (await getCollection("writing")).sort(
     font-size: 1.02rem;
     line-height: 1.65;
     text-wrap: pretty;
+  }
+
+  .writing-credibility {
+    max-width: 65ch;
+    margin-top: 1.2rem;
+    padding: 0.85rem 1rem;
+    background: color-mix(in srgb, var(--accent-soft) 50%, transparent);
+    border-left: 2px solid var(--rule-strong);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .writing-credibility p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .writing-credibility strong {
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .section-note {

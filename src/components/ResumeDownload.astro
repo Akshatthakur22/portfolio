@@ -5,25 +5,32 @@ import { resumeData } from '../data/resume';
 interface Props {
   title?: string;
   description?: string;
-  showInline?: boolean;
+  variant?: 'full' | 'inline';
 }
 
 const { 
-  title = "Get my Resume", 
+  title = "Resume", 
   description = resumeData.description,
-  showInline = false,
+  variant = 'inline',
 } = Astro.props;
+
+// Format the last updated date nicely
+const lastUpdated = new Date(resumeData.lastUpdated);
+const formattedDate = lastUpdated.toLocaleDateString('en-US', { 
+  year: 'numeric', 
+  month: 'short' 
+});
 ---
 
-{showInline ? (
-  <div class="resume-inline">
+{variant === 'inline' ? (
+  <ul class="resume-inline">
     <LinkRow 
       title={resumeData.title}
       href={resumeData.filePath}
-      aside="PDF"
+      aside={formattedDate}
       note={description}
     />
-  </div>
+  </ul>
 ) : (
   <section class="resume-section">
     <div class="resume-header">
@@ -35,7 +42,7 @@ const {
       <LinkRow 
         title={resumeData.title}
         href={resumeData.filePath}
-        aside="PDF"
+        aside={formattedDate}
         note={description}
       />
     </ul>
@@ -43,6 +50,12 @@ const {
 )}
 
 <style>
+  .resume-inline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
   .resume-section {
     margin: 3rem 0;
     padding: 2rem 0;

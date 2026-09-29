@@ -173,7 +173,7 @@ Most platforms choose: either live (ephemeral) or archive (persistent). Cassette
 
 ## Development Timeline
 
-**Started**: August 2026  
+**Started**: August 2025  
 **Status**: Active Development  
 **Current Phase**: Core features + closed beta  
 **Next Phase**: Public launch Q1 2027
