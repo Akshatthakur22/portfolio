@@ -113,7 +113,7 @@ Chrome, Firefox, Safari, Edge (last 2 versions). Mobile browsers work but aren't
 No. Questions are served dynamically and not cached. Screenshots and downloads are blocked via JavaScript.
 
 **Q: What's the maximum number of concurrent exam takers?**
-Scales horizontally. Current setup supports 500+ concurrent users on managed PostgreSQL.
+The last documented deployment involved 150+ students and exposed database connection-pool limits. The case study describes the incident and changes made afterward; it does not claim a newly verified maximum capacity.
 
 ## Related Technical Explorations
 

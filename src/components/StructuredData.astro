@@ -3,7 +3,7 @@
  * StructuredData Component
  * 
  * Generates Schema.org JSON-LD structured data for various page types.
- * Supports: Article, CreativeWork, BreadcrumbList, FAQ, SoftwareApplication, LocalBusiness
+ * Supports: Article and CreativeWork
  * 
  * Usage:
  * <StructuredData 
@@ -20,10 +20,11 @@ interface ArticleProps {
   type: 'article';
   title: string;
   description: string;
+  url: string;
+  image: string;
   datePublished?: string;
   dateModified?: string;
-  author?: string;
-  institution?: string;
+  authors?: string[];
   pdfUrl?: string;
   tags?: string[];
 }
@@ -32,36 +33,14 @@ interface CreativeWorkProps {
   type: 'creativeWork';
   title: string;
   description: string;
+  url: string;
   datePublished?: string;
   dateModified?: string;
   author?: string;
-  url?: string;
   image?: string;
 }
 
-interface BreadcrumbProps {
-  type: 'breadcrumb';
-  items: Array<{ name: string; url: string }>;
-}
-
-interface FAQProps {
-  type: 'faq';
-  items: Array<{ question: string; answer: string }>;
-}
-
-interface SoftwareApplicationProps {
-  type: 'softwareApplication';
-  title: string;
-  description: string;
-  url: string;
-  image?: string;
-  applicationCategory: string;
-  operatingSystem?: string[];
-  ratingValue?: number;
-  ratingCount?: number;
-}
-
-type Props = ArticleProps | CreativeWorkProps | BreadcrumbProps | FAQProps | SoftwareApplicationProps;
+type Props = ArticleProps | CreativeWorkProps;
 
 const props = Astro.props as Props;
 const { type } = props;
@@ -73,21 +52,19 @@ if (type === 'article') {
   schemaData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${p.url}#article`,
+    url: p.url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': p.url },
     headline: p.title,
     description: p.description,
+    image: [p.image],
     ...(p.datePublished && { datePublished: p.datePublished }),
     ...(p.dateModified && { dateModified: p.dateModified }),
-    ...(p.author && {
-      author: {
+    ...(p.authors?.length && {
+      author: p.authors.map((name) => ({
         '@type': 'Person',
-        name: p.author,
-      },
-    }),
-    ...(p.institution && {
-      publisher: {
-        '@type': 'Organization',
-        name: p.institution,
-      },
+        name,
+      })),
     }),
     ...(p.tags && {
       keywords: p.tags.join(', '),
@@ -107,6 +84,7 @@ if (type === 'creativeWork') {
   schemaData = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
+    '@id': `${p.url}#project`,
     name: p.title,
     description: p.description,
     ...(p.datePublished && { datePublished: p.datePublished }),
@@ -117,61 +95,11 @@ if (type === 'creativeWork') {
         name: p.author,
       },
     }),
-    ...(p.url && { url: p.url }),
-    ...(p.image && { image: p.image }),
-  };
-}
-
-if (type === 'breadcrumb') {
-  const p = props as BreadcrumbProps;
-  schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: p.items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-}
-
-if (type === 'faq') {
-  const p = props as FAQProps;
-  schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: p.items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
-}
-
-if (type === 'softwareApplication') {
-  const p = props as SoftwareApplicationProps;
-  schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: p.title,
-    description: p.description,
     url: p.url,
     ...(p.image && { image: p.image }),
-    applicationCategory: p.applicationCategory,
-    ...(p.operatingSystem && { operatingSystem: p.operatingSystem }),
-    ...(p.ratingValue && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: p.ratingValue,
-        ratingCount: p.ratingCount || 1,
-      },
-    }),
   };
 }
+
 ---
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(schemaData)} />

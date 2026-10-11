@@ -5,6 +5,7 @@ import Portrait from "../components/Portrait.astro";
 import NameReveal from "../components/NameReveal.astro";
 import SectionHead from "../components/SectionHead.astro";
 import LinkRow from "../components/LinkRow.astro";
+import ExperienceRow from "../components/ExperienceRow.astro";
 import LinkPreview from "../components/LinkPreview.astro";
 import ResearchCard from "../components/ResearchCard.astro";
 import { about, profileLinks, site, stripPhotos } from "../data/site";
@@ -35,10 +36,7 @@ const links = profileLinks.map((link) => ({
 }));
 ---
 
-<BaseLayout 
-  title={site.name} 
-  description={homeMetadata.description}
->
+<BaseLayout title={homeMetadata.title} description={homeMetadata.description} home>
   <section class="hero column">
     <div class="hero__text">
       <h1 class="hero__name"><NameReveal variant="hero" /></h1>
@@ -66,19 +64,31 @@ const links = profileLinks.map((link) => ({
     </div>
 
     <div class="hero__figure">
-      <Portrait alt={`${site.name}, drawn in coloured pencil`} />
+      <Portrait alt={`${site.fullName}, drawn in coloured pencil`} />
     </div>
   </section>
 
   <section class="section column" aria-labelledby="home-work">
-    <SectionHead id="home-work" label="Work experience" />
+    <SectionHead id="home-work" label="Experience" />
     <ul class="rows">
       {roles.map((role) => (
-        <LinkRow
+        <ExperienceRow
+          id={role.id}
           title={role.data.organization}
-          aside={period(role.data.start, role.data.end)}
-          note={role.data.role}
-          href={role.data.href ?? "/build"}
+          role={role.data.role}
+          period={period(role.data.start, role.data.end)}
+          summary={role.data.summary}
+          actionLabel={
+            role.id === "priya-sarv-utthan" ? "Visit website" :
+            role.id === "gfg-cdgi" ? "View MailMyCertificate" :
+            "View experience"
+          }
+          actionHref={
+            role.id === "priya-sarv-utthan" ? role.data.href :
+            role.id === "gfg-cdgi" ? "/build/mail-my-certificate" :
+            undefined
+          }
+          external={role.id === "priya-sarv-utthan"}
         />
       ))}
     </ul>

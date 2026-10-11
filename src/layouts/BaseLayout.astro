@@ -5,33 +5,34 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SoundEffects from "../components/SoundEffects.astro";
 import { profileLinks, site } from "../data/site";
-import { generateBreadcrumbs, generateBreadcrumbSchema } from "../lib/breadcrumbs";
+import { generateBreadcrumbs, generateBreadcrumbSchema, type BreadcrumbItem } from "../lib/breadcrumbs";
 
 interface Props {
   title: string;
   description: string;
   /** For pages that are reachable but deliberately not surfaced yet. */
   noindex?: boolean;
+  home?: boolean;
+  ogType?: "website" | "article";
+  breadcrumbItems?: BreadcrumbItem[];
 }
 
-const { title, description, noindex = false } = Astro.props;
-const isHomeTitle = title === site.name;
-
-// The tab just says "Akshat" on the home page — a tab is not the place for a job
-// title. Sub-pages stay prefixed so a row of tabs is still tellable apart.
-const pageTitle = isHomeTitle ? site.name : `${title} · ${site.name}`;
-
-// Link previews get the fuller line.
-const shareTitle = isHomeTitle ? `${site.name} · ${site.role}` : pageTitle;
+const { title, description, noindex = false, home = false, ogType = "website", breadcrumbItems } = Astro.props;
+const pageTitle = home ? title : `${title} · ${site.fullName}`;
 const year = new Date().getFullYear();
 
 /** Absolute, because scrapers do not resolve relative image paths. */
-const ogImage = new URL("/og.jpg", Astro.site ?? "https://akshatt.in").href;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = new URL("/og.jpg", Astro.site ?? site.url).href;
+const profileImage = new URL("/portrait/real.webp", Astro.site ?? site.url).href;
+const canonicalPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/+$/, "") : "/";
+const canonical = noindex ? undefined : new URL(canonicalPath, Astro.site ?? site.url).href;
 
 // Generate breadcrumbs for schema
-const breadcrumbs = generateBreadcrumbs(Astro.url.pathname);
-const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
+const breadcrumbs = breadcrumbItems ?? generateBreadcrumbs(canonicalPath);
+const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs, site.url);
+const sameAs = profileLinks
+  .filter((link) => link.href.startsWith("https://"))
+  .map((link) => link.href);
 ---
 
 <!doctype html>
@@ -49,7 +50,7 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#fcfcfc" />
     <script is:inline>
       (function() {
@@ -65,21 +66,24 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
     </script>
     <meta name="author" content={site.fullName} />
     <meta property="og:site_name" content={site.fullName} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={shareTitle} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.fullName}, ${site.role}`} />
+    <meta property="og:image:alt" content={`Illustrated portrait of ${site.fullName}, ${site.role}`} />
     {canonical && <meta property="og:url" content={canonical} />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@akshatt66612958" />
     <meta name="twitter:creator" content="@akshatt66612958" />
-    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={`Illustrated portrait of ${site.fullName}, ${site.role}`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <script type="text/javascript" is:inline>
@@ -94,19 +98,14 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
       "@graph": [
         {
           "@type": "Person",
-          "@id": "https://akshatt.in/#person",
+          "@id": `${site.url}/#person`,
           "name": site.fullName,
           "alternateName": site.name,
           "jobTitle": site.role,
-          "url": "https://akshatt.in",
-          "image": ogImage,
+          "url": site.url,
+          "image": profileImage,
           "email": site.email,
-          "telephone": site.phone,
-          "sameAs": [
-            "https://github.com/Akshatthakur22",
-            "https://x.com/akshatt66612958",
-            "https://www.linkedin.com/in/akshatthakur22/"
-          ],
+          "sameAs": sameAs,
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Indore",
@@ -116,33 +115,19 @@ const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs);
         },
         {
           "@type": "WebSite",
-          "@id": "https://akshatt.in/#website",
-          "url": "https://akshatt.in",
+          "@id": `${site.url}/#website`,
+          "url": site.url,
           "name": site.fullName,
-          "description": description,
+          "description": site.description,
           "creator": {
-            "@id": "https://akshatt.in/#person"
+            "@id": `${site.url}/#person`
           },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://akshatt.in/build",
-            "query-input": "required name=search_term_string"
-          }
-        },
-        {
-          "@type": "Organization",
-          "@id": "https://akshatt.in/#organization",
-          "name": site.fullName,
-          "url": "https://akshatt.in",
-          "logo": ogImage,
-          "description": "Portfolio and project showcase for Akshat Thakur, a full-stack software developer",
-          "founder": {
-            "@id": "https://akshatt.in/#person"
-          }
+          "publisher": { "@id": `${site.url}/#person` },
+          "inLanguage": "en-IN"
         }
       ]
     })} />
-    {breadcrumbs.length > 1 && (
+    {!noindex && breadcrumbs.length > 1 && (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
     )}
     <title>{pageTitle}</title>

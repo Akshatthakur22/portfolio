@@ -49,12 +49,6 @@ export default defineConfig({
     prefetchAll: true,
   },
 
-  // === REDIRECTS ===
-  redirects: {
-    "/reading": "/writing",
-    "/work": "/build",
-  },
-
   // === BUILD & OUTPUT ===
   output: "static",
   build: {

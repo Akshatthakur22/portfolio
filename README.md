@@ -1,7 +1,8 @@
-# Akshat's portfolio
+# Akshat Thakur's portfolio
 
-An Astro site about systems, communities, developer experience, and the work behind
-builder programs.
+An Astro portfolio for Akshat Thakur, a software developer and full-stack engineer in
+Indore, India. It brings his experience, projects, research, and professional profiles
+together in one place.
 
 ## Development
 
@@ -11,52 +12,39 @@ npm run dev      # http://localhost:4321
 npm run build    # astro check && astro build
 ```
 
-## Shape of the site
+## Public routes
 
-A narrow, typography-forward light page. The home page is a hub: each section shows a
-handful of entries and links through to a fuller page.
-
-| Route | What it holds |
+| Route | Content |
 | --- | --- |
-| `/` | Hero portrait, work, build, reading, listening, pictures |
-| `/work` | Career history, ordered editorially. |
-| `/build` | Initiatives, systems, and personal projects. |
-| `/reading` | Shelf and blogs. |
-| `/listening` | Spotify-powered current rotation. |
-| `/life` | Movies, movement, biryani, dream places, and other non-work notes. |
-| `/pictures` | Community photo archive with a lightbox |
+| `/` | Profile, experience, selected projects, research, and gallery preview |
+| `/build` | Projects and technical case studies |
+| `/writing` | Research papers and technical writing |
+| `/listening` | Current Spotify rotation |
+| `/pictures` | Community and event photographs |
+| `/life` | Personal interests beyond software |
+
+`/work` redirects to the experience section on the home page. `/reading` redirects to
+`/writing`. Experimental design labs are excluded from the sitemap and marked `noindex`.
 
 ## Content
 
-File-backed, no CMS. Collections live in `src/content/` and are typed in
+The site is file-backed. Collections live under `src/content/` and are typed in
 `src/content.config.ts`:
 
-- `roles/` — one file per organization. `displayOrder` controls its public position.
-- `projects/` — what was built or run. `org` points at a `roles` entry id, or `own` for
-  side projects. `category` places it under Initiatives, Systems, or Own projects on
-  `/build`. Give an entry a markdown body and it becomes an expandable case study.
-- `writing/` — published posts shown under Reading → Blogs. Rows link straight out to `url`.
-- `reading/` — Shelf entries; books are shown on `/reading`.
+- `roles/` — professional and community experience.
+- `projects/` — project descriptions and case studies shown on `/build`.
+- `writing/` — research papers and technical writing shown on `/writing`.
+- `reading/` — shelf data retained for design experiments.
 
-`src/data/site.ts` holds navigation, profile links, the configured Spotify playlist, and
-the gallery photo metadata.
-
+`src/data/site.ts` contains the canonical identity, profile links, navigation, playlist,
+and gallery metadata. Page metadata lives beside each route, and `src/pages/sitemap.xml.ts`
+generates the sitemap from the public routes and content collections.
 
 ## The portrait
 
-The hero portrait is a framework-free WebGL effect (`src/components/portrait/`). It
-cycles a set of restyled portraits and melts back to the real photo along a soft cursor
-trail; when nobody is touching it, a virtual cursor wanders the face on its own.
+The hero portrait is a framework-free WebGL effect in `src/components/portrait/`. It
+cycles through restyled portraits and reveals the real photo along a soft cursor trail.
+The real photo remains underneath as a fallback when WebGL is unavailable. Reduced
+motion renders a static frame, and the animation pauses when it scrolls out of view.
 
-It also drives the page's colour: every frame it reports a background and glow colour,
-which become the `--style-bg` and `--style-glow` custom properties. The accent colour is
-derived from `--style-glow`, so links, rules, and the wash behind the page all drift as
-the portrait changes.
-
-Textures live in `public/portrait/` — `real`, `lego`, `minecraft`, `roblox`, all the same
-square crop of the same pose. To replace them, drop in new files and update the paths at
-the top of `src/components/portrait/engine.ts`.
-
-Degradation is built in: the real photo sits underneath as a plain `<img>`, so no WebGL
-means no effect and no missing image. Reduced motion renders a single static frame
-instead of running the loop, and the loop pauses whenever the tile scrolls out of view.
+Portrait assets live in `public/portrait/`.

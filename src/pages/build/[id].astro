@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StructuredData from "../../components/StructuredData.astro";
 import { generateDynamicBreadcrumbs } from "../../lib/breadcrumbs";
-import { extractFAQsFromContent } from "../../lib/faq";
+import { site } from "../../data/site";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -17,59 +17,25 @@ const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 
-// Determine the application category for SoftwareApplication schema
-const applicationCategories: Record<string, string> = {
-  system: "SaaS / WebApplication",
-  automation: "Utility / Developer Tool",
-  personal: "Productivity Application",
-  hackathon: "Open Source Project",
-  community: "Community Platform",
-  program: "Educational Program",
-};
-
-const appCategory = applicationCategories[data.category] || "SoftwareApplication";
-
 // Generate breadcrumbs for this project
-const breadcrumbs = generateDynamicBreadcrumbs('/build', data.title);
+const breadcrumbs = generateDynamicBreadcrumbs('/build', data.title, project.id);
+const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.url).href;
 
-// Extract FAQs from project content
-const projectContent = project.body || '';
-const faqs = extractFAQsFromContent(projectContent);
 ---
 
 <BaseLayout
   title={`${data.title} · Build`}
   description={data.summary}
+  breadcrumbItems={breadcrumbs}
 >
   <StructuredData 
     type="creativeWork"
     title={data.title}
     description={data.summary}
     author="Akshat Thakur"
-    url={data.href || '#'}
+    url={canonicalUrl}
+    image={new URL("/og.jpg", site.url).href}
   />
-  {data.category !== "personal" && (
-    <StructuredData 
-      type="softwareApplication"
-      title={data.title}
-      description={data.summary}
-      url={data.href || '#'}
-      applicationCategory={appCategory}
-    />
-  )}
-  {breadcrumbs.length > 1 && (
-    <StructuredData 
-      type="breadcrumb"
-      items={breadcrumbs}
-    />
-  )}
-  {faqs.length > 0 && (
-    <StructuredData 
-      type="faq"
-      items={faqs}
-    />
-  )}
-
   <article class="project-page column column--wide">
     <nav class="project-nav" aria-label="Breadcrumb">
       <a href="/build" class="back-link" data-sfx="nav">
@@ -123,9 +89,9 @@ const faqs = extractFAQsFromContent(projectContent);
 
     <hr class="project-divider" />
 
-    <main class="project-content prose">
+    <section class="project-content prose" aria-label={`${data.title} project details`}>
       <Content />
-    </main>
+    </section>
 
     <footer class="project-footer">
       <div class="footer-nav">

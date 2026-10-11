@@ -386,6 +386,12 @@ button {
   transition: max-width 320ms var(--ease), opacity 220ms ease;
 }
 
+/* The full name is identity text, so it stays visible in the primary heading. */
+.name-reveal--hero .name-reveal__rest {
+  max-width: 6ch;
+  opacity: 1;
+}
+
 .name-reveal:hover .name-reveal__rest,
 .name-reveal.is-active .name-reveal__rest,
 .name-reveal__name:focus-visible .name-reveal__rest {

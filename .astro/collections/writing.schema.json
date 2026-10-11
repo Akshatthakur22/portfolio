@@ -38,6 +38,14 @@
     "pdfUrl": {
       "type": "string"
     },
+    "publishDate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updateDate": {
+      "type": "string",
+      "format": "date-time"
+    },
     "order": {
       "default": 1,
       "type": "number"

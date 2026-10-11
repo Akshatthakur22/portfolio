@@ -58,6 +58,8 @@ const writing = defineCollection({
     summary: z.string(),
     whyItMatters: z.string().optional(),
     pdfUrl: z.string().optional(),
+    publishDate: z.coerce.date().optional(),
+    updateDate: z.coerce.date().optional(),
     order: z.number().default(1),
     featured: z.boolean().default(true),
   }),

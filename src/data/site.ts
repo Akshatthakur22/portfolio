@@ -28,6 +28,8 @@ export const site = {
   name: "Akshat",
   /** The wordmark expands from `name` to this on hover. */
   fullName: "Akshat Thakur",
+  url: "https://akshatt.in",
+  description: "Official portfolio of Akshat Thakur, a software developer and full-stack engineer in Indore, India.",
   aliasNote: "Hey, I'm Akshat Thakur, a software developer building full-stack and backend systems.",
   role: "Software Developer & Full-Stack Engineer",
   location: "Indore, MP, India",
@@ -37,7 +39,7 @@ export const site = {
 
 export const about = {
   greeting: "hey, nice to meet you!",
-  bio: "Software developer who finds real operational problems and builds practical software to solve them. I design, ship, and maintain products that people actually use.",
+  bio: "I’m a software developer in Indore, India. I build full-stack products and backend systems, including MailMyCertificate and SafeExam, and explore quantum computing and sustainable energy through research.",
 } as const;
 
 /** The plain-text description. */
@@ -60,6 +62,7 @@ const allNavigation: readonly SiteLink[] = [
   { label: "writing", href: "/writing" },
   { label: "listening", href: "/listening" },
   { label: "pictures", href: "/pictures" },
+  { label: "life", href: "/life" },
 ];
 
 export const navigation: readonly SiteLink[] = allNavigation;
@@ -72,6 +75,8 @@ export const profileLinks: readonly SiteLink[] = [
     href: "https://www.linkedin.com/in/akshatthakur22/",
     preview: "/images/previews/linkedin.jpg",
   },
+  { label: "Product Hunt", href: "https://www.producthunt.com/@akshat_thakur3" },
+  { label: "Peerlist", href: "https://peerlist.io/akshatthakur22" },
   { label: "Email", href: "mailto:akshatthakur22@gmail.com" },
 ];
 

@@ -56,10 +56,10 @@ export function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
  * Generate breadcrumbs for dynamic routes with custom names
  * 
  * Usage for /build/safe-exam:
- * const breadcrumbs = generateDynamicBreadcrumbs('/build', 'SafeExam.in');
+ * const breadcrumbs = generateDynamicBreadcrumbs('/build', 'SafeExam.in', 'safe-exam');
  * // Returns: [{ name: 'Home', ... }, { name: 'Projects', ... }, { name: 'SafeExam.in', ... }]
  */
-export function generateDynamicBreadcrumbs(parentPath: string, itemName: string): BreadcrumbItem[] {
+export function generateDynamicBreadcrumbs(parentPath: string, itemName: string, itemId: string): BreadcrumbItem[] {
   const breadcrumbs: BreadcrumbItem[] = [
     { name: 'Home', url: '/' }
   ];
@@ -74,7 +74,7 @@ export function generateDynamicBreadcrumbs(parentPath: string, itemName: string)
   const parentName = names[parentSegment] || capitalize(parentSegment);
   
   breadcrumbs.push({ name: parentName, url: parentPath });
-  breadcrumbs.push({ name: itemName, url: `${parentPath}/${itemName}` });
+  breadcrumbs.push({ name: itemName, url: `${parentPath}/${encodeURIComponent(itemId)}` });
 
   return breadcrumbs;
 }
@@ -91,7 +91,7 @@ function capitalize(str: string): string {
  * 
  * This is used by search engines to display breadcrumb navigation in results
  */
-export function generateBreadcrumbSchema(breadcrumbs: BreadcrumbItem[]) {
+export function generateBreadcrumbSchema(breadcrumbs: BreadcrumbItem[], siteUrl = 'https://akshatt.in') {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -99,7 +99,7 @@ export function generateBreadcrumbSchema(breadcrumbs: BreadcrumbItem[]) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.url.startsWith('http') ? item.url : `https://akshatt.in${item.url}`,
+      item: item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`,
     })),
   };
 }

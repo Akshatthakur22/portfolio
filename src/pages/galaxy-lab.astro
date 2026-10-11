@@ -13,7 +13,7 @@ import Gallery from "../components/Gallery.astro";
 import { photos } from "../data/site";
 ---
 
-<BaseLayout title="Galaxy lab" description="A drifting perspective field of photographs behind the Pictures heading.">
+<BaseLayout title="Galaxy lab" description="A drifting perspective field of photographs behind the Pictures heading." noindex>
   <PhotoGalaxy photos={photos} count={24}>
     <PixelHeading title="Pictures" section="Pictures" scale={4} />
     <p class="galaxy-copy">

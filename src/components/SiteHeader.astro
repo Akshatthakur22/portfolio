@@ -8,11 +8,16 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
-const isActive = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
+const normalizePath = (path: string) => path.length > 1 ? path.replace(/\/+$/, "") : path;
+const normalizedCurrentPath = normalizePath(currentPath);
+const isActive = (href: string) => {
+  const normalizedHref = normalizePath(href);
+  return normalizedCurrentPath === normalizedHref || normalizedCurrentPath.startsWith(`${normalizedHref}/`);
+};
 
 // The home page already shows the name at hero scale; a second one in the
 // header just reads as a duplicate. Every other page keeps it as the way back.
-const isHome = currentPath === "/";
+const isHome = normalizedCurrentPath === "/";
 ---
 
 <header class:list={["site-header", "column", { "site-header--bare": isHome }]}>

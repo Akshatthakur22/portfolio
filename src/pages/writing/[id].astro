@@ -2,8 +2,8 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StructuredData from "../../components/StructuredData.astro";
-import { generateDynamicBreadcrumbs, generateBreadcrumbSchema } from "../../lib/breadcrumbs";
-import { extractFAQsFromContent } from "../../lib/faq";
+import { generateDynamicBreadcrumbs } from "../../lib/breadcrumbs";
+import { site } from "../../data/site";
 
 export async function getStaticPaths() {
   const posts = await getCollection("writing");
@@ -18,45 +18,34 @@ const { data } = post;
 const { Content } = await render(post);
 const authorsList = data.authors?.length ? data.authors.join(", ") : undefined;
 
-// Format dates for schema
-const publishDate = (data as any).publishDate ? new Date((data as any).publishDate).toISOString().split('T')[0] : undefined;
-const updateDate = (data as any).updateDate ? new Date((data as any).updateDate).toISOString().split('T')[0] : undefined;
+const toDateOnly = (date?: Date) => date?.toISOString().slice(0, 10);
+const publishDate = toDateOnly(data.publishDate);
+const updateDate = toDateOnly(data.updateDate);
 
 // Generate breadcrumbs for this article
-const breadcrumbs = generateDynamicBreadcrumbs('/writing', data.title);
+const breadcrumbs = generateDynamicBreadcrumbs('/writing', data.title, post.id);
+const canonicalUrl = new URL(`/writing/${encodeURIComponent(post.id)}`, site.url).href;
 
-// Extract FAQs from article content
-const articleContent = post.body || '';
-const faqs = extractFAQsFromContent(articleContent);
 ---
 
 <BaseLayout
   title={`${data.title} · Writing`}
   description={data.summary}
+  ogType="article"
+  breadcrumbItems={breadcrumbs}
 >
   <StructuredData 
     type="article"
     title={data.title}
     description={data.summary}
+    url={canonicalUrl}
+    image={new URL("/og.jpg", site.url).href}
     datePublished={publishDate}
     dateModified={updateDate}
-    author={data.authors?.[0]}
-    institution={data.institution}
+    authors={data.authors}
     tags={data.tags}
-    pdfUrl={data.pdfUrl}
+    pdfUrl={data.pdfUrl ? new URL(data.pdfUrl, site.url).href : undefined}
   />
-  {breadcrumbs.length > 1 && (
-    <StructuredData 
-      type="breadcrumb"
-      items={breadcrumbs}
-    />
-  )}
-  {faqs.length > 0 && (
-    <StructuredData 
-      type="faq"
-      items={faqs}
-    />
-  )}
   <article class="article-page column column--wide">
     <nav class="article-nav" aria-label="Breadcrumb">
       <a href="/writing" class="back-link" data-sfx="nav">
@@ -113,9 +102,9 @@ const faqs = extractFAQsFromContent(articleContent);
 
     <hr class="article-divider" />
 
-    <main class="article-content prose">
+    <section class="article-content prose" aria-label={`${data.title} article`}>
       <Content />
-    </main>
+    </section>
 
     <footer class="article-footer">
       {data.pdfUrl && (
