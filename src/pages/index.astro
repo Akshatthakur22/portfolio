@@ -147,15 +147,18 @@ const links = profileLinks.map((link) => ({
     <SectionHead id="home-pictures" label="Pictures" href="/pictures" seeAll="see the full gallery" />
     <p class="pictures-note">A few frames from hackathons, technical conferences, and builder communities I&rsquo;ve been part of.</p>
     <a class="strip" href="/pictures" data-sfx="row" aria-label="Open the pictures page">
-      {stripPhotos.map((photo, index) => (
-        <img
-          src={photo.src}
-          alt=""
-          width={photo.width}
-          height={photo.height}
-          loading={index === 0 ? "eager" : "lazy"}
-          decoding="async"
-        />
+      {stripPhotos.map((photo) => (
+        <picture>
+          <source srcset={photo.src.replace(/\.jpg$/, ".webp")} type="image/webp" />
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       ))}
     </a>
   </section>

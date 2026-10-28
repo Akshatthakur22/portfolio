@@ -235,26 +235,25 @@ export const stripPhotos: readonly Photo[] = [
   {
     src: "/images/1.jpg",
     alt: "Akshat Thakur presenting quantum computing research at ICSEE 2024 conference podium",
-    width: 1536,
-    height: 1024,
+    width: 800,
+    height: 533,
   },
   {
     src: "/images/3.jpg",
     alt: "Packed auditorium of student developers attending technology conference event",
-    width: 2226,
-    height: 1670,
+    width: 800,
+    height: 600,
   },
   {
     src: "/images/13.jpg",
     alt: "Hackathon team members seated at workbench with laptops during coding session",
-    width: 1600,
-    height: 1059,
+    width: 800,
+    height: 530,
   },
   {
     src: "/images/5.jpg",
     alt: "Large group of student developers gathered together celebrating after hackathon event",
-    width: 1296,
-    height: 864,
+    width: 800,
+    height: 533,
   },
-  
 ];

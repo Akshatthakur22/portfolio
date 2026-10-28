@@ -54,7 +54,7 @@ export default defineConfig({
   build: {
     // Optimize for production builds
     format: "directory",
-    inlineStylesheets: "auto",
+    inlineStylesheets: "always",
   },
 
   // === VITE CONFIG FOR OPTIMIZATION ===

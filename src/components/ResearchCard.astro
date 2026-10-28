@@ -52,7 +52,12 @@ const authorsList = data.authors?.length ? data.authors.join(", ") : undefined;
   )}
 
   <div class="research-card__footer">
-    <a class="research-card__deepdive" href={`/writing/${id}`} data-sfx="nav">
+    <a
+      class="research-card__deepdive"
+      href={`/writing/${id}`}
+      aria-label={`Read analysis of ${data.title}`}
+      data-sfx="nav"
+    >
       <span>Read analysis</span>
       <span aria-hidden="true">→</span>
     </a>

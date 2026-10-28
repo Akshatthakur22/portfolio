@@ -55,7 +55,7 @@
   --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif,
     system-ui, sans-serif;
   --sans: "Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --column: min(100% - 2.5rem, 46rem);
   --wide: min(100% - 2.5rem, 60rem);
@@ -116,21 +116,7 @@
   }
 }
 
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono[wght].ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono-Italic[wght].ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
 
 /* ------------------------------------------------------------------
    Base
@@ -379,22 +365,26 @@ button {
 .name-reveal__rest {
   display: inline-block;
   white-space: pre;
+  color: var(--name-accent);
+}
+
+.name-reveal--mark .name-reveal__rest {
   max-width: 0;
   overflow: hidden;
   opacity: 0;
-  color: var(--name-accent);
   transition: max-width 320ms var(--ease), opacity 220ms ease;
 }
 
-/* The full name is identity text, so it stays visible in the primary heading. */
+/* The full name is identity text in the hero, rendered immediately without delay or transition. */
 .name-reveal--hero .name-reveal__rest {
-  max-width: 6ch;
+  max-width: none;
   opacity: 1;
+  transition: none;
 }
 
-.name-reveal:hover .name-reveal__rest,
-.name-reveal.is-active .name-reveal__rest,
-.name-reveal__name:focus-visible .name-reveal__rest {
+.name-reveal--mark:hover .name-reveal__rest,
+.name-reveal--mark.is-active .name-reveal__rest,
+.name-reveal--mark .name-reveal__name:focus-visible .name-reveal__rest {
   max-width: 6ch;
   opacity: 1;
 }

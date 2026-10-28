@@ -1,7 +1,7 @@
 import { FULL_VERT, TRAIL_FRAG, LEGO_FRAG } from "./shaders";
 
 /** Also used by Portrait.astro for the still fallback, so it stays the one source. */
-export const REAL_URL = "/portrait/real.jpg";
+export const REAL_URL = "/portrait/real.webp";
 
 type Style = {
   url: string;
@@ -16,7 +16,7 @@ type Style = {
  * image. `zoom` nudges an entry whose restyle came back framed differently.
  */
 const STYLES: Style[] = [
-  { url: "/portrait/sketch.jpg", bg: [253, 246, 216], glow: [255, 222, 80] },
+  { url: "/portrait/sketch.webp", bg: [253, 246, 216], glow: [255, 222, 80] },
 ];
 
 /**
@@ -45,7 +45,6 @@ export type LegoFrameState = {
 
 const TRAIL_RES = 220;
 const TRAIL_SIZE = 0.13;
-const TRAIL_SIZE_AUTO = 0.2;
 
 /**
  * Per-texture framing nudges. All four images are currently the same square
@@ -100,7 +99,6 @@ export class LegoReveal {
   private destroyed = false;
   private last = 0;
   private time = 0;
-  private idle = 3;
 
   private w = 0;
   private h = 0;
@@ -409,7 +407,9 @@ export class LegoReveal {
     this.visible = v;
     if (v) {
       this.resize();
-      this.startLoop();
+      if (!this.painted) {
+        this.renderOnce();
+      }
     } else {
       this.pause();
     }
@@ -423,7 +423,9 @@ export class LegoReveal {
     const loop = (now: number) => {
       if (!this.running) return;
       this.frame(now);
-      this.raf = requestAnimationFrame(loop);
+      if (this.running) {
+        this.raf = requestAnimationFrame(loop);
+      }
     };
     this.raf = requestAnimationFrame(loop);
   }
@@ -441,14 +443,16 @@ export class LegoReveal {
 
   private renderOnce() {
     if (this.running) return;
-    requestAnimationFrame(() => this.renderDisplay());
+    requestAnimationFrame(() => {
+      this.resize();
+      this.renderDisplay();
+    });
   }
 
   private frame(now: number) {
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
     this.last = now;
     this.time += dt;
-    this.idle = this.active ? 0 : this.idle + dt;
 
     if (STYLES.length > 1) this.styleClock += dt;
     if (this.styleClock < STYLE_HOLD) {
@@ -464,52 +468,79 @@ export class LegoReveal {
 
     this.stepScratch(dt);
 
-    const auto = Math.min(1, Math.max(0, this.idle - 0.4) / 0.9);
-    const T = this.time;
+    if (this.active) {
+      const cx = this.tpx;
+      const cy = this.tpy;
+      this.revealSize = TRAIL_SIZE;
+      this.px += (cx - this.px) * 0.4;
+      this.py += (cy - this.py) * 0.4;
+      this.autoActive = 1;
 
-    const FX = 0.5;
-    const FY = 0.66;
-    const ax =
-      FX +
-      0.16 * Math.sin(T * 1.15) +
-      0.09 * Math.sin(T * 2.6 + 1.0) +
-      0.05 * Math.cos(T * 4.1 + 0.4);
-    const ay =
-      FY +
-      0.13 * Math.cos(T * 0.95 + 2.1) +
-      0.07 * Math.sin(T * 2.2 + 0.5) +
-      0.04 * Math.cos(T * 3.7 + 1.7);
+      const P = 0.04;
+      const targX = -(this.px - 0.5) * 2.0 * P;
+      const targY = (this.py - 0.5) * 2.0 * P;
+      this.parx += (targX - this.parx) * 0.08;
+      this.pary += (targY - this.pary) * 0.08;
 
-    const cx = this.active ? this.tpx : this.tpx * (1 - auto) + ax * auto;
-    const cy = this.active ? this.tpy : this.tpy * (1 - auto) + ay * auto;
+      const MAXDEG = 9.0;
+      const targRY = (this.px - 0.5) * 2.0 * MAXDEG;
+      const targRX = (this.py - 0.5) * 2.0 * MAXDEG;
+      this.tiltY += (targRY - this.tiltY) * 0.1;
+      this.tiltX += (targRX - this.tiltX) * 0.1;
 
-    const rev = Math.max(this.active, auto);
+      const gTargX = this.px;
+      const gTargY = 1.0 - this.py;
+      this.glowX += (gTargX - this.glowX) * 0.1;
+      this.glowY += (gTargY - this.glowY) * 0.1;
 
-    this.revealSize = TRAIL_SIZE + (TRAIL_SIZE_AUTO - TRAIL_SIZE) * (auto * (1 - this.active));
+      this.glowI += (1.0 - this.glowI) * 0.12;
+    } else {
+      // Easing back to rest
+      this.autoActive = 0;
+      this.parx += (0 - this.parx) * 0.1;
+      this.pary += (0 - this.pary) * 0.1;
+      this.tiltY += (0 - this.tiltY) * 0.1;
+      this.tiltX += (0 - this.tiltX) * 0.1;
+      this.glowX += (0.5 - this.glowX) * 0.1;
+      this.glowY += (0.5 - this.glowY) * 0.1;
+      this.glowI += (0 - this.glowI) * 0.1;
+      this.px += (0.5 - this.px) * 0.1;
+      this.py += (0.5 - this.py) * 0.1;
 
-    this.px += (cx - this.px) * 0.4;
-    this.py += (cy - this.py) * 0.4;
-    this.autoActive = rev;
+      // Check if settled
+      if (
+        this.revealPhase === 0 &&
+        Math.abs(this.tiltX) < 0.02 &&
+        Math.abs(this.tiltY) < 0.02 &&
+        this.glowI < 0.02 &&
+        this.scratch === 0
+      ) {
+        this.tiltX = 0;
+        this.tiltY = 0;
+        this.glowI = 0;
+        this.glowX = 0.5;
+        this.glowY = 0.5;
+        this.parx = 0;
+        this.pary = 0;
 
-    const P = 0.02 + (0.07 - 0.02) * (auto * (1 - this.active));
-    const targX = -(this.px - 0.5) * 2.0 * P * Math.max(rev, this.active);
-    const targY = (this.py - 0.5) * 2.0 * P * Math.max(rev, this.active);
-    this.parx += (targX - this.parx) * 0.045;
-    this.pary += (targY - this.pary) * 0.045;
+        const cur = STYLES[this.styleIdx];
+        this.onFrame?.({
+          tiltX: 0,
+          tiltY: 0,
+          glowX: 0.5,
+          glowY: 0.5,
+          glowI: 0,
+          bg: `rgb(${cur.bg[0]}, ${cur.bg[1]}, ${cur.bg[2]})`,
+          glowColor: `rgb(${cur.glow[0]}, ${cur.glow[1]}, ${cur.glow[2]})`,
+          scratch: 0,
+          revealAll: 0,
+        });
 
-    const MAXDEG = 7.0 + 5.0 * (auto * (1 - this.active));
-    const targRY = (this.px - 0.5) * 2.0 * MAXDEG;
-    const targRX = (this.py - 0.5) * 2.0 * MAXDEG;
-    this.tiltY += (targRY - this.tiltY) * 0.06;
-    this.tiltX += (targRX - this.tiltX) * 0.06;
-
-    const gTargX = this.px;
-    const gTargY = 1.0 - this.py;
-    this.glowX += (gTargX - this.glowX) * 0.08;
-    this.glowY += (gTargY - this.glowY) * 0.08;
-
-    const gTargI = 0.28 + 0.72 * rev + 0.4 * this.active;
-    this.glowI += (gTargI - this.glowI) * 0.09;
+        this.renderDisplay();
+        this.pause();
+        return;
+      }
+    }
 
     const cur = STYLES[this.styleIdx];
     const nxt = STYLES[(this.styleIdx + 1) % STYLES.length];
