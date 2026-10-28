@@ -122,15 +122,14 @@ const { alt } = Astro.props;
 </style>
 
 <script>
-  import { LegoReveal } from "./portrait/engine";
-
   const tile = document.querySelector<HTMLElement>("[data-portrait-tile]");
 
   if (tile) {
-    const container = tile.closest<HTMLElement>("[data-portrait-container]") ?? tile;
+    const el = tile;
+    const container = el.closest<HTMLElement>("[data-portrait-container]") ?? el;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const meter = tile.querySelector<SVGSVGElement>("[data-portrait-meter]");
-    const meterFill = tile.querySelector<SVGPathElement>("[data-portrait-meter-fill]");
+    const meter = el.querySelector<SVGSVGElement>("[data-portrait-meter]");
+    const meterFill = el.querySelector<SVGPathElement>("[data-portrait-meter-fill]");
 
     // getTotalLength beats a hardcoded perimeter: the path can change without
     // the dash maths silently going wrong.
@@ -140,46 +139,71 @@ const { alt } = Astro.props;
       meterFill.style.strokeDashoffset = `${ringLength}`;
     }
 
-    const engine = new LegoReveal(tile, (s) => {
-      container.style.setProperty("--style-bg", s.bg);
-      container.style.setProperty("--style-glow", s.glowColor);
-      tile.style.setProperty("--tilt-x", `${s.tiltX.toFixed(3)}deg`);
-      tile.style.setProperty("--tilt-y", `${s.tiltY.toFixed(3)}deg`);
-      container.style.setProperty("--glow-x", s.glowX.toFixed(4));
-      container.style.setProperty("--glow-y", s.glowY.toFixed(4));
-      container.style.setProperty("--glow-i", s.glowI.toFixed(4));
+    let initialized = false;
 
-      if (meter && meterFill && ringLength) {
-        // Fades in over the first sixth of the meter so a stray pass doesn't
-        // flash a ring, then rides revealAll back down after it fires.
-        const shown = Math.max(Math.min(1, s.scratch * 6), s.revealAll);
-        meter.style.opacity = shown.toFixed(3);
-        const filled = Math.max(s.scratch, s.revealAll);
-        meterFill.style.strokeDashoffset = `${ringLength * (1 - filled)}`;
-      }
-    });
+    async function initEngine() {
+      if (initialized) return;
+      initialized = true;
+      cleanupTriggers();
 
-    if (!engine.ok) {
-      // No WebGL, or the shaders refused to compile. The still image is
-      // already in the DOM, so just clear the dead canvas away.
-      engine.destroy();
-    } else {
-      if (reduced.matches) {
-        // One frame, no loop. Wait for both critical textures first, or we
-        // paint a half-loaded tile that never updates.
-        engine.onReady = () => engine.renderStill();
+      const { LegoReveal } = await import("./portrait/engine");
+      const engine = new LegoReveal(el, (s) => {
+        container.style.setProperty("--style-bg", s.bg);
+        container.style.setProperty("--style-glow", s.glowColor);
+        el.style.setProperty("--tilt-x", `${s.tiltX.toFixed(3)}deg`);
+        el.style.setProperty("--tilt-y", `${s.tiltY.toFixed(3)}deg`);
+        container.style.setProperty("--glow-x", s.glowX.toFixed(4));
+        container.style.setProperty("--glow-y", s.glowY.toFixed(4));
+        container.style.setProperty("--glow-i", s.glowI.toFixed(4));
+
+        if (meter && meterFill && ringLength) {
+          // Fades in over the first sixth of the meter so a stray pass doesn't
+          // flash a ring, then rides revealAll back down after it fires.
+          const shown = Math.max(Math.min(1, s.scratch * 6), s.revealAll);
+          meter.style.opacity = shown.toFixed(3);
+          const filled = Math.max(s.scratch, s.revealAll);
+          meterFill.style.strokeDashoffset = `${ringLength * (1 - filled)}`;
+        }
+      });
+
+      if (!engine.ok) {
+        // No WebGL, or the shaders refused to compile. The still image is
+        // already in the DOM, so just clear the dead canvas away.
+        engine.destroy();
       } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) engine.setVisible(entry.isIntersecting);
-          },
-          { rootMargin: "120px" },
-        );
-        io.observe(tile);
+        if (reduced.matches) {
+          // One frame, no loop. Wait for both critical textures first, or we
+          // paint a half-loaded tile that never updates.
+          engine.onReady = () => engine.renderStill();
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) engine.setVisible(entry.isIntersecting);
+            },
+            { rootMargin: "120px" },
+          );
+          io.observe(el);
 
-        const ro = new ResizeObserver(() => engine.resize());
-        ro.observe(tile);
+          const ro = new ResizeObserver(() => engine.resize());
+          ro.observe(el);
+        }
       }
+    }
+
+    const triggers = ["pointerenter", "pointerdown", "touchstart"];
+    function onTrigger() {
+      initEngine();
+    }
+    function cleanupTriggers() {
+      triggers.forEach((evt) => el.removeEventListener(evt, onTrigger));
+    }
+    triggers.forEach((evt) => el.addEventListener(evt, onTrigger, { passive: true, once: true }));
+
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback;
+    if (typeof ric === "function") {
+      ric(() => setTimeout(initEngine, 2500), { timeout: 4000 });
+    } else {
+      window.addEventListener("load", () => setTimeout(initEngine, 3000), { once: true });
     }
   }
 </script>
