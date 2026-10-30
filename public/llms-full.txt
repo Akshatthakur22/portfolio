@@ -29,6 +29,24 @@ MailMyCertificate is a certificate creation and distribution platform intended t
 - Portfolio case study: <https://akshatt.in/build/mail-my-certificate>
 - Live site: <https://mailmycertificate.tech/>
 - The portfolio presents this as production work. Refer to the case study for its claims, implementation details, and any usage figures.
+- Analytics (July 1–October 30, 2026): 2,782 active users in Google Analytics 4; Google Search Console reports 1.53K clicks, 32.1K impressions, 4.8% CTR, and average position 9.
+
+### EasyDocs
+
+EasyDocs is a local-first batch document designer. It accepts PNG/JPG, PDF, DOC, and DOCX templates and CSV, XLS, XLSX, or XLSM recipient data. Users position spreadsheet fields on template pages and export individual personalized PDFs, a combined PDF, or a ZIP. Template conversion and PDF overlays run locally in the browser; templates, rows, mappings, and outputs are stored in IndexedDB. DOC/DOCX conversion can alter layout. The README says PDF overlays support Latin characters only; direct Google Sheets integration and a dedicated signature workflow are not documented.
+
+- Portfolio case study: <https://akshatt.in/build/easy-docs>
+- Live app: <https://easydocs-woad.vercel.app/>
+- GitHub: <https://github.com/Akshatthakur22/EasyDocs>
+- Published stack: Next.js, TypeScript, IndexedDB, pdf-lib, and LibreOffice WebAssembly.
+
+### MacVoice
+
+MacVoice is a native macOS voice-typing prototype in active development. Verbatim mode sends confirmed speech text directly to the typing engine; Polished mode optionally applies limited local text cleanup. Speech-to-text uses Apple's on-device SpeechAnalyzer. Polished mode runs the 4-bit Qwen2.5-0.5B-Instruct model through MLX-LM on Apple Silicon. The current build targets Apple Silicon and macOS 26 or later; transcription quality and text insertion need broader testing.
+
+- Portfolio case study: <https://akshatt.in/build/mac-voice>
+- GitHub: <https://github.com/Akshatthakur22/MacVoice>
+- Published stack: Swift, AppKit, Apple SpeechAnalyzer, MLX-LM, and Quartz.
 
 ### SafeExam.in
 

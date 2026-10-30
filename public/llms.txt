@@ -41,6 +41,24 @@ Certificate creation and distribution platform. Its published features include a
 - Project overview: <https://akshatt.in/build/mail-my-certificate>
 - Live platform: <https://mailmycertificate.tech/>
 - Published stack: Next.js, FastAPI, Google OAuth, IndexedDB, and PDF generation.
+- Analytics (July 1–October 30, 2026): 2,782 active users in Google Analytics 4; Google Search Console reports 1.53K clicks, 32.1K impressions, 4.8% CTR, and average position 9.
+
+### EasyDocs
+
+Local-first batch document designer for PNG/JPG, PDF, DOC, and DOCX templates, with CSV/XLS/XLSX/XLSM recipient data, draggable field placement, and individual, combined, or ZIP PDF output. Files and batch data are processed in the browser and stored in IndexedDB. The repository documents Latin-only PDF text overlays; it does not document direct Google Sheets integration or a dedicated signature workflow.
+
+- Project overview: <https://akshatt.in/build/easy-docs>
+- Live app: <https://easydocs-woad.vercel.app/>
+- GitHub: <https://github.com/Akshatthakur22/EasyDocs>
+- Published stack: Next.js, TypeScript, IndexedDB, pdf-lib, and LibreOffice WebAssembly.
+
+### MacVoice
+
+Native macOS voice-typing prototype with Verbatim transcription and optional Polished phrase cleanup. Uses Apple's on-device SpeechAnalyzer; Polished mode runs the 4-bit Qwen2.5-0.5B-Instruct model through MLX-LM on Apple Silicon. Transcription and insertion still need broader testing.
+
+- Project overview: <https://akshatt.in/build/mac-voice>
+- GitHub: <https://github.com/Akshatthakur22/MacVoice>
+- Published stack: Swift, AppKit, Apple SpeechAnalyzer, MLX-LM, and Quartz.
 
 ### SafeExam.in
 

@@ -21,12 +21,9 @@ MailMyCertificate solves a critical operational bottleneck: the tedious manual p
 
 ## Real Usage
 
-**GA4 Metrics (Aug 1–Sep 20, 2026):**
-- 995 active users
-- 979 new users
-- 3m 37s average engagement time
-- ~1.8K certificate-tool page views
-- ~30K total events
+**Analytics (July 1–October 30, 2026):**
+- **Google Analytics 4:** 2,782 active users.
+- **Google Search Console:** 1.53K clicks, 32.1K impressions, 4.8% click-through rate, and average position 9.
 
 This reflects genuine adoption across multiple organizations.
 
