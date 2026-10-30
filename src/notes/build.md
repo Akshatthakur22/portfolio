@@ -13,7 +13,7 @@ I build software and backend architectures to solve real operational problems—
 ### <span class="note__heading-wrapper"><a href="https://mailmycertificate.tech/" data-preview="/images/previews/projects/mailmycertificate.jpg">MailMyCertificate</a><span class="note__heading-date">October 2025 – Present</span> <span style="font-size: 0.85em;">🟢 Live</span></span>
 
 - Built a certificate automation platform that automates generation and distribution of certificates at scale.
-- Real usage: **995 active users** (GA4: Aug 1–Sep 20, 2026); 979 new users; 3m 37s average engagement
+- **Analytics (July 1–October 30, 2026)**: 2,782 active users (Google Analytics 4); 1.53K Google Search clicks, 32.1K impressions, 4.8% CTR, average position 9 (Google Search Console).
 - Dynamic template editor with coordinate-based field mapping for highly customizable certificate layouts.
 - Bulk certificate generation and secure email delivery via Gmail OAuth; server-side PDF generation for reliability.
 - Local-first architecture with IndexedDB for responsive, offline-capable client-side data management.
@@ -44,6 +44,20 @@ I build software and backend architectures to solve real operational problems—
 - Razorpay payment integration for secure online donations; volunteer onboarding workflows; admin dashboard for non-technical staff.
 - This project demonstrated the full scope of software delivery: discovery, design, implementation, deployment, and long-term maintenance.
 - **Stack**: Next.js, Node.js/Express, PostgreSQL, Razorpay, Vercel
+
+### <span class="note__heading-wrapper"><a href="https://easydocs-woad.vercel.app/">EasyDocs</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟢 Live</span></span>
+
+- Local-first batch document generation using PDF, image (PNG/JPG), and Word (DOC/DOCX) templates; exports personalized PDFs individually, as a combined PDF, or in a ZIP.
+- Imports CSV, XLS, XLSX, and XLSM spreadsheets; drag fields into position and set page, size, color, and alignment.
+- Templates, recipient rows, mappings, and outputs stay in browser IndexedDB; DOC/DOCX conversion can alter layout. No direct Google Sheets integration or dedicated signature workflow is documented; PDF overlays currently support Latin text only.
+- **Stack**: Next.js, TypeScript, IndexedDB, pdf-lib, LibreOffice WebAssembly
+
+### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22/MacVoice">MacVoice</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟡 Prototype</span></span>
+
+- Native macOS menu-bar voice typing with **Verbatim** transcription or **Polished** phrase cleanup; recognized text is sent to the focused app through Quartz keyboard events.
+- Uses Apple's on-device SpeechAnalyzer for local speech-to-text. Polished mode runs the 4-bit Qwen2.5-0.5B-Instruct model through MLX-LM on Apple Silicon; model setup is optional and downloads the model locally.
+- **Prototype in active development**; transcription quality and text insertion need broader testing, and the repository notes garbled or repeated output. Current build targets Apple Silicon and macOS 26+.
+- **Stack**: Swift, AppKit, Apple SpeechAnalyzer, MLX-LM, Quartz
 
 <h2 id="explorations-and-technical-work">Explorations & Technical Work</h2>
 

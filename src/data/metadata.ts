@@ -12,6 +12,6 @@ export interface PageMetadata {
  */
 export const homeMetadata: PageMetadata = {
   title: `${site.fullName} | Software Developer in Indore`,
-  description: "Akshat Thakur is a software developer in Indore, India. Explore his full-stack projects, including MailMyCertificate and SafeExam, experience, and technical research.",
+  description: "Akshat Thakur is a software developer in Indore, India. Explore his full-stack projects, including MailMyCertificate, SafeExam, EasyDocs, and MacVoice, experience, and technical research.",
 };
 
