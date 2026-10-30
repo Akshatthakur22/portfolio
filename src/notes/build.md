@@ -45,7 +45,7 @@ I build software and backend architectures to solve real operational problems—
 - This project demonstrated the full scope of software delivery: discovery, design, implementation, deployment, and long-term maintenance.
 - **Stack**: Next.js, Node.js/Express, PostgreSQL, Razorpay, Vercel
 
-### <span class="note__heading-wrapper"><a href="https://easydocs-woad.vercel.app/">EasyDocs</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟢 Live</span></span>
+### <span class="note__heading-wrapper"><a href="https://easydocs.akshatt.in/">EasyDocs</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟢 Live</span></span>
 
 - Local-first batch document generation using PDF, image (PNG/JPG), and Word (DOC/DOCX) templates; exports personalized PDFs individually, as a combined PDF, or in a ZIP.
 - Imports CSV, XLS, XLSX, and XLSM spreadsheets; drag fields into position and set page, size, color, and alignment.

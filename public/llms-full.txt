@@ -36,7 +36,7 @@ MailMyCertificate is a certificate creation and distribution platform intended t
 EasyDocs is a local-first batch document designer. It accepts PNG/JPG, PDF, DOC, and DOCX templates and CSV, XLS, XLSX, or XLSM recipient data. Users position spreadsheet fields on template pages and export individual personalized PDFs, a combined PDF, or a ZIP. Template conversion and PDF overlays run locally in the browser; templates, rows, mappings, and outputs are stored in IndexedDB. DOC/DOCX conversion can alter layout. The README says PDF overlays support Latin characters only; direct Google Sheets integration and a dedicated signature workflow are not documented.
 
 - Portfolio case study: <https://akshatt.in/build/easy-docs>
-- Live app: <https://easydocs-woad.vercel.app/>
+- Live app: <https://easydocs.akshatt.in/>
 - GitHub: <https://github.com/Akshatthakur22/EasyDocs>
 - Published stack: Next.js, TypeScript, IndexedDB, pdf-lib, and LibreOffice WebAssembly.
 

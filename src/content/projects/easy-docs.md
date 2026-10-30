@@ -7,10 +7,10 @@ year: "2026"
 order: 1
 category: "personal"
 featured: true
-href: "https://easydocs-woad.vercel.app/"
+href: "https://easydocs.akshatt.in/"
 links:
   - label: "Live App"
-    href: "https://easydocs-woad.vercel.app/"
+    href: "https://easydocs.akshatt.in/"
   - label: "GitHub"
     href: "https://github.com/Akshatthakur22/EasyDocs"
 ---

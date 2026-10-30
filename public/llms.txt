@@ -48,7 +48,7 @@ Certificate creation and distribution platform. Its published features include a
 Local-first batch document designer for PNG/JPG, PDF, DOC, and DOCX templates, with CSV/XLS/XLSX/XLSM recipient data, draggable field placement, and individual, combined, or ZIP PDF output. Files and batch data are processed in the browser and stored in IndexedDB. The repository documents Latin-only PDF text overlays; it does not document direct Google Sheets integration or a dedicated signature workflow.
 
 - Project overview: <https://akshatt.in/build/easy-docs>
-- Live app: <https://easydocs-woad.vercel.app/>
+- Live app: <https://easydocs.akshatt.in/>
 - GitHub: <https://github.com/Akshatthakur22/EasyDocs>
 - Published stack: Next.js, TypeScript, IndexedDB, pdf-lib, and LibreOffice WebAssembly.
 
