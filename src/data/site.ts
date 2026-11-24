@@ -224,6 +224,12 @@ export const photos: readonly Photo[] = [
     width: 1444,
     height: 898,
   },
+  {
+    src: "/images/17.png",
+    alt: "Akshat Thakur's conference and hackathon badges, including ICSEE 2024, HackWave, Robo-Soccer, and E-Summit Indore",
+    width: 2226,
+    height: 1670,
+  },
 ];
 
 /**
