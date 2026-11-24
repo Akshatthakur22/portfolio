@@ -1,31 +1,32 @@
 ---
 title: "MacVoice"
 org: "own"
-descriptor: "Swift, AppKit, Apple Speech, MLX-LM"
-summary: "Native macOS voice typing prototype with direct transcription and optional on-device Qwen text cleanup."
+descriptor: "Swift, AppKit, SpeechAnalyzer, Quartz"
+summary: "Private, offline voice typing for macOS that cleans up speech and types directly into the app at your cursor."
 year: "2026"
 order: 2
 category: "personal"
 featured: true
-href: "https://github.com/Akshatthakur22/MacVoice"
+href: "https://macvoice.akshatt.in/"
 links:
+  - label: "Product site"
+    href: "https://macvoice.akshatt.in/"
   - label: "GitHub"
     href: "https://github.com/Akshatthakur22/MacVoice"
 ---
 
 ## Overview
 
-MacVoice is a native menu-bar voice-typing utility for macOS. A keyboard shortcut starts dictation, and recognized text is sent as keyboard events to the currently focused app.
+MacVoice is a free, native menu-bar voice-typing app for macOS. Press **Control + Option + Space** in any text field, speak naturally, and press the shortcut again to stop. Cleaned-up text appears at the cursor as you talk, without copy-and-paste.
 
 ## Two modes
 
-- **Verbatim:** Sends confirmed speech recognition text directly to the typing engine.
-- **Polished:** Buffers phrases and optionally refines punctuation and a limited set of fillers with Qwen2.5-0.5B-Instruct running locally through MLX-LM. If polishing is unavailable or fails validation, the original recognized phrase is used where possible.
+- **Polished:** The default mode removes fillers and repeated words, fixes common apostrophe errors, and handles spoken punctuation and commands such as “new line,” “bullet point,” and “scratch that.”
+- **Verbatim:** Types the recognized words as spoken, without the cleanup rules.
+- **App-aware typing:** Preserves lowercase commands in Terminal, keeps chat line breaks from sending a message, and types through keyboard events so the clipboard stays untouched.
 
-Speech recognition uses Apple's on-device SpeechAnalyzer; speech assets may need to be downloaded by macOS for the selected locale. Polished mode downloads its Python/MLX environment and 4-bit quantized model during explicit setup. Ordinary polishing keeps audio and transcripts on the Mac.
+Speech recognition uses Apple's on-device SpeechAnalyzer. Audio stays in memory while dictating; MacVoice has no account, upload, or transcript history. macOS may download its speech assets the first time a language is used. The app is free, works offline, and requires no account.
 
-## Implementation and status
+## Implementation and availability
 
-The AppKit host coordinates audio capture, speech recognition, transcript reconciliation, and the optional local model bridge. A reusable TypingCore component posts Quartz keyboard events rather than using the clipboard. The current distributed build targets Apple Silicon and requires macOS 26 or later; microphone and Accessibility permissions are needed.
-
-MacVoice is a prototype in active development. Transcription quality and text insertion need broader testing, and the repository notes recent reports of repeated or garbled output. App compatibility and recognition quality are not guaranteed.
+The AppKit app coordinates audio capture, speech recognition, phrase cleanup, and Quartz keyboard events. It targets Apple Silicon Macs running macOS 26 or later. Microphone permission enables dictation; Accessibility permission enables typing into other apps. Password fields using macOS Secure Input are deliberately excluded.

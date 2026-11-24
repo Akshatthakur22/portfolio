@@ -52,12 +52,13 @@ I build software and backend architectures to solve real operational problems—
 - Templates, recipient rows, mappings, and outputs stay in browser IndexedDB; DOC/DOCX conversion can alter layout. No direct Google Sheets integration or dedicated signature workflow is documented; PDF overlays currently support Latin text only.
 - **Stack**: Next.js, TypeScript, IndexedDB, pdf-lib, LibreOffice WebAssembly
 
-### <span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22/MacVoice">MacVoice</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟡 Prototype</span></span>
+### <span class="note__heading-wrapper"><a href="https://macvoice.akshatt.in/">MacVoice</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟢 Available</span></span>
 
-- Native macOS menu-bar voice typing with **Verbatim** transcription or **Polished** phrase cleanup; recognized text is sent to the focused app through Quartz keyboard events.
-- Uses Apple's on-device SpeechAnalyzer for local speech-to-text. Polished mode runs the 4-bit Qwen2.5-0.5B-Instruct model through MLX-LM on Apple Silicon; model setup is optional and downloads the model locally.
-- **Prototype in active development**; transcription quality and text insertion need broader testing, and the repository notes garbled or repeated output. Current build targets Apple Silicon and macOS 26+.
-- **Stack**: Swift, AppKit, Apple SpeechAnalyzer, MLX-LM, Quartz
+- Free, offline-first voice typing for macOS: press **Control + Option + Space**, speak in any app, and MacVoice types cleaned-up text at the cursor as you go.
+- **Polished** mode removes fillers and repeated words, handles spoken formatting commands, and adapts typing for chat apps and Terminal. **Verbatim** mode types speech without cleanup.
+- Uses Apple's on-device SpeechAnalyzer and Quartz keyboard events. Audio stays on the Mac, the clipboard is untouched, and there is no account or transcript history.
+- Download available for Apple Silicon Macs running macOS 26+; microphone and Accessibility permissions are required.
+- **Stack**: Swift, AppKit, Apple SpeechAnalyzer, Quartz
 
 <h2 id="explorations-and-technical-work">Explorations & Technical Work</h2>
 
