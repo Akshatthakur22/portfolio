@@ -21,9 +21,14 @@ MailMyCertificate solves a critical operational bottleneck: the tedious manual p
 
 ## Real Usage
 
-**Analytics (July 1–October 30, 2026):**
-- **Google Analytics 4:** 2,782 active users.
-- **Google Search Console:** 1.53K clicks, 32.1K impressions, 4.8% click-through rate, and average position 9.
+**Google Analytics 4 (July 1–November 24, 2026):**
+- Approximately **3.6K active users** and **3.6K new users**.
+- **3m 15s average engagement time per active user** and **95K events**.
+- Google organic was the largest acquisition source, with approximately **1.7K active users**. ChatGPT referrals brought **368 active users** and **623 sessions**.
+- The Certificate Tool page received **5.3K views**.
+
+**Google Search Console (July 1–October 30, 2026):**
+- **1.53K clicks**, **32.1K impressions**, **4.8% click-through rate**, and **average position 9**.
 
 This reflects genuine adoption across multiple organizations.
 

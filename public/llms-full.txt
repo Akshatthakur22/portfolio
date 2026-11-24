@@ -29,7 +29,8 @@ MailMyCertificate is a certificate creation and distribution platform intended t
 - Portfolio case study: <https://akshatt.in/build/mail-my-certificate>
 - Live site: <https://mailmycertificate.tech/>
 - The portfolio presents this as production work. Refer to the case study for its claims, implementation details, and any usage figures.
-- Analytics (July 1–October 30, 2026): 2,782 active users in Google Analytics 4; Google Search Console reports 1.53K clicks, 32.1K impressions, 4.8% CTR, and average position 9.
+- Google Analytics 4 (July 1–November 24, 2026): approximately 3.6K active users, 3.6K new users, 3m 15s average engagement per active user, and 95K events. Google organic brought approximately 1.7K active users; ChatGPT referrals brought 368 active users and 623 sessions. The Certificate Tool page received 5.3K views.
+- Google Search Console (July 1–October 30, 2026): 1.53K clicks, 32.1K impressions, 4.8% CTR, and average position 9.
 
 ### EasyDocs
 
@@ -42,11 +43,12 @@ EasyDocs is a local-first batch document designer. It accepts PNG/JPG, PDF, DOC,
 
 ### MacVoice
 
-MacVoice is a native macOS voice-typing prototype in active development. Verbatim mode sends confirmed speech text directly to the typing engine; Polished mode optionally applies limited local text cleanup. Speech-to-text uses Apple's on-device SpeechAnalyzer. Polished mode runs the 4-bit Qwen2.5-0.5B-Instruct model through MLX-LM on Apple Silicon. The current build targets Apple Silicon and macOS 26 or later; transcription quality and text insertion need broader testing.
+MacVoice is a free, offline-first native macOS voice-typing app. Press Control + Option + Space in a text field, speak naturally, and the app types at the cursor. Polished mode removes fillers and repeated words, fixes common apostrophe errors, and handles spoken punctuation and commands such as “new line,” “bullet point,” and “scratch that.” Verbatim mode types recognized words without cleanup. App-aware typing preserves lowercase commands in Terminal and keeps chat line breaks from sending early. Speech recognition uses Apple's on-device SpeechAnalyzer; Quartz keyboard events type into other apps without using the clipboard. Audio stays in memory while dictating, with no account, upload, or transcript history. It targets Apple Silicon Macs running macOS 26 or later and requires Microphone and Accessibility permissions; password fields using Secure Input are excluded.
 
 - Portfolio case study: <https://akshatt.in/build/mac-voice>
+- Product site: <https://macvoice.akshatt.in/>
 - GitHub: <https://github.com/Akshatthakur22/MacVoice>
-- Published stack: Swift, AppKit, Apple SpeechAnalyzer, MLX-LM, and Quartz.
+- Published stack: Swift, AppKit, Apple SpeechAnalyzer, and Quartz.
 
 ### SafeExam.in
 

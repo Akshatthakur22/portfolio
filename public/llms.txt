@@ -41,7 +41,8 @@ Certificate creation and distribution platform. Its published features include a
 - Project overview: <https://akshatt.in/build/mail-my-certificate>
 - Live platform: <https://mailmycertificate.tech/>
 - Published stack: Next.js, FastAPI, Google OAuth, IndexedDB, and PDF generation.
-- Analytics (July 1–October 30, 2026): 2,782 active users in Google Analytics 4; Google Search Console reports 1.53K clicks, 32.1K impressions, 4.8% CTR, and average position 9.
+- Google Analytics 4 (July 1–November 24, 2026): approximately 3.6K active users, 3.6K new users, 3m 15s average engagement per active user, and 95K events. Google organic brought approximately 1.7K active users; ChatGPT referrals brought 368.
+- Google Search Console (July 1–October 30, 2026): 1.53K clicks, 32.1K impressions, 4.8% CTR, average position 9.
 
 ### EasyDocs
 
@@ -54,11 +55,12 @@ Local-first batch document designer for PNG/JPG, PDF, DOC, and DOCX templates, w
 
 ### MacVoice
 
-Native macOS voice-typing prototype with Verbatim transcription and optional Polished phrase cleanup. Uses Apple's on-device SpeechAnalyzer; Polished mode runs the 4-bit Qwen2.5-0.5B-Instruct model through MLX-LM on Apple Silicon. Transcription and insertion still need broader testing.
+Free, offline-first native macOS voice typing. Polished mode cleans up fillers and repeated words and handles spoken formatting commands; Verbatim mode types speech without cleanup. Uses Apple's on-device SpeechAnalyzer and keyboard events, leaving audio on the Mac and the clipboard untouched. Requires Apple Silicon and macOS 26+.
 
 - Project overview: <https://akshatt.in/build/mac-voice>
+- Product site: <https://macvoice.akshatt.in/>
 - GitHub: <https://github.com/Akshatthakur22/MacVoice>
-- Published stack: Swift, AppKit, Apple SpeechAnalyzer, MLX-LM, and Quartz.
+- Published stack: Swift, AppKit, Apple SpeechAnalyzer, and Quartz.
 
 ### SafeExam.in
 

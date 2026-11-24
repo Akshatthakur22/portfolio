@@ -13,7 +13,8 @@ I build software and backend architectures to solve real operational problems—
 ### <span class="note__heading-wrapper"><a href="https://mailmycertificate.tech/" data-preview="/images/previews/projects/mailmycertificate.jpg">MailMyCertificate</a><span class="note__heading-date">October 2025 – Present</span> <span style="font-size: 0.85em;">🟢 Live</span></span>
 
 - Built a certificate automation platform that automates generation and distribution of certificates at scale.
-- **Analytics (July 1–October 30, 2026)**: 2,782 active users (Google Analytics 4); 1.53K Google Search clicks, 32.1K impressions, 4.8% CTR, average position 9 (Google Search Console).
+- **Google Analytics 4 (July 1–November 24, 2026)**: ~3.6K active users, ~3.6K new users, 3m 15s average engagement per active user, and 95K events. Google organic brought ~1.7K active users; ChatGPT referrals brought 368.
+- **Google Search Console (July 1–October 30, 2026)**: 1.53K clicks, 32.1K impressions, 4.8% CTR, average position 9.
 - Dynamic template editor with coordinate-based field mapping for highly customizable certificate layouts.
 - Bulk certificate generation and secure email delivery via Gmail OAuth; server-side PDF generation for reliability.
 - Local-first architecture with IndexedDB for responsive, offline-capable client-side data management.
@@ -59,6 +60,7 @@ I build software and backend architectures to solve real operational problems—
 - Uses Apple's on-device SpeechAnalyzer and Quartz keyboard events. Audio stays on the Mac, the clipboard is untouched, and there is no account or transcript history.
 - Download available for Apple Silicon Macs running macOS 26+; microphone and Accessibility permissions are required.
 - **Stack**: Swift, AppKit, Apple SpeechAnalyzer, Quartz
+- **Portfolio case study**: [MacVoice implementation notes](/build/mac-voice)
 
 <h2 id="explorations-and-technical-work">Explorations & Technical Work</h2>
 

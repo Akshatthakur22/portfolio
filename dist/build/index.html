@@ -59,7 +59,8 @@
 <h3 id="mailmycertificateoctober-2025--present--live"><span class="note__heading-wrapper"><a href="https://mailmycertificate.tech/" data-preview="/images/previews/projects/mailmycertificate.jpg">MailMyCertificate</a><span class="note__heading-date">October 2025 – Present</span> <span style="font-size: 0.85em;">🟢 Live</span></span></h3>
 <ul>
 <li>Built a certificate automation platform that automates generation and distribution of certificates at scale.</li>
-<li><strong>Analytics (July 1–October 30, 2026)</strong>: 2,782 active users (Google Analytics 4); 1.53K Google Search clicks, 32.1K impressions, 4.8% CTR, average position 9 (Google Search Console).</li>
+<li><strong>Google Analytics 4 (July 1–November 24, 2026)</strong>: ~3.6K active users, ~3.6K new users, 3m 15s average engagement per active user, and 95K events. Google organic brought ~1.7K active users; ChatGPT referrals brought 368.</li>
+<li><strong>Google Search Console (July 1–October 30, 2026)</strong>: 1.53K clicks, 32.1K impressions, 4.8% CTR, average position 9.</li>
 <li>Dynamic template editor with coordinate-based field mapping for highly customizable certificate layouts.</li>
 <li>Bulk certificate generation and secure email delivery via Gmail OAuth; server-side PDF generation for reliability.</li>
 <li>Local-first architecture with IndexedDB for responsive, offline-capable client-side data management.</li>
@@ -98,12 +99,14 @@
 <li>Templates, recipient rows, mappings, and outputs stay in browser IndexedDB; DOC/DOCX conversion can alter layout. No direct Google Sheets integration or dedicated signature workflow is documented; PDF overlays currently support Latin text only.</li>
 <li><strong>Stack</strong>: Next.js, TypeScript, IndexedDB, pdf-lib, LibreOffice WebAssembly</li>
 </ul>
-<h3 id="macvoice2026--present--prototype"><span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22/MacVoice">MacVoice</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟡 Prototype</span></span></h3>
+<h3 id="macvoice2026--present--available"><span class="note__heading-wrapper"><a href="https://macvoice.akshatt.in/">MacVoice</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟢 Available</span></span></h3>
 <ul>
-<li>Native macOS menu-bar voice typing with <strong>Verbatim</strong> transcription or <strong>Polished</strong> phrase cleanup; recognized text is sent to the focused app through Quartz keyboard events.</li>
-<li>Uses Apple’s on-device SpeechAnalyzer for local speech-to-text. Polished mode runs the 4-bit Qwen2.5-0.5B-Instruct model through MLX-LM on Apple Silicon; model setup is optional and downloads the model locally.</li>
-<li><strong>Prototype in active development</strong>; transcription quality and text insertion need broader testing, and the repository notes garbled or repeated output. Current build targets Apple Silicon and macOS 26+.</li>
-<li><strong>Stack</strong>: Swift, AppKit, Apple SpeechAnalyzer, MLX-LM, Quartz</li>
+<li>Free, offline-first voice typing for macOS: press <strong>Control + Option + Space</strong>, speak in any app, and MacVoice types cleaned-up text at the cursor as you go.</li>
+<li><strong>Polished</strong> mode removes fillers and repeated words, handles spoken formatting commands, and adapts typing for chat apps and Terminal. <strong>Verbatim</strong> mode types speech without cleanup.</li>
+<li>Uses Apple’s on-device SpeechAnalyzer and Quartz keyboard events. Audio stays on the Mac, the clipboard is untouched, and there is no account or transcript history.</li>
+<li>Download available for Apple Silicon Macs running macOS 26+; microphone and Accessibility permissions are required.</li>
+<li><strong>Stack</strong>: Swift, AppKit, Apple SpeechAnalyzer, Quartz</li>
+<li><strong>Portfolio case study</strong>: <a href="/build/mac-voice">MacVoice implementation notes</a></li>
 </ul>
 <h2 id="explorations-and-technical-work">Explorations & Technical Work</h2>
 <h3 id="formsense-aiongoing--in-progress"><span class="note__heading-wrapper"><a href="https://github.com/Akshatthakur22/FormSense_AI">FormSense AI</a><span class="note__heading-date">Ongoing</span> <span style="font-size: 0.85em;">🟡 In Progress</span></span></h3>

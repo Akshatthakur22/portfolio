@@ -9,8 +9,6 @@ category: "personal"
 featured: true
 href: "https://macvoice.akshatt.in/"
 links:
-  - label: "Product site"
-    href: "https://macvoice.akshatt.in/"
   - label: "GitHub"
     href: "https://github.com/Akshatthakur22/MacVoice"
 ---
