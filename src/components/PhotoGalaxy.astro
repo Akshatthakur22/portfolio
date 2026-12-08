@@ -11,7 +11,7 @@ interface Props {
   /** How many of them join the field. More is denser, not bigger. */
   count?: number;
 }
-const { photos, count = 18 } = Astro.props;
+const { photos, count = 24 } = Astro.props;
 const field = photos.slice(0, count);
 
 // Generate responsive image srcset for smaller gallery items

@@ -230,6 +230,18 @@ export const photos: readonly Photo[] = [
     width: 2226,
     height: 1670,
   },
+  {
+    src: "/images/18.jpg",
+    alt: "Akshat Thakur seated with fellow delegates in formal blazers and event badges in a conference lobby",
+    width: 1279,
+    height: 847,
+  },
+  {
+    src: "/images/19.jpg",
+    alt: "Akshat Thakur standing among a packed auditorium of suited student delegates at a conference session",
+    width: 762,
+    height: 510,
+  },
 ];
 
 /**
