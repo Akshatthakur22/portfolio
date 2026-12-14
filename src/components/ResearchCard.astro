@@ -126,10 +126,8 @@ const authorsList = data.authors?.length ? data.authors.join(", ") : undefined;
   }
 
   .research-card__type {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   .research-card__sep {
@@ -199,9 +197,7 @@ const authorsList = data.authors?.length ? data.authors.join(", ") : undefined;
 
   .research-card__callout-label {
     font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-weight: 600;
     color: var(--ink);
   }
 
@@ -258,12 +254,12 @@ const authorsList = data.authors?.length ? data.authors.join(", ") : undefined;
     gap: 0.25rem;
     padding: 0.2rem 0.55rem;
     border: 1px solid var(--rule-strong);
-    border-radius: 999px;
+    border-radius: 6px;
     color: var(--muted);
     font-family: var(--mono);
     font-size: 0.72rem;
     text-decoration: none;
-    transition: all 0.15s ease;
+    transition: color 130ms ease, border-color 130ms ease;
   }
 
   .research-card__pdf-badge:hover {

@@ -2,7 +2,7 @@ const MONTH_YEAR: Intl.DateTimeFormatOptions = { month: "short", year: "numeric"
 
 /** "Aug 2025" */
 export function monthYear(date: Date): string {
-  return date.toLocaleDateString("en-GB", MONTH_YEAR);
+  return date.toLocaleDateString("en-US", MONTH_YEAR);
 }
 
 /** "Jan 2026 — now" / "Jul 2022 — Dec 2024" */

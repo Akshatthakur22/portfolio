@@ -6,7 +6,7 @@ authors:
   - "Ruma Arora"
   - "Manish Gome"
 institution: "Chameli Devi Group of Institutions, Indore"
-type: "Research Paper"
+type: "Research paper"
 category: "AI Systems & Sustainable Development"
 tags:
   - "Artificial Intelligence"

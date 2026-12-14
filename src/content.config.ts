@@ -52,7 +52,7 @@ const writing = defineCollection({
     title: z.string(),
     authors: z.array(z.string()).default([]),
     institution: z.string().optional(),
-    type: z.string().default("Research Paper"),
+    type: z.string().default("Research paper"),
     category: z.string(),
     tags: z.array(z.string()).default([]),
     summary: z.string(),

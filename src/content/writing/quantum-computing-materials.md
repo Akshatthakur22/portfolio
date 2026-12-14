@@ -6,7 +6,7 @@ authors:
   - "Chirag Kewlani"
   - "Kanchan Sharma"
 institution: "Department of Computer Science & Engineering, Chameli Devi Group of Institutions, Indore"
-type: "Research Paper"
+type: "Research paper"
 category: "Quantum Hardware & Condensed Matter"
 tags:
   - "Quantum Computing"

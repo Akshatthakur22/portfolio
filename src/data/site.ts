@@ -38,7 +38,7 @@ export const site = {
 } as const;
 
 export const about = {
-  greeting: "hey, nice to meet you!",
+  greeting: "hey, nice to meet you",
   bio: "I’m a software developer in Indore, India. I build full-stack products and backend systems, including MailMyCertificate and SafeExam, and explore quantum computing and sustainable energy through research.",
 } as const;
 
