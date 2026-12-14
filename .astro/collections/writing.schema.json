@@ -16,7 +16,7 @@
       "type": "string"
     },
     "type": {
-      "default": "Research Paper",
+      "default": "Research paper",
       "type": "string"
     },
     "category": {
