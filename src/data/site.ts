@@ -69,7 +69,7 @@ export const navigation: readonly SiteLink[] = allNavigation;
 
 export const profileLinks: readonly SiteLink[] = [
   { label: "GitHub", href: "https://github.com/Akshatthakur22", preview: "/images/previews/github.jpg" },
-  { label: "X (Twitter)", href: "https://x.com/akshatt66612958", preview: "/images/previews/x.jpg" },
+  { label: "X (Twitter)", href: "https://x.com/akshatt_in", preview: "/images/previews/x.jpg" },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/akshatthakur22/",
