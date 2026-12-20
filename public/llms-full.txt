@@ -7,7 +7,7 @@ This document is a longer, plain-text reference to information published on Aksh
 Akshat Thakur (also referred to as Akshat) is a software developer and full-stack engineer based in Indore, Madhya Pradesh, India. His portfolio focuses on software products, backend systems, workflow automation, developer communities, and research writing. His work includes both independent/product projects and community or client-facing work.
 
 - Official site: <https://akshatt.in/>
-- Email: <mailto:akshatthakur22@gmail.com>
+- Email: <mailto:thakurakshat013@gmail.com>
 - GitHub: <https://github.com/Akshatthakur22>
 - LinkedIn: <https://www.linkedin.com/in/akshatthakur22/>
 - X: <https://x.com/akshatt_in>

@@ -17,9 +17,7 @@ tags:
   - "Machine Learning"
 summary: "An analytical study on leveraging data-driven machine learning models, smart grid telemetry, and automated energy policy pipelines to optimize renewable energy utilization and accelerate UN Sustainable Development Goals."
 whyItMatters: "Meeting global climate targets requires intelligent energy systems that can dynamically forecast and balance intermittent renewable sources, reduce grid losses, and support evidence-based policy formulation."
-pdfUrl: "/papers/Sustanable_AI.pdf"
-publishDate: "2024-02-15"
-updateDate: "2024-02-15"
+pdfUrl: "/papers/Sustainable_AI.pdf"
 order: 2
 featured: true
 ---
@@ -142,7 +140,3 @@ Cloud providers offer AI services on pay-as-you-go basis. Open-source frameworks
 
 **Q: How do you prevent over-optimizing the grid and creating instability?**
 Models include constraint-based optimization (respecting grid limits). Operators maintain manual override capabilities. No AI system should be autonomous for critical infrastructure.
-
-## From Research to Applications
-
-The AI optimization principles in this research directly inform how I approach building efficient systems. Projects like [Calcuzy.app](/build/calcuzy) (client-side optimization), [Rzult](/build/rzult) (concurrent processing), and [SafeExam.in](/build/safe-exam) (network resilience) all apply data-driven optimization thinking.

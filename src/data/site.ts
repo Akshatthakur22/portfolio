@@ -33,7 +33,7 @@ export const site = {
   aliasNote: "Hey, I'm Akshat Thakur, a software developer building full-stack and backend systems.",
   role: "Software Developer & Full-Stack Engineer",
   location: "Indore, MP, India",
-  email: "akshatthakur22@gmail.com",
+  email: "thakurakshat013@gmail.com",
   phone: "+91 9755533614",
 } as const;
 
@@ -77,7 +77,7 @@ export const profileLinks: readonly SiteLink[] = [
   },
   { label: "Product Hunt", href: "https://www.producthunt.com/@akshat_thakur3" },
   { label: "Peerlist", href: "https://peerlist.io/akshatthakur22" },
-  { label: "Email", href: "mailto:akshatthakur22@gmail.com" },
+  { label: "Email", href: "mailto:thakurakshat013@gmail.com" },
 ];
 
 /** Public Spotify source; swapping the playlist only requires changing this URL. */
@@ -130,7 +130,7 @@ export const lifeSections: readonly LifeSection[] = [
 export const photos: readonly Photo[] = [
   {
     src: "/images/1.jpg",
-    alt: "Akshat Thakur presenting quantum computing research from the podium at ICSEE 2024 conference (MANIT Bhopal)",
+    alt: "Akshat Thakur and a co-presenter at the ICSEE 2024 podium (MANIT Bhopal), presenting a paper on AI and sustainable energy",
     width: 1536,
     height: 1024,
   },
@@ -252,7 +252,7 @@ export const photos: readonly Photo[] = [
 export const stripPhotos: readonly Photo[] = [
   {
     src: "/images/1.jpg",
-    alt: "Akshat Thakur presenting quantum computing research at ICSEE 2024 conference podium",
+    alt: "Akshat Thakur and a co-presenter at the ICSEE 2024 podium, presenting a paper on AI and sustainable energy",
     width: 800,
     height: 533,
   },

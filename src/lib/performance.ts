@@ -299,7 +299,7 @@ export function generateLocalBusinessSchema(overrides: Record<string, any> = {})
     name: 'Akshat Thakur',
     description: 'Software Developer and Full-Stack Engineer',
     url: 'https://akshatt.in',
-    email: 'akshatthakur22@gmail.com',
+    email: 'thakurakshat013@gmail.com',
     telephone: '+91-9755533614',
     address: {
       '@type': 'PostalAddress',

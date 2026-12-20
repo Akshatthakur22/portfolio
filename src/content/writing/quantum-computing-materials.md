@@ -18,8 +18,6 @@ tags:
 summary: "A comparative research evaluation of next-generation crystalline materials—Kagome lattices, Perovskites, and Miassite—to overcome the thermal instability, decoherence, and cryogenic scaling bottlenecks of conventional Niobium and Aluminium qubits."
 whyItMatters: "Superconducting quantum processors are currently constrained by extreme cryogenic requirements (mK dilution refrigerators) and brief coherence lifetimes. Exploring unconventional superconductors points a realistic path toward topologically protected, higher-temperature quantum architectures."
 pdfUrl: "/papers/Quantum_Computing.pdf"
-publishDate: "2024-02-15"
-updateDate: "2024-02-15"
 order: 1
 featured: true
 ---
@@ -139,7 +137,3 @@ Conservative estimate: 5-10 years for Kagome/Perovskite systems. Miassite-based 
 
 **Q: Are there competing approaches we missed?**
 Yes. Trapped ion qubits, photonic qubits, and neutral atom systems are equally promising. This paper focuses specifically on superconducting materials innovation.
-
-## Connecting Theory to Practice
-
-While this research explores hardware-level physics, similar thinking about performance optimization and scaling applies to the practical systems I build, like [SafeExam.in](/build/safe-exam) and [Rzult](/build/rzult)—both face challenges in concurrent processing and resource efficiency.

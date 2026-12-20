@@ -1,4 +1,9 @@
 {
   "framework": "astro",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/papers/Sustanable_AI.pdf", "destination": "/papers/Sustainable_AI.pdf", "permanent": true },
+    { "source": "/build/safeexam{/}?", "destination": "/build/safe-exam", "permanent": true },
+    { "source": "/build/hackwave{/}?", "destination": "/build", "permanent": true }
+  ]
 }
