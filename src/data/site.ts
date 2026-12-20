@@ -43,9 +43,9 @@ export const site = {
 export const hero = {
   greeting: "Hey, I’m Akshat Thakur.",
   headline: "I build software people actually use.",
-  intro: "I’m a final-year computer science student in Indore, India. I find everyday problems and build web and Mac apps that fix them.",
+  intro: "I’m a final-year computer science student in Indore, India. I find everyday problems and build software that fixes them.",
   /** Change this one line when your availability changes. */
-  availability: "Available full-time from 5 January 2027, in Bengaluru or remote.",
+  availability: "Available full-time from 5 January 2027. Open to remote work and relocation.",
 } as const;
 
 /**
