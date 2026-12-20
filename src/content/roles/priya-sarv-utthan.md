@@ -5,6 +5,6 @@ location: "Indore, India (Remote)"
 start: 2025-12-01
 displayOrder: 1
 end: null
-summary: "Built and deployed an end-to-end production website including Razorpay payment gateway integration, volunteer onboarding workflows, and continuous deployment."
+summary: "Built and look after the NGO's website, with Razorpay donations, volunteer forms and an admin dashboard."
 href: "https://priyasarvutthan.org/"
 ---

@@ -56,8 +56,8 @@ export function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
  * Generate breadcrumbs for dynamic routes with custom names
  * 
  * Usage for /build/safe-exam:
- * const breadcrumbs = generateDynamicBreadcrumbs('/build', 'SafeExam.in', 'safe-exam');
- * // Returns: [{ name: 'Home', ... }, { name: 'Projects', ... }, { name: 'SafeExam.in', ... }]
+ * const breadcrumbs = generateDynamicBreadcrumbs('/build', 'SafeExam', 'safe-exam');
+ * // Returns: [{ name: 'Home', ... }, { name: 'Projects', ... }, { name: 'SafeExam', ... }]
  */
 export function generateDynamicBreadcrumbs(parentPath: string, itemName: string, itemId: string): BreadcrumbItem[] {
   const breadcrumbs: BreadcrumbItem[] = [

@@ -1,114 +1,55 @@
 ---
 title: "MailMyCertificate"
 org: "gfg-cdgi"
-descriptor: "Next.js, FastAPI, Google OAuth"
-summary: "Certificate automation platform featuring coordinate-based field mapping, bulk CSV import, server-side PDF generation, and local-first IndexedDB storage."
+descriptor: "Next.js, TypeScript, pdf-lib, Web Workers, Flask"
+summary: "Free, open-source tool that makes certificates in bulk in your browser and emails them through your own Gmail. 4.5K active users since July 2026."
 year: "2025"
 order: 1
 category: "system"
 featured: true
 href: "https://mailmycertificate.tech/"
 links:
-  - label: "Live Platform"
-    href: "https://mailmycertificate.tech/"
-  - label: "GitHub"
-    href: "https://github.com/Akshatthakur22"
+  - label: "Code on GitHub"
+    href: "https://github.com/Akshatthakur22/MailMyCertificate"
 ---
 
-## Overview
+## Why I built it
 
-MailMyCertificate solves a critical operational bottleneck: the tedious manual process of generating and distributing certificates. Whether for workshops, competitions, or training programs, organizing certificates typically involves hours of repetitive work. This platform automates the entire workflow from template design to delivery.
+A college club needed certificates for more than 300 participants, so I wrote a Python script overnight. Other organisers had the same problem, so I rebuilt it as a product anyone can use.
 
-## Real Usage
+It is free, open source under the MIT licence, and needs no account.
 
-**Google Analytics 4 (July 1–November 24, 2026):**
-- Approximately **3.6K active users** and **3.6K new users**.
-- **3m 15s average engagement time per active user** and **95K events**.
-- Google organic was the largest acquisition source, with approximately **1.7K active users**. ChatGPT referrals brought **368 active users** and **623 sessions**.
-- The Certificate Tool page received **5.3K views**.
+## What it does
 
-**Google Search Console (July 1–October 30, 2026):**
-- **1.53K clicks**, **32.1K impressions**, **4.8% click-through rate**, and **average position 9**.
+- Upload a PNG or JPG certificate design.
+- Add names from a CSV file or a public Google Sheet, up to 400 rows per batch.
+- Drag each field to its place on the design.
+- Make all the PDFs, then download them or email them through your own Gmail.
+- Retry any emails that failed.
 
-This reflects genuine adoption across multiple organizations.
+## How it works
 
-## Problem Solved
+- **PDFs are made in the browser** with pdf-lib, not on a server.
+- **Up to 150 certificates** are made on the main thread, with regular pauses so the page stays responsive.
+- **More than 150** are shared between 2 to 6 Web Workers, depending on the device.
+- **Each finished PDF is saved** in the browser's own database, IndexedDB.
+- **A small Flask API on Vercel** handles Google sign-in, Gmail sending and Google Sheets import.
 
-Before MailMyCertificate, organizations faced:
-- **Manual PDF editing**: Creating individual certificates in Photoshop or similar tools
-- **Error-prone data entry**: Manually typing or pasting names, dates, and details
-- **Delivery delays**: No systematic way to email certificates to recipients
-- **Version control nightmares**: Managing multiple certificate templates and revisions
+Design files and certificates are made and kept in the browser. Data goes to the server only for things that need it, such as importing a Google Sheet, sending email, or turning on public certificate verification.
 
-## Key Features
+## Who uses it
 
-### Dynamic Template Editor
-- **Visual Coordinate Mapping**: Click-and-drag interface to position fields (name, date, achievement) on certificate templates
-- **Multi-Page Support**: Design different layouts for different certificate types
-- **Real-time Preview**: See changes instantly as you map fields
-- **Image Upload**: Support for logos, signatures, and background images
+**Google Analytics, 1 July to 20 December 2026**
 
-### Bulk Generation & Distribution
-- **CSV Import**: Upload spreadsheet with recipient names, dates, and achievements
-- **Server-Side PDF Generation**: Fast, reliable certificate generation using industry-standard tools
-- **Secure Gmail Delivery**: One-click email delivery via Gmail OAuth
-- **Delivery Tracking**: See which certificates were sent successfully
+- 4.5K active users, with 3m 08s average engagement
+- 2.2K users came from Google search
+- 2.7K users opened the certificate tool
 
-### Local-First Architecture
-- **IndexedDB Storage**: Stores templates and data locally for offline access
-- **Instant Load Times**: No waiting for server round-trips
-- **Data Privacy**: Sensitive information stays on user's device until delivery
-- **Sync on Demand**: Optional cloud backup for disaster recovery
+**Google Analytics, 1 August to 20 December 2026**
 
-## Technical Stack
+- 413 users came from ChatGPT
 
-- **Frontend**: Next.js 14, TypeScript, React for responsive UI
-- **Backend**: FastAPI with asynchronous PDF generation pipeline
-- **Storage**: IndexedDB (client), PostgreSQL (optional cloud backup)
-- **Authentication**: Google OAuth 2.0 for secure Gmail integration
-- **PDF Generation**: Python with reportlab or similar for server-side rendering
-- **Deployment**: Vercel (frontend) + serverless backend
+**Google Search Console, 19 September to 18 December 2026**
 
-## Real-World Impact
-
-- **Saves 4-6 hours per event**: Eliminates manual work for 100+ certificates
-- **Reduces errors**: Automated generation prevents typos and formatting inconsistencies
-- **Improves recipient experience**: Professional delivery via email
-- **Scalable**: Same platform works for 10 or 10,000 certificates
-
-## Development Timeline
-
-**Started**: October 2025  
-**Status**: Production  
-**Users**: Active use by multiple organizations for workshop and training certificates
-
-## Future Enhancements
-
-- Slack integration for notification delivery
-- Blockchain-based certificate verification
-- API for third-party platforms
-- Advanced analytics on certificate distribution
-
-## Frequently Asked Questions
-
-**Q: Is my data secure?**
-Data stays on your device until you explicitly email certificates. All Gmail integration uses OAuth 2.0 with zero storage of credentials.
-
-**Q: How many certificates can I generate at once?**
-There's no hard limit. We've tested with 5,000+ certificates in a single batch. Processing time scales linearly (roughly 100 certs per second).
-
-**Q: Can I use my own certificate design?**
-Yes! Upload any image as your template. The coordinate-based field mapping lets you position text anywhere on the image.
-
-**Q: What formats are supported?**
-Templates: PNG, JPG, PDF. Output: Always PDF (ensures consistent delivery).
-
-**Q: Can recipients edit their certificates?**
-No. PDFs are generated server-side and locked. Recipients can only view and print.
-
-**Q: How do I export my templates?**
-Templates are stored in IndexedDB locally. Use the "Download Backup" feature to export as JSON for safekeeping.
-
-## Related Automation Projects
-
-MailMyCertificate is part of a broader focus on automating repetitive workflows. This automation philosophy extends to the [Rzult project](/build/rzult), which solved university result processing through intelligent CAPTCHA recognition and concurrent batch processing.
+- 2.05K clicks and 45.8K impressions
+- 4.5% click-through rate, average position 7.6

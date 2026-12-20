@@ -9,13 +9,21 @@ category: "personal"
 featured: true
 href: "https://macvoice.akshatt.in/"
 links:
-  - label: "GitHub"
+  - label: "Code on GitHub"
     href: "https://github.com/Akshatthakur22/MacVoice"
 ---
 
 ## Overview
 
-MacVoice is a free, native menu-bar voice-typing app for macOS. Press **Control + Option + Space** in any text field, speak naturally, and press the shortcut again to stop. Cleaned-up text appears at the cursor as you talk, without copy-and-paste.
+MacVoice is a free, native menu-bar voice-typing app for macOS. Press **Option + Space** in any text field, speak naturally, and press the shortcut again to stop. Cleaned-up text appears at the cursor as you talk, without copy-and-paste.
+
+## Install
+
+```sh
+brew install --cask akshatthakur22/tap/mac-voice
+```
+
+It needs an Apple Silicon Mac running macOS 26 or later.
 
 ## Two modes
 
