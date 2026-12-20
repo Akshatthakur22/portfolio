@@ -33,7 +33,7 @@ SafeExam detects and logs suspicious activity. The teacher decides what it means
 
 ## Finding the limit
 
-I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests.
+I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests. I traced the cause to my own rate-limiting code.
 
 This has not been fixed yet. Real tests have 50 to 60 students at once, so the college has not needed more. I would fix it before running a larger exam.
 

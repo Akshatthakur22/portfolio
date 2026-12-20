@@ -8,6 +8,7 @@ The portfolio pages linked below are the source of truth. Every figure is shown 
 
 - Email: <mailto:thakurakshat013@gmail.com>
 - Website: <https://akshatt.in/>
+- Resume: <https://akshatt.in/resume.pdf>
 - GitHub: <https://github.com/Akshatthakur22>
 - LinkedIn: <https://www.linkedin.com/in/akshatthakur22/>
 - X: <https://x.com/akshatt_in>
@@ -26,7 +27,7 @@ The portfolio pages linked below are the source of truth. Every figure is shown 
 - [Priya Sarv Utthan Seva Sansthan](https://akshatt.in/build/priya-sarv-utthan): freelance website for an NGO. Live: <https://priyasarvutthan.org/>
 - [Cassette](https://akshatt.in/build/cassette): digital mixtape app. Live: <https://cassette-kohl.vercel.app/>
 - [Calcuzy](https://akshatt.in/build/calcuzy): about 37 browser tools, no login. Live: <https://calcuzy.app/>
-- [Rzult](https://akshatt.in/build/rzult): archived, January to February 2024. Not available as a service.
+- [Rzult](https://akshatt.in/build/rzult): in progress since February 2026. Desktop app for college faculty to collect and compare results. The first version, from 2024, is archived.
 
 ## Experience
 

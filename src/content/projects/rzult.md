@@ -1,24 +1,27 @@
 ---
 title: "Rzult"
 org: "gfg-cdgi"
-descriptor: "Python, OpenCV, ONNX Runtime"
-summary: "Archived. A Python pipeline that collected more than 300 university results, cutting the work from hours to seconds."
-year: "2024"
+descriptor: "Rust, Tauri, React, TypeScript, Python, SQLite, ONNX Runtime"
+summary: "In progress. A desktop app that lets college faculty collect, search and compare semester results for a whole batch."
+year: "2026"
 order: 3
 category: "system"
 featured: false
 ---
 
-**Archived.** I built this in January and February 2024. I no longer maintain it.
+**In progress.** I have been building the desktop app since February 2026. There is a working prototype, and the college has approved funding to take it further.
 
 ## The problem
 
-University results had to be looked up one student at a time. Collecting a full batch by hand took hours.
+University results have to be looked up one student at a time. Collecting a full batch by hand takes hours.
 
-## What I built
+## The first version
 
-A Python pipeline that collected more than 300 results in seconds. It worked on many results at once, and used an image-recognition step with OpenCV and ONNX Runtime.
+In January and February 2024 I wrote a Python pipeline that collected more than 300 results in seconds. It used an image-recognition step with OpenCV and ONNX Runtime. That version is archived.
 
-## Why it stopped
+## The desktop app
 
-The university portal changed, so the approach no longer works.
+- Faculty can collect, search and compare results for a whole batch.
+- A job queue written in Rust manages a Python worker that stays running between jobs.
+- Each import into SQLite either finishes completely or changes nothing.
+- Results can be exported as CSV or PDF.

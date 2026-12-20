@@ -78,7 +78,7 @@ SafeExam detects and logs suspicious activity. The teacher decides what it means
 
 ### Finding the limit
 
-I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests.
+I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests. I traced the cause to my own rate-limiting code.
 
 This has not been fixed yet. Real tests have 50 to 60 students at once, so the college has not needed more. I would fix it before running a larger exam.
 
@@ -199,23 +199,26 @@ Calcuzy is a collection of about 37 small tools, such as calculators, that open 
 
 Next.js, TypeScript and Tailwind CSS.
 
-## Rzult (archived)
+## Rzult (in progress)
 
 - Page: <https://akshatt.in/build/rzult>
 
-**Archived.** I built this in January and February 2024. I no longer maintain it.
+**In progress.** I have been building the desktop app since February 2026. There is a working prototype, and the college has approved funding to take it further.
 
 ### The problem
 
-University results had to be looked up one student at a time. Collecting a full batch by hand took hours.
+University results have to be looked up one student at a time. Collecting a full batch by hand takes hours.
 
-### What I built
+### The first version
 
-A Python pipeline that collected more than 300 results in seconds. It worked on many results at once, and used an image-recognition step with OpenCV and ONNX Runtime.
+In January and February 2024 I wrote a Python pipeline that collected more than 300 results in seconds. It used an image-recognition step with OpenCV and ONNX Runtime. That version is archived.
 
-### Why it stopped
+### The desktop app
 
-The university portal changed, so the approach no longer works.
+- Faculty can collect, search and compare results for a whole batch.
+- A job queue written in Rust manages a Python worker that stays running between jobs.
+- Each import into SQLite either finishes completely or changes nothing.
+- Results can be exported as CSV or PDF.
 
 ## Experience
 

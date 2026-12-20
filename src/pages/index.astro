@@ -40,7 +40,7 @@ const projects = [
     what: "College-funded exam platform. It saves answers automatically and logs tab switches for the teacher to review.",
     result: "8 real assessments, 50 to 60 students at once.",
     source: "2026",
-    hard: "finding its limit before students did. In a load test with up to 150 virtual students, the database connection pool ran out at about 90 concurrent requests.",
+    hard: "finding its limit before students did. In a load test with up to 150 virtual students, the database connection pool ran out at about 90 concurrent requests. I traced it to my rate-limiting code.",
     page: "/build/safe-exam",
     links: [
       { label: "Live site", href: "https://safexam.in/" },
@@ -64,11 +64,11 @@ const projects = [
 ];
 
 const more = [
+  { title: "Rzult", aside: "In progress", note: "Desktop app that lets college faculty collect, search and compare results for a whole batch. Built with Rust and Tauri.", href: "/build/rzult" },
   { title: "EasyDocs", aside: "Live", note: "Makes up to 500 PDFs at once from a template and a spreadsheet, in the browser.", href: "/build/easy-docs" },
   { title: "Priya Sarv Utthan Seva Sansthan", aside: "Client site", note: "NGO website with Razorpay donations, volunteer forms and an admin dashboard.", href: "/build/priya-sarv-utthan" },
   { title: "Cassette", aside: "Live", note: "Digital mixtapes with YouTube tracks, voice recordings and handwritten notes.", href: "/build/cassette" },
   { title: "Calcuzy", aside: "Live", note: "About 37 small browser tools, with no login.", href: "/build/calcuzy" },
-  { title: "Rzult", aside: "Archived", note: "Collected more than 300 university results in seconds instead of hours.", href: "/build/rzult" },
 ];
 ---
 

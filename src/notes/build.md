@@ -24,11 +24,11 @@ Products I have built, and who uses them.
 - College-funded online exam platform, used for real Java tests taken by my junior batch.
 - 8 assessments so far, with 50 to 60 students at once.
 - Detects tab switches and focus loss, logs them for the teacher, and saves answers automatically.
-- I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests.
+- I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests. I traced it to my rate-limiting code.
 - **Stack**: Next.js, FastAPI, PostgreSQL
 - **More**: [project page](/build/safe-exam)
 
-### <span class="note__heading-wrapper"><a href="https://macvoice.akshatt.in/">MacVoice</a><span class="note__heading-date">2026 – Present</span> <span style="font-size: 0.85em;">🟢 Available</span></span>
+### <span class="note__heading-wrapper"><a href="https://macvoice.akshatt.in/">MacVoice</a><span class="note__heading-date">September 2026 – Present</span> <span style="font-size: 0.85em;">🟢 Available</span></span>
 
 - Free, offline-first voice typing for macOS: press **Option + Space**, speak in any app, and MacVoice types cleaned-up text at the cursor as you go.
 - **Polished** mode removes fillers and repeated words, handles spoken formatting commands, and adapts typing for chat apps and Terminal. **Verbatim** mode types speech without cleanup.
@@ -52,6 +52,14 @@ Products I have built, and who uses them.
 
 <h2 id="explorations-and-technical-work">Other Projects</h2>
 
+### <span class="note__heading-wrapper"><a href="/build/rzult">Rzult</a><span class="note__heading-date">February 2026 – Present</span> <span style="font-size: 0.85em;">🟡 In Progress</span></span>
+
+- A desktop app that lets college faculty collect, search and compare semester results for a whole batch.
+- A Rust job queue manages a Python worker. Results are stored in SQLite and can be exported as CSV or PDF.
+- Working prototype. The college has approved funding to take it further.
+- The first version, a Python pipeline from 2024, is archived.
+- **Stack**: Rust, Tauri, React, TypeScript, Python, SQLite, ONNX Runtime
+
 ### <span class="note__heading-wrapper"><a href="https://cassette-kohl.vercel.app/" data-preview="/images/previews/projects/cassette.jpg">Cassette</a><span class="note__heading-date">August 2026 – Present</span> <span style="font-size: 0.85em;">🟢 Live</span></span>
 
 - A digital mixtape app. Pick YouTube tracks, record your voice, add handwritten notes, and share the tape with a link.
@@ -62,12 +70,6 @@ Products I have built, and who uses them.
 
 - About 37 small browser tools, with no login.
 - **Stack**: Next.js, TypeScript, Tailwind CSS
-
-### <span class="note__heading-wrapper"><a href="/build/rzult">Rzult</a><span class="note__heading-date">January 2024 – February 2024</span> <span style="font-size: 0.85em;">⚪ Archived</span></span>
-
-- A Python pipeline that collected more than 300 university results, cutting the work from hours to seconds.
-- Used an image-recognition step with OpenCV and ONNX Runtime.
-- Archived because the university portal changed.
 
 <h2 id="community-and-leadership">Community & Leadership</h2>
 
@@ -90,9 +92,9 @@ Products I have built, and who uses them.
 
 <h2 id="skills-and-context">Technical Skills & Background</h2>
 
-- **Languages**: Python, JavaScript, TypeScript
-- **Frameworks & Libraries**: Next.js, FastAPI, Flask, OpenCV
-- **Databases**: PostgreSQL, MySQL
+- **Languages**: TypeScript, JavaScript, Python, Rust, SQL
+- **Frameworks & Libraries**: React, Next.js, Tauri, Tailwind CSS, FastAPI, Flask, OpenCV, ONNX Runtime
+- **Databases**: PostgreSQL, MySQL, SQLite, IndexedDB
 - **Tools & Platforms**: Git, Vercel, Google Workspace Admin
 - **Education**: B.Tech in Computer Science & Engineering (RGPV / CDGI Indore), CGPA: 7.68 / 10.0 (up to 6th semester)
 - **Relevant Coursework**: Data Structures & Algorithms, Operating Systems, Database Management Systems, Computer Networks, Software Engineering
