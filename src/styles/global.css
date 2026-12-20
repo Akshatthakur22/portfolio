@@ -331,11 +331,6 @@ button {
   padding-block: 1.6rem;
 }
 
-/* No wordmark on the home page, so the nav holds the right edge on its own. */
-.site-header--bare {
-  justify-content: flex-end;
-}
-
 /* ------------------------------------------------------------------
    Name reveal
    "Akshat" is the name; hovering grows it into "Akshat Thakur" and shows the note.
@@ -517,11 +512,11 @@ button {
   color: var(--ink);
 }
 
-.main-nav a[aria-current="page"] {
+.main-nav a[aria-current] {
   color: var(--ink);
 }
 
-.main-nav a[aria-current="page"]::after {
+.main-nav a[aria-current]::after {
   content: "";
   position: absolute;
   left: 0;
@@ -551,6 +546,8 @@ button {
    titles beneath it instead of reading as another line of meta text. */
 .section-head h2 {
   margin: 0;
+  /* Keeps the heading clear of the sticky phone header on #links. */
+  scroll-margin-top: 7rem;
   color: var(--ink);
   font-family: var(--display);
   font-size: clamp(1.15rem, 2.6vw, 1.4rem);
@@ -1340,20 +1337,13 @@ body:has(dialog[open]) {
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .site-header .main-nav a[aria-current="page"] {
+  .site-header .main-nav a[aria-current] {
     background: var(--ink);
     color: var(--page, #fff);
   }
 
-  .site-header .main-nav a[aria-current="page"]::after {
+  .site-header .main-nav a[aria-current]::after {
     display: none;
-  }
-
-  /* When on home page: no brand wordmark, so nav and theme toggle share single balanced row */
-  .site-header--bare {
-    grid-template-areas: "nav theme";
-    gap: 0.5rem;
-    padding-block: 0.75rem;
   }
 
   .row__link, .row__body {

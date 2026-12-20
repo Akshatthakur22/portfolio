@@ -16,14 +16,15 @@ npm run build    # astro check && astro build
 
 | Route | Content |
 | --- | --- |
-| `/` | Profile, experience, selected projects, research, and gallery preview |
+| `/` | First screen, three main projects, experience, more projects, about, contact |
+| `/about` | Short introduction, with links to writing, listening, pictures and life |
 | `/build` | Projects and technical case studies |
 | `/writing` | Research papers and technical writing |
 | `/listening` | Current Spotify rotation |
 | `/pictures` | Community and event photographs |
 | `/life` | Personal interests beyond software |
 
-`/work` redirects to the experience section on the home page. `/reading` redirects to
+`/work` redirects to `/build`. The resume goes in `public/resume.pdf`; its links appear once the file is there. `/reading` redirects to
 `/writing`. Experimental design labs are excluded from the sitemap and marked `noindex`.
 
 ## Content

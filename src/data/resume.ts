@@ -1,20 +1,11 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 /**
- * Resume data configuration.
- * Central place to manage resume-related information.
+ * The resume lives at public/resume.pdf. Every Resume link on the site checks
+ * this flag at build time, so there is never a button that leads to a 404.
  */
-
-export const resumeData = {
-  fileName: "Akshat-Thakur-Resume.pdf",
-  filePath: "/resume/Akshat-Thakur-Resume.pdf",
-  title: "Akshat Thakur Resume",
-  description: "Download my resume with projects, experience, skills, and achievements",
-  lastUpdated: "2026-09-22",
+export const resume = {
+  href: "/resume.pdf",
+  available: existsSync(join(process.cwd(), "public", "resume.pdf")),
 } as const;
-
-export const downloadOptions = [
-  {
-    format: "PDF",
-    href: resumeData.filePath,
-    description: "Full resume with formatting",
-  },
-] as const;

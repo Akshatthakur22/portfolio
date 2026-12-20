@@ -11,7 +11,8 @@ const linkSchema = z.object({
 const roles = defineCollection({
   loader: glob({ base: "./src/content/roles", pattern: "**/*.{md,mdx}" }),
   schema: z.object({
-    organization: z.string(),
+    /** Left out when the role already names the organization. */
+    organization: z.string().optional(),
     role: z.string(),
     location: z.string(),
     start: z.coerce.date(),

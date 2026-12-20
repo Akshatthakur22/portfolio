@@ -44,4 +44,5 @@ The portfolio pages linked below are the source of truth. Every figure is shown 
 
 - Longer version of this file: <https://akshatt.in/llms-full.txt>
 - All projects: <https://akshatt.in/build>
+- About: <https://akshatt.in/about>
 - Sitemap: <https://akshatt.in/sitemap.xml>

@@ -14,6 +14,7 @@ export const GET: APIRoute = async () => {
   const paths = [
     "/",
     "/build",
+    "/about",
     "/writing",
     "/listening",
     "/pictures",

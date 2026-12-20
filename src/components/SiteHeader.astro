@@ -1,5 +1,5 @@
 ---
-import { navigation } from "../data/site";
+import { navigation, type NavItem } from "../data/site";
 import NameReveal from "./NameReveal.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
@@ -10,22 +10,17 @@ interface Props {
 const { currentPath } = Astro.props;
 const normalizePath = (path: string) => path.length > 1 ? path.replace(/\/+$/, "") : path;
 const normalizedCurrentPath = normalizePath(currentPath);
-const isActive = (href: string) => {
-  const normalizedHref = normalizePath(href);
-  return normalizedCurrentPath === normalizedHref || normalizedCurrentPath.startsWith(`${normalizedHref}/`);
-};
-
-// The home page already shows the name at hero scale; a second one in the
-// header just reads as a duplicate. Every other page keeps it as the way back.
-const isHome = normalizedCurrentPath === "/";
+const isUnder = (href: string) =>
+  normalizedCurrentPath === href || normalizedCurrentPath.startsWith(`${href}/`);
+const isActive = (item: NavItem) => [item.href, ...(item.covers ?? [])].some(isUnder);
 ---
 
-<header class:list={["site-header", "column", { "site-header--bare": isHome }]}>
-  {!isHome && <NameReveal variant="mark" href="/" noteId="alias-note" />}
+<header class="site-header column">
+  <NameReveal variant="mark" href="/" noteId="alias-note" />
   <div class="header-right">
     <nav class="main-nav" aria-label="Primary">
       {navigation.map((item) => (
-        <a href={item.href} data-sfx="nav" aria-current={isActive(item.href) ? "page" : undefined}>
+        <a href={item.href} data-sfx="nav" aria-current={isActive(item) ? (isUnder(item.href) ? "page" : "true") : undefined}>
           {item.label}
         </a>
       ))}

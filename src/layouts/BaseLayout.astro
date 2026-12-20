@@ -6,6 +6,7 @@ import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SoundEffects from "../components/SoundEffects.astro";
 import { profileLinks, site } from "../data/site";
+import { resume } from "../data/resume";
 import { generateBreadcrumbs, generateBreadcrumbSchema, type BreadcrumbItem } from "../lib/breadcrumbs";
 
 interface Props {
@@ -169,6 +170,7 @@ const sameAs = profileLinks
       </div>
       <div class="site-footer__end">
         <nav class="footer-links" aria-label="Elsewhere">
+        {resume.available && <a href={resume.href} data-sfx="nav">Resume</a>}
         {profileLinks.map((link) => (
           <a
             href={link.href}

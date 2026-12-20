@@ -1,0 +1,153 @@
+---
+interface Props {
+  title: string;
+  /** File name in public/images/work, without the extension. */
+  image: string;
+  alt: string;
+  what: string;
+  result: string;
+  /** Where the number comes from, or when it was measured. */
+  source: string;
+  hard: string;
+  page: string;
+  links: readonly { label: string; href: string }[];
+  eager?: boolean;
+}
+
+const { title, image, alt, what, result, source, hard, page, links, eager = false } = Astro.props;
+---
+
+<article class="card">
+  <picture>
+    <source srcset={`/images/work/${image}.webp`} type="image/webp" />
+    <img
+      src={`/images/work/${image}.jpg`}
+      alt={alt}
+      width="1120"
+      height="664"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </picture>
+
+  <div class="card__text">
+    <h3><a href={page} data-sfx="row">{title}</a></h3>
+    <p>{what}</p>
+    <p class="card__result"><strong>{result}</strong> <span>{source}</span></p>
+    <p><span class="card__label">Hard part:</span> {hard}</p>
+    <p class="card__links">
+      <a href={page} data-sfx="nav" aria-label={`Read more about ${title}`}>Read more <span aria-hidden="true">→</span></a>
+      {links.map((link) => (
+        <a href={link.href} data-sfx="nav" target="_blank" rel="noreferrer">
+          {link.label} <span aria-hidden="true">↗</span>
+          <span class="sr-only"> for {title} (opens in a new tab)</span>
+        </a>
+      ))}
+    </p>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.6rem;
+    align-items: start;
+    padding-block: 1.8rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .card:first-of-type {
+    padding-top: 0.4rem;
+    border-top: 0;
+  }
+
+  .card:last-of-type {
+    padding-bottom: 0;
+  }
+
+  .card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+
+  .card__text {
+    min-width: 0;
+  }
+
+  .card h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .card h3 a {
+    text-decoration: none;
+  }
+
+  .card h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .card p {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .card__result strong,
+  .card__label {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .card__result span {
+    color: var(--faint);
+    font-size: 0.82rem;
+  }
+
+  .card .card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.1rem;
+    margin-top: 0.8rem;
+  }
+
+  .card__links a {
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.3em;
+  }
+
+  .card__links a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 720px) {
+    .card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .card__links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+    }
+  }
+</style>

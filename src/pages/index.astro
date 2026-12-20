@@ -2,448 +2,287 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Portrait from "../components/Portrait.astro";
-import NameReveal from "../components/NameReveal.astro";
 import SectionHead from "../components/SectionHead.astro";
 import LinkRow from "../components/LinkRow.astro";
-import ExperienceRow from "../components/ExperienceRow.astro";
-import LinkPreview from "../components/LinkPreview.astro";
-import ResearchCard from "../components/ResearchCard.astro";
-import { about, profileLinks, site, stripPhotos } from "../data/site";
+import ProjectCard from "../components/ProjectCard.astro";
+import { hero, site } from "../data/site";
+import { resume } from "../data/resume";
 import { homeMetadata } from "../data/metadata";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { period } from "../lib/format";
 
 const roles = (await getCollection("roles")).sort(
   (a, b) => a.data.displayOrder - b.data.displayOrder,
 );
 
-/** Research papers and writing items. */
-const posts = (await getCollection("writing"))
-  .sort((a, b) => (a.data.order ?? 1) - (b.data.order ?? 1));
+const github = "https://github.com/Akshatthakur22";
+const linkedin = "https://www.linkedin.com/in/akshatthakur22/";
+const mailto = `mailto:${site.email}`;
 
-/**
- * A preview is only offered when its screenshot is actually on disk. Trusting
- * the data alone would hand a visitor an empty browser frame for any link whose
- * image had not been added yet, which looks broken rather than unfinished.
- */
-const links = profileLinks.map((link) => ({
-  ...link,
-  preview:
-    link.preview && existsSync(join(process.cwd(), "public", link.preview))
-      ? link.preview
-      : undefined,
-}));
+const projects = [
+  {
+    title: "MailMyCertificate",
+    image: "mailmycertificate",
+    alt: "The MailMyCertificate editor, with a name field being placed on a certificate design",
+    what: "Makes certificates in bulk and emails them through your own Gmail. Free, open source, no account.",
+    result: "4.5K active users.",
+    source: "Google Analytics, 1 Jul to 20 Dec 2026",
+    hard: "making hundreds of PDFs without freezing the browser tab. Batches over 150 are shared between 2 to 6 Web Workers.",
+    page: "/build/mail-my-certificate",
+    links: [
+      { label: "Live site", href: "https://mailmycertificate.tech/" },
+      { label: "Code", href: `${github}/MailMyCertificate` },
+    ],
+  },
+  {
+    title: "SafeExam",
+    image: "safeexam",
+    alt: "The SafeExam teacher dashboard, with exams and students flagged for review. The teacher's name is blurred.",
+    what: "College-funded exam platform. It saves answers automatically and logs tab switches for the teacher to review.",
+    result: "8 real assessments, 50 to 60 students at once.",
+    source: "2026",
+    hard: "finding its limit before students did. In a load test with up to 150 virtual students, the database connection pool ran out at about 90 concurrent requests.",
+    page: "/build/safe-exam",
+    links: [
+      { label: "Live site", href: "https://safexam.in/" },
+      { label: "Overview", href: `${github}/Safexam` },
+    ],
+  },
+  {
+    title: "MacVoice",
+    image: "macvoice",
+    alt: "The MacVoice website, showing the Option and Space shortcut and the Homebrew install command",
+    what: "Dictation for Mac. Press Option + Space, talk, and it types at your cursor. Your voice stays on your Mac.",
+    result: "Free, 1 MB download.",
+    source: "Version 1.1.0",
+    hard: "typing into any app without touching the clipboard. It sends real key presses, and in Terminal it only removes filler words, so commands still run.",
+    page: "/build/mac-voice",
+    links: [
+      { label: "Live site", href: "https://macvoice.akshatt.in/" },
+      { label: "Code", href: `${github}/MacVoice` },
+    ],
+  },
+];
+
+const more = [
+  { title: "EasyDocs", aside: "Live", note: "Makes up to 500 PDFs at once from a template and a spreadsheet, in the browser.", href: "/build/easy-docs" },
+  { title: "Priya Sarv Utthan Seva Sansthan", aside: "Client site", note: "NGO website with Razorpay donations, volunteer forms and an admin dashboard.", href: "/build/priya-sarv-utthan" },
+  { title: "Cassette", aside: "Live", note: "Digital mixtapes with YouTube tracks, voice recordings and handwritten notes.", href: "/build/cassette" },
+  { title: "Calcuzy", aside: "Live", note: "About 37 small browser tools, with no login.", href: "/build/calcuzy" },
+  { title: "Rzult", aside: "Archived", note: "Collected more than 300 university results in seconds instead of hours.", href: "/build/rzult" },
+];
 ---
 
 <BaseLayout title={homeMetadata.title} description={homeMetadata.description} home>
   <section class="hero column">
-    <div class="hero__text">
-      <h1 class="hero__name"><NameReveal variant="hero" /></h1>
-
-      <p class="lede hero__intro">{about.greeting}</p>
-
-      <p class="lede hero__intro">
-        {about.bio}
-      </p>
-
-      <nav class="hero__links" aria-label="Elsewhere">
-        {links.map((link) => (
-          <a
-            href={link.href}
-            data-sfx="nav"
-            data-preview={link.preview}
-            target={link.href.startsWith("http") ? "_blank" : undefined}
-            rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-          >
-            {link.label}
-            {link.href.startsWith("http") && <span class="sr-only"> (opens in a new tab)</span>}
-          </a>
-        ))}
-      </nav>
+    <div class="hero__top">
+      <p class="hero__greeting">{hero.greeting}</p>
+      <h1 class="hero__headline">{hero.headline}</h1>
     </div>
 
     <div class="hero__figure">
       <Portrait alt={`${site.fullName}, drawn in coloured pencil`} />
     </div>
+
+    <div class="hero__body">
+      <p class="lede">{hero.intro}</p>
+      <p class="hero__proof">
+        <a href="/build/mail-my-certificate">MailMyCertificate</a> has had <strong>4.5K active users</strong> since July 2026.
+        <a href="/build/safe-exam">SafeExam</a> has run <strong>8 real college tests</strong>.
+      </p>
+      <p class="hero__availability">{hero.availability}</p>
+
+      <div class="actions">
+        {resume.available && <a class="button button--main" href={resume.href} data-sfx="nav">Resume</a>}
+        <a class:list={["button", { "button--main": !resume.available }]} href={mailto} data-sfx="nav">Email me</a>
+        <a class="small-link" href={github} data-sfx="nav" target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="small-link" href={linkedin} data-sfx="nav" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section column" aria-labelledby="home-building">
+    <SectionHead id="home-building" label="Work" href="/build" seeAll="see everything" />
+    {projects.map((project, index) => <ProjectCard {...project} eager={index === 0} />)}
   </section>
 
   <section class="section column" aria-labelledby="home-work">
     <SectionHead id="home-work" label="Experience" />
     <ul class="rows">
-      {roles.map((role) => (
-        <ExperienceRow
-          id={role.id}
-          title={role.data.organization}
-          role={role.data.role}
-          period={period(role.data.start, role.data.end)}
-          summary={role.data.summary}
-          actionLabel={
-            role.id === "priya-sarv-utthan" ? "Visit website" :
-            role.id === "gfg-cdgi" ? "View MailMyCertificate" :
-            "View experience"
-          }
-          actionHref={
-            role.id === "priya-sarv-utthan" ? role.data.href :
-            role.id === "gfg-cdgi" ? "/build/mail-my-certificate" :
-            undefined
-          }
-          external={role.id === "priya-sarv-utthan"}
-        />
-      ))}
-    </ul>
-  </section>
-
-  <section class="section column" aria-labelledby="home-building">
-    <SectionHead id="home-building" label="Selected Work" href="/build" seeAll="see everything" />
-    <p class="build-note">Products I&rsquo;ve built, plus projects in active development.</p>
-    <ul class="rows">
-      {[
-        {
-          title: "MacVoice",
-          aside: "macOS app",
-          note: "Free, offline voice typing that cleans up speech and types directly into any app on your Mac.",
-          href: "https://macvoice.akshatt.in/",
-        },
-        {
-          title: "Products & Systems",
-          aside: "Products",
-          note: "MailMyCertificate (4.5K active users, 1 Jul to 20 Dec 2026), SafeExam, MacVoice, EasyDocs, and a website for an NGO.",
-          href: "/build#products-and-systems",
-          preview: "/images/previews/projects/mailmycertificate.jpg",
-        },
-        {
-          title: "Other Projects",
-          aside: "Smaller",
-          note: "Cassette (digital mixtapes), Calcuzy (about 37 browser tools), and Rzult (archived).",
-          href: "/build#explorations-and-technical-work",
-          preview: "/images/previews/projects/calcuzy.jpg",
-        },
-        {
-          title: "Community & Leadership",
-          aside: "Initiatives",
-          note: "GFG Technical Head, Google Student Ambassador, ICSEE 2024 research, hackathons.",
-          href: "/build#community-and-leadership",
-        },
-      ].map((project) => (
+      {roles.map(({ data }) => (
         <LinkRow
-          title={project.title}
-          aside={project.aside}
-          note={project.note}
-          href={project.href}
-          preview={project.preview}
+          title={data.organization ? `${data.role}, ${data.organization}` : data.role}
+          aside={period(data.start, data.end)}
+          note={data.summary}
         />
       ))}
     </ul>
   </section>
 
-  <section class="section column" aria-labelledby="home-writing">
-    <SectionHead id="home-writing" label="Writing & Research" href="/writing" seeAll="see all research" />
-    <p class="writing-note">
-      Research papers and technical analysis on quantum hardware bottlenecks, crystalline materials, and AI-driven sustainable energy.
+  <section class="section column" aria-labelledby="home-more">
+    <SectionHead id="home-more" label="More projects" />
+    <ul class="rows">
+      {more.map((project) => <LinkRow {...project} />)}
+    </ul>
+  </section>
+
+  <section class="section column" aria-labelledby="home-about">
+    <SectionHead id="home-about" label="About" href="/about" seeAll="more about me" />
+    <p class="lede home-about">
+      I study computer science at CDGI, Indore, and graduate in 2027. Most of my projects start with a problem close by,
+      like certificates for a college club or tests run on Google Forms. I build with AI coding tools.
+      Away from code I sketch, watch cricket and quote old Bollywood comedies, and there is more of that on the <a href="/life">Life page</a>.
     </p>
-    <div class="home-research-list">
-      {posts.map((post) => (
-        <ResearchCard post={post} variant="home" />
-      ))}
+  </section>
+
+  <section class="section column" aria-labelledby="contact">
+    <SectionHead id="contact" label="Contact" />
+    <p class="lede home-about">{hero.availability}</p>
+    <div class="actions">
+      <a class="button button--main" href={mailto} data-sfx="nav">{site.email}</a>
+      {resume.available && <a class="button" href={resume.href} data-sfx="nav">Resume</a>}
+      <a class="small-link" href={linkedin} data-sfx="nav" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="small-link" href={github} data-sfx="nav" target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
   </section>
-
-  <section class="section column" aria-labelledby="home-pictures">
-    <SectionHead id="home-pictures" label="Pictures" href="/pictures" seeAll="see the full gallery" />
-    <p class="pictures-note">A few frames from hackathons, technical conferences, and builder communities I&rsquo;ve been part of.</p>
-    <a class="strip" href="/pictures" data-sfx="row" aria-label="Open the pictures page">
-      {stripPhotos.map((photo) => (
-        <picture>
-          <source srcset={photo.src.replace(/\.jpg$/, ".webp")} type="image/webp" />
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      ))}
-    </a>
-  </section>
-
-  <section class="section column" aria-label="Other parts of my life">
-    <a class="life-link" href="/life" data-sfx="row">Other parts of my life <span aria-hidden="true">→</span></a>
-  </section>
-
-  <LinkPreview />
 </BaseLayout>
 
-
 <style>
-  /* Layout B: text on the spine of the page, portrait to the right. Shares the
-     same column width as every section below, so the hero doesn't sit on a
-     different axis to the rest of the page. */
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 12.5rem;
+    grid-template-areas:
+      "top figure"
+      "body figure";
+    column-gap: clamp(1.75rem, 4vw, 3rem);
     align-items: center;
-    gap: clamp(1.75rem, 4vw, 3rem);
-    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 4.5rem);
+    padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(2.5rem, 6vw, 3.75rem);
+  }
+
+  .hero__top {
+    grid-area: top;
   }
 
   .hero__figure {
-    width: 12.5rem;
+    grid-area: figure;
   }
 
-  .hero__name {
+  .hero__body {
+    grid-area: body;
+  }
+
+  .hero p {
     margin: 0;
-    line-height: 1;
   }
 
-  .hero__intro {
-    max-width: 40ch;
-    margin: 1.3rem 0 0;
-    text-align: start;
-    hyphens: manual;
+  .hero__greeting {
+    color: var(--name-accent);
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 600;
   }
 
+  .hero__headline {
+    margin: 0.5rem 0 0;
+    font-family: var(--display);
+    font-size: clamp(2.1rem, 6vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -0.038em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
 
-  .hero__intro a {
-    color: var(--accent);
-    font-weight: 500;
-    text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
-    text-decoration-thickness: 1px;
+  .hero .lede {
+    margin-top: 1.1rem;
+  }
+
+  .hero .hero__proof,
+  .hero .hero__availability {
+    margin-top: 0.8rem;
+    color: var(--ink);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .hero__proof a {
+    text-decoration-color: var(--rule-strong);
     text-underline-offset: 0.22em;
-    transition: text-decoration-color 130ms ease;
   }
 
-  .hero__intro a:hover {
-    text-decoration-color: var(--accent);
+  .hero__proof a:hover {
+    text-decoration-color: currentColor;
   }
 
-  .hero__links {
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.2rem;
-    margin-top: 1.6rem;
+    align-items: center;
+    gap: 0.7rem 1.1rem;
+    margin-top: 1.4rem;
   }
 
-  .hero__links a {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--muted);
-    text-decoration: none;
-    padding-block: 0.3rem;
-    border-bottom: 1px solid transparent;
-    transition: color 130ms ease, border-color 130ms ease;
-  }
-
-  .hero__links a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  /*
-   * The phrase carries the colour and the quote hangs off it. Focusable as well
-   * as hoverable, because a card that only a mouse can reach is a card half the
-   * visitors never see.
-   */
-  .pop {
-    position: relative;
-    color: var(--pop);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    text-decoration-color: color-mix(in oklab, var(--pop) 45%, transparent);
-    text-underline-offset: 0.22em;
-    cursor: pointer;
-  }
-
-  .pop__card {
-    position: absolute;
-    top: calc(100% + 0.6rem);
-    left: 0;
-    z-index: 40;
-    width: max-content;
-    max-width: min(23rem, 72vw);
-    border: 1px solid var(--rule-strong);
-    border-radius: 9px;
-    background: var(--page);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 30px rgb(0 0 0 / 0.09);
-    padding: 0.7rem 0.85rem;
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 0.86rem;
-    font-weight: 400;
-    line-height: 1.55;
-    /* The card is its own sentence; the justification of the paragraph it sits
-       inside would otherwise stretch it. */
-    text-align: left;
-    text-decoration: none;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(3px);
-    transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 160ms;
-  }
-
-  .pop:hover .pop__card,
-  .pop:focus .pop__card {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-
-  /* The half that turns the insult into a compliment. */
-  .pop__card mark {
-    background: color-mix(in oklab, var(--pop) 16%, transparent);
-    border-radius: 3px;
-    padding: 0.05em 0.15em;
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pop__card {
-      transition-duration: 1ms;
-      transform: none;
-    }
-  }
-
-  .strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.4rem;
-    text-decoration: none;
-  }
-
-  .build-note,
-  .reading-note,
-  .writing-note,
-  .pictures-note {
-    max-width: 54ch;
-    margin: -0.7rem 0 1.35rem;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-
-  .home-research-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .life-link {
+  .button {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0.5rem 1.15rem;
     border: 1px solid var(--rule-strong);
     border-radius: 8px;
-    padding: 0.625rem 1rem;
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 0.78rem;
+    font-size: 0.92rem;
+    font-weight: 550;
+    overflow-wrap: anywhere;
     text-decoration: none;
-    transition: border-color 130ms ease, color 130ms ease;
+    transition: border-color 130ms ease, opacity 130ms ease;
   }
 
-  .life-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  .button:hover {
+    border-color: var(--ink);
   }
 
-  .strip img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 6px;
-    filter: saturate(0.85);
-    transition: filter 200ms var(--ease);
+  .button--main {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--page);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .strip:hover img {
-      filter: saturate(1);
-    }
+  .button--main:hover {
+    opacity: 0.88;
+  }
+
+  .small-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  .small-link:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .home-about {
+    max-width: 62ch;
+    margin: -0.5rem 0 0;
   }
 
   @media (max-width: 720px) {
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) clamp(6rem, 27vw, 9rem);
       grid-template-areas:
-        "title figure"
-        "greeting greeting"
-        "bio bio"
-        "links links";
-      align-items: center;
-      gap: 0.65rem 1rem;
+        "top figure"
+        "body body";
+      column-gap: 1rem;
       padding-block: 1.4rem 2.2rem;
     }
 
-    .hero__text {
-      display: contents;
-    }
-
-    .hero__name {
-      grid-area: title;
-      margin: 0;
-      font-size: clamp(2.1rem, 7.8vw, 3rem);
-      line-height: 1.05;
-      align-self: center;
-    }
-
-    .hero__figure {
-      grid-area: figure;
-      width: clamp(7.25rem, 26vw, 9.25rem);
-      margin: 0;
-      align-self: center;
-      justify-self: end;
-    }
-
-    .hero__intro:first-of-type {
-      grid-area: greeting;
-      margin-top: 0.4rem;
-      font-size: 0.95rem;
-    }
-
-    .hero__intro:last-of-type {
-      grid-area: bio;
-      max-width: 100%;
-      margin: 0.4rem 0 0;
-      font-size: 0.98rem;
-      line-height: 1.65;
-    }
-
-    .hero__links {
-      grid-area: links;
-      gap: 0.4rem 0.9rem;
-      margin-top: 1.2rem;
-    }
-  }
-
-  @media (pointer: coarse) {
-    .hero__links a { min-height: 44px; display: inline-flex; align-items: center; }
-  }
-
-  @media (max-width: 640px) {
-    .hero__links a { min-height: 40px; display: inline-flex; align-items: center; }
-    .pop__card {
-      position: fixed;
-      inset: auto 1rem 1rem;
-      width: auto;
-      max-width: none;
-    }
-
-    .strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.35rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .life-link {
-      width: 100%;
-      justify-content: center;
-      padding: 0.75rem 1rem;
+    .hero__headline {
+      font-size: clamp(1.75rem, 7.6vw, 2.6rem);
     }
   }
 </style>

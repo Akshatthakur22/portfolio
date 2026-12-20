@@ -1,3 +1,5 @@
+import { resume } from "./resume";
+
 export type SiteLink = {
   label: string;
   href: string;
@@ -30,20 +32,21 @@ export const site = {
   fullName: "Akshat Thakur",
   url: "https://akshatt.in",
   description: "Official portfolio of Akshat Thakur, a software developer and full-stack engineer in Indore, India.",
-  aliasNote: "Hey, I'm Akshat Thakur, a software developer building full-stack and backend systems.",
+  aliasNote: "Hey, I'm Akshat Thakur, a software developer in Indore.",
   role: "Software Developer & Full-Stack Engineer",
   location: "Indore, MP, India",
   email: "thakurakshat013@gmail.com",
   phone: "+91 9755533614",
 } as const;
 
-export const about = {
-  greeting: "hey, nice to meet you",
-  bio: "I’m a software developer in Indore, India. I build full-stack products and backend systems, including MailMyCertificate and SafeExam, and explore quantum computing and sustainable energy through research.",
+/** The first screen of the home page. */
+export const hero = {
+  greeting: "Hey, I’m Akshat Thakur.",
+  headline: "I build software people actually use.",
+  intro: "I’m a final-year computer science student in Indore, India. I find everyday problems and build web and Mac apps that fix them.",
+  /** Change this one line when your availability changes. */
+  availability: "Available full-time from 5 January 2027, in Bengaluru or remote.",
 } as const;
-
-/** The plain-text description. */
-export const aboutPlain = `${about.greeting} ${about.bio}`;
 
 /**
  * Which page-heading treatment is live, site-wide.
@@ -57,15 +60,19 @@ export const aboutPlain = `${about.greeting} ${about.bio}`;
  */
 export const headingVariant: "a" | "b" = "b";
 
-const allNavigation: readonly SiteLink[] = [
-  { label: "build", href: "/build" },
-  { label: "writing", href: "/writing" },
-  { label: "listening", href: "/listening" },
-  { label: "pictures", href: "/pictures" },
-  { label: "life", href: "/life" },
-];
+export type NavItem = {
+  label: string;
+  href: string;
+  /** Other sections that live under this item, so it stays highlighted there. */
+  covers?: readonly string[];
+};
 
-export const navigation: readonly SiteLink[] = allNavigation;
+export const navigation: readonly NavItem[] = [
+  { label: "Work", href: "/build" },
+  { label: "About", href: "/about", covers: ["/writing", "/listening", "/pictures", "/life"] },
+  ...(resume.available ? [{ label: "Resume", href: resume.href }] : []),
+  { label: "Contact", href: "/#contact" },
+];
 
 export const profileLinks: readonly SiteLink[] = [
   { label: "GitHub", href: "https://github.com/Akshatthakur22", preview: "/images/previews/github.jpg" },
@@ -245,7 +252,7 @@ export const photos: readonly Photo[] = [
 ];
 
 /**
- * The four featured photographs displayed on the home page.
+ * The four featured photographs displayed on the About page.
  * Picked for visual contrast: stage presentation, packed auditorium, team at work, community celebration.
  * Includes comprehensive alt text for accessibility and search engine discoverability.
  */

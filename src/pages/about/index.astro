@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LinkRow from "../../components/LinkRow.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import { hero, stripPhotos } from "../../data/site";
+
+const pages = [
+  { title: "Life", note: "Sketching, cricket, old Bollywood comedies and Indori food.", href: "/life" },
+  { title: "Pictures", note: "Hackathons, conferences and community events.", href: "/pictures" },
+  { title: "Listening", note: "My current Spotify playlist.", href: "/listening" },
+  { title: "Writing", note: "Two co-authored research papers. I presented one at ICSEE 2024.", href: "/writing" },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Akshat Thakur is a final-year computer science student in Indore, India, who builds software people use."
+>
+  <header class="page-head column">
+    <h1>About</h1>
+    <p>
+      I’m Akshat, a final-year B.Tech Computer Science student at CDGI, Indore. I graduate in 2027.
+    </p>
+    <p>
+      Most of my projects start with a problem close by. A college club needed certificates for more than 300 people,
+      and that became MailMyCertificate. My college ran tests on Google Forms, and that became SafeExam.
+    </p>
+    <p>I build with AI coding tools. {hero.availability} <a href="/#contact">Get in touch</a>.</p>
+  </header>
+
+  <div class="column">
+    <a class="strip" href="/pictures" data-sfx="row" aria-label="Open the pictures page">
+      {stripPhotos.map((photo) => (
+        <picture>
+          <source srcset={photo.src.replace(/\.jpg$/, ".webp")} type="image/webp" />
+          <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+        </picture>
+      ))}
+    </a>
+  </div>
+
+  <section class="section column" aria-labelledby="about-more">
+    <SectionHead id="about-more" label="More about me" />
+    <ul class="rows">
+      {pages.map((page) => <LinkRow {...page} />)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head a {
+    color: var(--ink);
+    text-underline-offset: 0.22em;
+  }
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-block: 0.5rem 2.5rem;
+  }
+
+  .strip img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

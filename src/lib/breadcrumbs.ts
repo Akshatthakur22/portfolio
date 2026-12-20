@@ -36,7 +36,8 @@ export function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
     
     // Human-readable names for segments
     const names: Record<string, string> = {
-      'build': 'Projects',
+      'build': 'Work',
+      'about': 'About',
       'writing': 'Writing & Research',
       'listening': 'Music',
       'pictures': 'Photos',
@@ -65,7 +66,8 @@ export function generateDynamicBreadcrumbs(parentPath: string, itemName: string,
   ];
 
   const names: Record<string, string> = {
-    'build': 'Projects',
+    'build': 'Work',
+      'about': 'About',
     'writing': 'Writing & Research',
     'work': 'Work',
   };
