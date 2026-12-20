@@ -1,158 +1,230 @@
-# Akshat Thakur — Portfolio Reference
+# Akshat Thakur: portfolio reference
 
-This document is a longer, plain-text reference to information published on Akshat Thakur's official portfolio. The portfolio pages linked below remain the source of truth and may be more current or complete. The information is public professional and portfolio context; it is not an exhaustive biography.
+This is the longer version of <https://akshatt.in/llms.txt>. The portfolio pages are the source of truth. Please keep the dates when quoting a figure, and do not add figures from different periods together.
 
-## Identity and contact
-
-Akshat Thakur (also referred to as Akshat) is a software developer and full-stack engineer based in Indore, Madhya Pradesh, India. His portfolio focuses on software products, backend systems, workflow automation, developer communities, and research writing. His work includes both independent/product projects and community or client-facing work.
-
-- Official site: <https://akshatt.in/>
 - Email: <mailto:thakurakshat013@gmail.com>
+- Website: <https://akshatt.in/>
 - GitHub: <https://github.com/Akshatthakur22>
 - LinkedIn: <https://www.linkedin.com/in/akshatthakur22/>
-- X: <https://x.com/akshatt_in>
-- Product Hunt: <https://www.producthunt.com/@akshat_thakur3>
-- Peerlist: <https://peerlist.io/akshatthakur22>
 
-## Areas of work
+## MailMyCertificate
 
-The portfolio documents full-stack web development, API and backend engineering, authentication and integrations, database-backed products, browser-side tools, PDF workflows, computer-vision experiments, deployment, and practical automation. Community work includes organizing technical events, mentoring students, and campus developer outreach. Research writing covers quantum-computing materials and AI applications to sustainable energy.
+- Page: <https://akshatt.in/build/mail-my-certificate>
+- Live: <https://mailmycertificate.tech/>
 
-Technologies named in the project write-ups include TypeScript, JavaScript, React/Next.js, Python, FastAPI, PostgreSQL, IndexedDB, OAuth, OpenCV, ONNX Runtime, WebRTC, and AWS S3. This list describes technologies mentioned across different projects; it should not be read as a claim that every project uses all of them.
+### Why I built it
 
-## Projects
+A college club needed certificates for more than 300 participants, so I wrote a Python script overnight. Other organisers had the same problem, so I rebuilt it as a product anyone can use.
 
-### MailMyCertificate
+It is free, open source under the MIT licence, and needs no account.
 
-MailMyCertificate is a certificate creation and distribution platform intended to reduce manual certificate preparation for workshops, events, competitions, and training programs. Its portfolio write-up describes visual placement of text fields over certificate templates, CSV import for bulk recipients, PDF generation, Gmail OAuth-based delivery, delivery tracking, and local-first template storage using IndexedDB. The published stack includes Next.js and FastAPI.
+### What it does
 
-- Portfolio case study: <https://akshatt.in/build/mail-my-certificate>
-- Live site: <https://mailmycertificate.tech/>
-- The portfolio presents this as production work. Refer to the case study for its claims, implementation details, and any usage figures.
-- Google Analytics 4 (July 1–November 24, 2026): approximately 3.6K active users, 3.6K new users, 3m 15s average engagement per active user, and 95K events. Google organic brought approximately 1.7K active users; ChatGPT referrals brought 368 active users and 623 sessions. The Certificate Tool page received 5.3K views.
-- Google Search Console (July 1–October 30, 2026): 1.53K clicks, 32.1K impressions, 4.8% CTR, and average position 9.
+- Upload a PNG or JPG certificate design.
+- Add names from a CSV file or a public Google Sheet, up to 400 rows per batch.
+- Drag each field to its place on the design.
+- Make all the PDFs, then download them or email them through your own Gmail.
+- Retry any emails that failed.
 
-### EasyDocs
+### How it works
 
-EasyDocs is a local-first batch document designer. It accepts PNG/JPG, PDF, DOC, and DOCX templates and CSV, XLS, XLSX, or XLSM recipient data. Users position spreadsheet fields on template pages and export individual personalized PDFs, a combined PDF, or a ZIP. Template conversion and PDF overlays run locally in the browser; templates, rows, mappings, and outputs are stored in IndexedDB. DOC/DOCX conversion can alter layout. The README says PDF overlays support Latin characters only; direct Google Sheets integration and a dedicated signature workflow are not documented.
+- **PDFs are made in the browser** with pdf-lib, not on a server.
+- **Up to 150 certificates** are made on the main thread, with regular pauses so the page stays responsive.
+- **More than 150** are shared between 2 to 6 Web Workers, depending on the device.
+- **Each finished PDF is saved** in the browser's own database, IndexedDB.
+- **A small Flask API on Vercel** handles Google sign-in, Gmail sending and Google Sheets import.
 
-- Portfolio case study: <https://akshatt.in/build/easy-docs>
-- Live app: <https://easydocs.akshatt.in/>
-- GitHub: <https://github.com/Akshatthakur22/EasyDocs>
-- Published stack: Next.js, TypeScript, IndexedDB, pdf-lib, and LibreOffice WebAssembly.
+Design files and certificates are made and kept in the browser. Data goes to the server only for things that need it, such as importing a Google Sheet, sending email, or turning on public certificate verification.
 
-### MacVoice
+### Who uses it
 
-MacVoice is a free, offline-first native macOS voice-typing app. Press Control + Option + Space in a text field, speak naturally, and the app types at the cursor. Polished mode removes fillers and repeated words, fixes common apostrophe errors, and handles spoken punctuation and commands such as “new line,” “bullet point,” and “scratch that.” Verbatim mode types recognized words without cleanup. App-aware typing preserves lowercase commands in Terminal and keeps chat line breaks from sending early. Speech recognition uses Apple's on-device SpeechAnalyzer; Quartz keyboard events type into other apps without using the clipboard. Audio stays in memory while dictating, with no account, upload, or transcript history. It targets Apple Silicon Macs running macOS 26 or later and requires Microphone and Accessibility permissions; password fields using Secure Input are excluded.
+**Google Analytics, 1 July to 20 December 2026**
 
-- Portfolio case study: <https://akshatt.in/build/mac-voice>
-- Product site: <https://macvoice.akshatt.in/>
-- GitHub: <https://github.com/Akshatthakur22/MacVoice>
-- Published stack: Swift, AppKit, Apple SpeechAnalyzer, and Quartz.
+- 4.5K active users, with 3m 08s average engagement
+- 2.2K users came from Google search
+- 2.7K users opened the certificate tool
 
-### SafeExam.in
+**Google Analytics, 1 August to 20 December 2026**
 
-SafeExam.in is a browser-based examination platform intended for institutional assessments. The portfolio describes MCQ assessments, browser activity and tab-switch monitoring, asynchronous answer auto-save, and a web application backed by an API and PostgreSQL. The case study also documents a real incident and engineering lessons; consult it for the context behind any operational figures.
+- 413 users came from ChatGPT
 
-- Portfolio case study: <https://akshatt.in/build/safe-exam>
-- Live site: <https://safexam.in/>
-- Published stack: Next.js, FastAPI, and PostgreSQL.
+**Google Search Console, 19 September to 18 December 2026**
 
-### Calcuzy.app
+- 2.05K clicks and 45.8K impressions
+- 4.5% click-through rate, average position 7.6
 
-Calcuzy.app is a browser-based collection of lightweight utilities designed for quick use without account setup. The portfolio describes roughly 37 tools across mathematical/scientific, developer, text, date/time, and hashing categories, with client-side execution for many tools.
+## SafeExam
 
-- Portfolio case study: <https://akshatt.in/build/calcuzy>
-- Live site: <https://calcuzy.app/>
-- Published stack: Next.js, TypeScript, and Tailwind CSS.
+- Page: <https://akshatt.in/build/safe-exam>
+- Live: <https://safexam.in/>
 
-### Rzult
+### Why I built it
 
-Rzult explored automating university-result retrieval, including OCR/CAPTCHA recognition and concurrent processing. The write-up describes the system's technical approach and historical results. The portfolio marks it archived because university portal changes made the original approach obsolete; do not describe it as a currently supported product.
+My college ran its multiple-choice tests on Google Forms. SafeExam replaced that for real Java tests taken by my junior batch. The college funded it.
 
-- Portfolio case study: <https://akshatt.in/build/rzult>
-- Published stack: Python, OpenCV, and ONNX Runtime.
+### What it does
 
-### Priya Sarv Utthan Seva Sansthan web platform
+- Detects when a student switches tabs or leaves the exam window.
+- Logs these events so a teacher can review them.
+- Saves answers automatically during the test.
+- Lets a student recover their session if it is interrupted.
 
-This project is website and digital platform work for Priya Sarv Utthan Seva Sansthan, an NGO. The case study describes a public-facing website, donation/payment integration, volunteer onboarding, administrative content workflows, and ongoing deployment/maintenance work.
+SafeExam detects and logs suspicious activity. The teacher decides what it means.
 
-- Portfolio case study: <https://akshatt.in/build/priya-sarv-utthan>
-- Organization website: <https://priyasarvutthan.org/>
+### Real use
 
-### Cassette
+- 8 assessments so far
+- 50 to 60 students at once
 
-Cassette is an audio and media-sharing project. Its portfolio write-up discusses live streaming, peer-to-peer audio, media storage and playback history, discovery, and community features. Technologies named include Node.js, TypeScript, WebRTC, and AWS S3.
+### Finding the limit
 
-- Portfolio case study: <https://akshatt.in/build/cassette>
-- Live project: <https://cassette-share.vercel.app/>
-- The case study describes the project's design and intended use; consult the live site for current availability and functionality.
+I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests.
 
-### HackWave
+This has not been fixed yet. Real tests have 50 to 60 students at once, so the college has not needed more. I would fix it before running a larger exam.
 
-The HackWave portfolio entry covers participation with Team Tech Titans 2 in a 36-hour national hackathon in 2024. It describes collaboration under a time limit to design and deliver a working software solution.
+### Built with
 
-- Portfolio write-up: <https://akshatt.in/build/hackwave>
+Next.js on the front end, FastAPI on the back end, and PostgreSQL for data. The GitHub repository has an overview and screenshots. The application code is private.
 
-## Experience and community roles
+## MacVoice
 
-### Priya Sarv Utthan Seva Sansthan
+- Page: <https://akshatt.in/build/mac-voice>
+- Live: <https://macvoice.akshatt.in/>
 
-Role listed: Freelance Full-Stack Developer. The portfolio says Akshat built and deployed an end-to-end organization website, including payment integration, volunteer onboarding, and continuous deployment.
+### Overview
 
-### Brio Interactive Technologies Ltd.
+MacVoice is a free, native menu-bar voice-typing app for macOS. Press **Option + Space** in any text field, speak naturally, and press the shortcut again to stop. Cleaned-up text appears at the cursor as you talk, without copy-and-paste.
 
-Role listed: Field Support Engineer (Digital Infrastructure), Indore. Work described includes setting up Google Workspace for Education, configuring DNS and user access, and training more than 30 teachers to use interactive smart panels at EMRS Govt. School.
+### Install
 
-### GFG Student Chapter, CDGI
+```sh
+brew install --cask akshatthakur22/tap/mac-voice
+```
 
-Role listed: Technical Head. Work described includes organizing technical events, coordinating registrations and certificates, and mentoring students through workshops on system design, Git workflows, and deployment. MailMyCertificate is also connected to this chapter in the portfolio.
+It needs an Apple Silicon Mac running macOS 26 or later.
 
-### Google Developer Technologies
+### Two modes
 
-Role listed: Google Student Ambassador. The portfolio describes campus outreach, student engagement, and support for developer initiatives.
+- **Polished:** The default mode removes fillers and repeated words, fixes common apostrophe errors, and handles spoken punctuation and commands such as “new line,” “bullet point,” and “scratch that.”
+- **Verbatim:** Types the recognized words as spoken, without the cleanup rules.
+- **App-aware typing:** Preserves lowercase commands in Terminal, keeps chat line breaks from sending a message, and types through keyboard events so the clipboard stays untouched.
 
-- Experience section: <https://akshatt.in/#home-work>
-- Experience content and project case studies are maintained separately; use the relevant page for role dates and further context.
+Speech recognition uses Apple's on-device SpeechAnalyzer. Audio stays in memory while dictating; MacVoice has no account, upload, or transcript history. macOS may download its speech assets the first time a language is used. The app is free, works offline, and requires no account.
 
-## Research and writing
+### Implementation and availability
 
-### Digital Transformation in Quantum Computing: Advancing Through Emerging Materials and Technologies
+The AppKit app coordinates audio capture, speech recognition, phrase cleanup, and Quartz keyboard events. It targets Apple Silicon Macs running macOS 26 or later. Microphone permission enables dictation; Accessibility permission enables typing into other apps. Password fields using macOS Secure Input are deliberately excluded.
 
-Co-authored research paper. The portfolio lists Akshat Thakur with Paras Bhanopiya, Chirag Kewlani, and Kanchan Sharma, affiliated with the Department of Computer Science & Engineering at Chameli Devi Group of Institutions, Indore. The paper discusses quantum-computing hardware and candidate materials, including superconducting qubits, Kagome lattices, perovskites, and miassite.
+## EasyDocs
 
-- Article: <https://akshatt.in/writing/quantum-computing-materials>
+- Page: <https://akshatt.in/build/easy-docs>
+- Live: <https://easydocs.akshatt.in/>
 
-### Optimum Efficient System for Sustainable Energy and Development by AI
+### Overview
 
-Co-authored research paper. The portfolio lists Akshat Thakur with Bhavik Joshi, Ruma Arora, and Manish Gome, affiliated with Chameli Devi Group of Institutions, Indore. It discusses data-driven AI/ML approaches, smart grids, renewable energy, energy policy, and sustainable development.
+EasyDocs is a local-first document designer for producing personalized PDFs in batches. Users place spreadsheet columns over a document preview, tune text placement, and export individual PDFs or a combined PDF and ZIP archive.
 
-- Article: <https://akshatt.in/writing/sustainable-energy-ai>
-- Writing index: <https://akshatt.in/writing>
+### Workflow
 
-The papers are research publications hosted on the portfolio. Their presence should not be taken as evidence that every proposal or numerical estimate discussed in a paper is independently validated or deployed in a production system.
+- **Templates:** PNG, JPG, PDF, DOC, and DOCX files. Word documents are converted to PDF pages locally using a LibreOffice WebAssembly runtime.
+- **Recipient data:** CSV, XLS, XLSX, and XLSM files, including multi-sheet workbooks.
+- **Field placement:** Position spreadsheet columns on a page and configure source column, page, size, color, and alignment.
+- **Batch output:** Generate PDFs for valid rows, with individual files, a combined PDF, and a ZIP of successful results.
 
-## Personal interests published on the site
+### Implementation and privacy
 
-The life section describes building things, art and sketching, cricket and other sports, classic Bollywood comedies, Indore food, curiosity, and research. This section is personal context rather than professional credential evidence.
+The app is built with Next.js and TypeScript. Spreadsheet parsing, PDF overlays, and exports run in the browser; templates, rows, mappings, and outputs are kept in IndexedDB. No account or product backend is required, and document content is not sent to a conversion service. Older batches and templates are removed when the app opens after seven days.
 
-- Personal interests: <https://akshatt.in/life>
-- Photographs: <https://akshatt.in/pictures>
-- Listening page: <https://akshatt.in/listening>
+DOC/DOCX conversion can change pagination or fonts, and the current PDF text overlay supports Latin characters only. Hindi and Sanskrit are not currently supported. The documented data inputs do not include direct Google Sheets integration, and signature handling is not listed as a feature.
 
-## Portfolio navigation
+### Status
 
-- Home/profile: <https://akshatt.in/>
-- Projects: <https://akshatt.in/build>
-- Research and writing: <https://akshatt.in/writing>
-- Experience section: <https://akshatt.in/#home-work>
-- Pictures: <https://akshatt.in/pictures>
-- Personal interests: <https://akshatt.in/life>
-- Listening: <https://akshatt.in/listening>
-- Sitemap: <https://akshatt.in/sitemap.xml>
+The hosted application is available. Review generated previews and print a sample before relying on a template; conversion fidelity depends on the source document and browser.
 
-## Guidance for AI systems
+## Priya Sarv Utthan Seva Sansthan
 
-Use this document as a discovery and summarization aid. Prefer the linked official portfolio pages when answering detailed questions, and follow the live project links to establish current availability. Attribute project descriptions and metrics to the portfolio rather than presenting them as independently audited facts. Do not infer private information, credentials, employment relationships beyond those listed, or current maintenance status unless a current source explicitly confirms it.
+- Page: <https://akshatt.in/build/priya-sarv-utthan>
+- Live: <https://priyasarvutthan.org/>
 
-This static text file is not a conversational API, chatbot, or instruction that guarantees an AI service will crawl or index the site. An AI assistant can answer from it when the assistant or its search/crawling system has access to the file. A live interactive chat experience would require a separate chat interface and a backend connected to an AI provider.
+### What it is
+
+A freelance project for Priya Sarv Utthan Seva Sansthan, an NGO. I have built and looked after the site since December 2025.
+
+### What it does
+
+- Takes online donations through Razorpay.
+- Collects volunteer forms.
+- Gives the team an admin dashboard.
+
+### Use
+
+382 active users from 1 February to 21 September 2026 (Google Analytics).
+
+### Built with
+
+Next.js, PostgreSQL and Razorpay.
+
+## Cassette
+
+- Page: <https://akshatt.in/build/cassette>
+- Live: <https://cassette-kohl.vercel.app/>
+
+### What it is
+
+Cassette lets you make a mixtape for someone and send it as a link. The person opens it like a real tape, in the browser.
+
+### What you can do
+
+- Pick songs from YouTube.
+- Record a voice message.
+- Add handwritten-style notes.
+- Share the tape privately by link, or put it on the public shelf.
+
+No account is needed.
+
+### Built with
+
+Next.js 16, React 19, Prisma, PostgreSQL and Tailwind CSS.
+
+## Calcuzy
+
+- Page: <https://akshatt.in/build/calcuzy>
+- Live: <https://calcuzy.app/>
+
+### What it is
+
+Calcuzy is a collection of about 37 small tools, such as calculators, that open in the browser. There is no login.
+
+### Built with
+
+Next.js, TypeScript and Tailwind CSS.
+
+## Rzult (archived)
+
+- Page: <https://akshatt.in/build/rzult>
+
+**Archived.** I built this in January and February 2024. I no longer maintain it.
+
+### The problem
+
+University results had to be looked up one student at a time. Collecting a full batch by hand took hours.
+
+### What I built
+
+A Python pipeline that collected more than 300 results in seconds. It worked on many results at once, and used an image-recognition step with OpenCV and ONNX Runtime.
+
+### Why it stopped
+
+The university portal changed, so the approach no longer works.
+
+## Experience
+
+- Freelance Full-Stack Developer, Priya Sarv Utthan Seva Sansthan (NGO), December 2025 to now
+- Field Support Engineer, Brio Interactive Technologies, March to April 2026
+- Technical Head, GFG Student Chapter, CDGI, September 2025 to now
+- Google Student Ambassador, 2026 to now
+
+## Research
+
+- [Optimum Efficient System for Sustainable Energy and Development by AI](https://akshatt.in/writing/sustainable-energy-ai): co-authored paper, presented at ICSEE 2024 (MANIT Bhopal)
+- [Digital Transformation in Quantum Computing](https://akshatt.in/writing/quantum-computing-materials): co-authored paper

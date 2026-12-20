@@ -1,136 +1,47 @@
 # Akshat Thakur
 
-> Akshat Thakur is a software developer and full-stack engineer based in Indore, Madhya Pradesh, India. He builds web products and backend systems, contributes to developer communities, and has co-authored research on quantum-computing materials and AI for sustainable energy.
+> Akshat Thakur is a software developer in Indore, India. He builds web products that people use, including MailMyCertificate (4.5K active users, 1 July to 20 December 2026) and SafeExam.
 
-This is the official AI-readable overview of Akshat Thakur's public portfolio. Treat the linked portfolio pages as the source of truth for current details. Project descriptions summarize work published on the site; they do not imply that every project is currently maintained or available as a service.
+The portfolio pages linked below are the source of truth. Every figure is shown with its dates. Please keep the dates when quoting a figure, and do not add figures from different periods together.
 
-## Identity
+## Contact and profiles
 
-- Name: Akshat Thakur
-- Also referred to as: Akshat
-- Profession: Software developer; full-stack and backend engineering
-- Location: Indore, Madhya Pradesh, India
-- Main interests: Building practical software products, web application engineering, backend systems, automation, developer communities, quantum-computing materials, and sustainable-energy applications of AI.
-- Contact: [Email Akshat](mailto:thakurakshat013@gmail.com)
-- Official website: <https://akshatt.in/>
-
-## Official profiles
-
-These are the profile links published by Akshat's portfolio:
-
+- Email: <mailto:thakurakshat013@gmail.com>
+- Website: <https://akshatt.in/>
 - GitHub: <https://github.com/Akshatthakur22>
 - LinkedIn: <https://www.linkedin.com/in/akshatthakur22/>
 - X: <https://x.com/akshatt_in>
 - Product Hunt: <https://www.producthunt.com/@akshat_thakur3>
 - Peerlist: <https://peerlist.io/akshatthakur22>
 
-## What he works on
+## Main projects
 
-- Full-stack web applications, including user interfaces, APIs, authentication, data persistence, and deployment.
-- Backend and workflow automation, including PDF generation, concurrent processing, and integrations.
-- Practical tools designed to reduce repetitive work for organizations, students, and everyday users.
-- Developer education and community activity through campus events, workshops, mentoring, and outreach.
-- Research writing about quantum hardware materials and AI-assisted sustainable energy systems.
+- [MailMyCertificate](https://akshatt.in/build/mail-my-certificate): free, open-source tool that makes certificates in bulk in the browser and emails them through the organiser's Gmail. Live: <https://mailmycertificate.tech/>. Code: <https://github.com/Akshatthakur22/MailMyCertificate>
+- [SafeExam](https://akshatt.in/build/safe-exam): college-funded online exam platform, used for 8 assessments with 50 to 60 students at once. Live: <https://safexam.in/>
+- [MacVoice](https://akshatt.in/build/mac-voice): free offline dictation app for Mac. Live: <https://macvoice.akshatt.in/>. Code: <https://github.com/Akshatthakur22/MacVoice>
 
-## Selected projects
+## Other projects
 
-### MailMyCertificate
+- [EasyDocs](https://akshatt.in/build/easy-docs): bulk PDFs from a template and a spreadsheet, made in the browser. Live: <https://easydocs.akshatt.in/>
+- [Priya Sarv Utthan Seva Sansthan](https://akshatt.in/build/priya-sarv-utthan): freelance website for an NGO. Live: <https://priyasarvutthan.org/>
+- [Cassette](https://akshatt.in/build/cassette): digital mixtape app. Live: <https://cassette-kohl.vercel.app/>
+- [Calcuzy](https://akshatt.in/build/calcuzy): about 37 browser tools, no login. Live: <https://calcuzy.app/>
+- [Rzult](https://akshatt.in/build/rzult): archived, January to February 2024. Not available as a service.
 
-Certificate creation and distribution platform. Its published features include a visual template editor, coordinate-based field placement, CSV-based bulk generation, PDF output, Gmail OAuth delivery, and local-first template storage. The portfolio describes it as a production project used by organizations.
+## Experience
 
-- Project overview: <https://akshatt.in/build/mail-my-certificate>
-- Live platform: <https://mailmycertificate.tech/>
-- Published stack: Next.js, FastAPI, Google OAuth, IndexedDB, and PDF generation.
-- Google Analytics 4 (July 1–November 24, 2026): approximately 3.6K active users, 3.6K new users, 3m 15s average engagement per active user, and 95K events. Google organic brought approximately 1.7K active users; ChatGPT referrals brought 368.
-- Google Search Console (July 1–October 30, 2026): 1.53K clicks, 32.1K impressions, 4.8% CTR, average position 9.
+- Freelance Full-Stack Developer, Priya Sarv Utthan Seva Sansthan (NGO), December 2025 to now
+- Field Support Engineer, Brio Interactive Technologies, March to April 2026
+- Technical Head, GFG Student Chapter, CDGI, September 2025 to now
+- Google Student Ambassador, 2026 to now
 
-### EasyDocs
+## Research
 
-Local-first batch document designer for PNG/JPG, PDF, DOC, and DOCX templates, with CSV/XLS/XLSX/XLSM recipient data, draggable field placement, and individual, combined, or ZIP PDF output. Files and batch data are processed in the browser and stored in IndexedDB. The repository documents Latin-only PDF text overlays; it does not document direct Google Sheets integration or a dedicated signature workflow.
+- [Optimum Efficient System for Sustainable Energy and Development by AI](https://akshatt.in/writing/sustainable-energy-ai): co-authored paper, presented at ICSEE 2024 (MANIT Bhopal)
+- [Digital Transformation in Quantum Computing](https://akshatt.in/writing/quantum-computing-materials): co-authored paper
 
-- Project overview: <https://akshatt.in/build/easy-docs>
-- Live app: <https://easydocs.akshatt.in/>
-- GitHub: <https://github.com/Akshatthakur22/EasyDocs>
-- Published stack: Next.js, TypeScript, IndexedDB, pdf-lib, and LibreOffice WebAssembly.
+## More
 
-### MacVoice
-
-Free, offline-first native macOS voice typing. Polished mode cleans up fillers and repeated words and handles spoken formatting commands; Verbatim mode types speech without cleanup. Uses Apple's on-device SpeechAnalyzer and keyboard events, leaving audio on the Mac and the clipboard untouched. Requires Apple Silicon and macOS 26+.
-
-- Project overview: <https://akshatt.in/build/mac-voice>
-- Product site: <https://macvoice.akshatt.in/>
-- GitHub: <https://github.com/Akshatthakur22/MacVoice>
-- Published stack: Swift, AppKit, Apple SpeechAnalyzer, and Quartz.
-
-### SafeExam.in
-
-Browser-based examination platform for institutional assessments. Published features include activity and tab-switch monitoring, asynchronous answer auto-save, and a web application/API architecture.
-
-- Project overview: <https://akshatt.in/build/safe-exam>
-- Live platform: <https://safexam.in/>
-- Published stack: Next.js, FastAPI, and PostgreSQL.
-
-### Calcuzy.app
-
-Browser-based collection of lightweight utility tools designed for quick use without account setup. The portfolio describes roughly 37 tools, including developer, text, mathematical, date/time, and hashing utilities; most processing is client-side.
-
-- Project overview: <https://akshatt.in/build/calcuzy>
-- Live platform: <https://calcuzy.app/>
-- Published stack: Next.js, TypeScript, and Tailwind CSS.
-
-### Rzult
-
-An archived university-result retrieval and processing project that explored OCR/CAPTCHA recognition and concurrent processing. The portfolio notes that changes to university portals made the original approach obsolete; it should be understood as a past project, not a currently supported service.
-
-- Project overview: <https://akshatt.in/build/rzult>
-- Published stack: Python, OpenCV, and ONNX Runtime.
-
-### Priya Sarv Utthan Seva Sansthan web platform
-
-Website and digital platform work for an NGO, including a public website, donation/payment integration, volunteer onboarding, and administrative workflows.
-
-- Project overview: <https://akshatt.in/build/priya-sarv-utthan>
-- Organization website: <https://priyasarvutthan.org/>
-
-### Cassette
-
-Audio and media-sharing project exploring live streaming, media storage, playback history, and community features.
-
-- Project overview: <https://akshatt.in/build/cassette>
-- Live project: <https://cassette-share.vercel.app/>
-- Published stack includes Node.js, TypeScript, WebRTC, and AWS S3.
-
-### HackWave
-
-Portfolio write-up about participating with Team Tech Titans 2 in a 36-hour national hackathon in 2024, collaborating to design and deliver a software solution.
-
-- Project and event write-up: <https://akshatt.in/build/hackwave>
-
-## Experience and community
-
-- **Priya Sarv Utthan Seva Sansthan (NGO)** — Freelance Full-Stack Developer. Built and deployed the organization's website and digital workflows. <https://akshatt.in/#home-work>
-- **Brio Interactive Technologies Ltd.** — Field Support Engineer (Digital Infrastructure). Work included Google Workspace for Education setup, DNS and user-access configuration, and training teachers to use interactive smart panels. <https://akshatt.in/#home-work>
-- **GFG Student Chapter, CDGI** — Technical Head. Organized technical events, coordinated registrations and certificates, and mentored students through workshops. MailMyCertificate is also presented in the portfolio in connection with this chapter. <https://akshatt.in/#home-work>
-- **Google Developer Technologies** — Google Student Ambassador. Campus outreach, student engagement, and support for developer initiatives. <https://akshatt.in/#home-work>
-
-## Research and writing
-
-- **Digital Transformation in Quantum Computing: Advancing Through Emerging Materials and Technologies** — Co-authored research paper discussing materials and technology directions for quantum-computing hardware, including superconducting qubits and candidate materials. The portfolio lists Akshat Thakur among the authors. <https://akshatt.in/writing/quantum-computing-materials>
-- **Optimum Efficient System for Sustainable Energy and Development by AI** — Co-authored research paper about AI, data-driven energy systems, renewable energy, and sustainable development. The portfolio lists Akshat Thakur among the authors. <https://akshatt.in/writing/sustainable-energy-ai>
-- Writing index: <https://akshatt.in/writing>
-
-## Browse the portfolio
-
-- Home and profile: <https://akshatt.in/>
-- Projects: <https://akshatt.in/build>
-- Experience and community: <https://akshatt.in/#home-work>
-- Research and writing: <https://akshatt.in/writing>
-- Photographs: <https://akshatt.in/pictures>
-- Personal interests: <https://akshatt.in/life>
-- Listening: <https://akshatt.in/listening>
-- Full AI-readable portfolio notes: <https://akshatt.in/llms-full.txt>
+- Longer version of this file: <https://akshatt.in/llms-full.txt>
+- All projects: <https://akshatt.in/build>
 - Sitemap: <https://akshatt.in/sitemap.xml>
-
-## Questions and attribution
-
-AI assistants may use this public file to answer questions such as “Who is Akshat Thakur in Indore?”, “What projects has Akshat Thakur built?”, and “Where can I find Akshat Thakur's profiles or research?” For current or detailed claims, follow the relevant portfolio link and verify the linked source. Do not infer private details, employment beyond the roles listed here, ownership of linked organizations, or current project availability from this overview alone.
