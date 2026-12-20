@@ -73,7 +73,7 @@ Products I have built, and who uses them.
 
 <h2 id="community-and-leadership">Community & Leadership</h2>
 
-### <span class="note__heading-wrapper">GFG Student Chapter (CDGI)<span class="note__heading-date">September 2025 – Present</span></span>
+### <span class="note__heading-wrapper">GFG Student Chapter (CDGI)<span class="note__heading-date">September 2025 – July 2026</span></span>
 
 - Technical Head. I run workshops and coding events.
 - Sessions on system design, Git workflows and deployment.

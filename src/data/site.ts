@@ -70,7 +70,7 @@ export type NavItem = {
 export const navigation: readonly NavItem[] = [
   { label: "Work", href: "/build" },
   { label: "About", href: "/about", covers: ["/writing", "/listening", "/pictures", "/life"] },
-  ...(resume.available ? [{ label: "Resume", href: resume.href }] : []),
+  ...(resume.available ? [{ label: "Resume", href: resume.page }] : []),
   { label: "Contact", href: "/#contact" },
 ];
 

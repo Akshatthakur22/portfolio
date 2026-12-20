@@ -1487,3 +1487,58 @@ body:has(dialog[open]) {
     opacity: 1;
   }
 }
+
+/* Buttons and small links, shared by the homepage and the resume page. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.1rem;
+  margin-top: 1.4rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: border-color 130ms ease, opacity 130ms ease;
+}
+
+.button:hover {
+  border-color: var(--ink);
+}
+
+.button--main {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.button--main:hover {
+  opacity: 0.88;
+}
+
+.small-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.small-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}

@@ -170,7 +170,7 @@ const sameAs = profileLinks
       </div>
       <div class="site-footer__end">
         <nav class="footer-links" aria-label="Elsewhere">
-        {resume.available && <a href={resume.href} data-sfx="nav">Resume</a>}
+        {resume.available && <a href={resume.page} data-sfx="nav">Resume</a>}
         {profileLinks.map((link) => (
           <a
             href={link.href}

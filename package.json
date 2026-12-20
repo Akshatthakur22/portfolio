@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "og": "node tools/make-og.mjs",
+    "resume:preview": "node tools/resume-preview.mjs",
     "optimize": "node tools/optimize-images.mjs",
     "responsive": "node tools/generate-responsive.mjs",
     "images": "npm run optimize && npm run responsive"

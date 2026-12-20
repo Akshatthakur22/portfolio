@@ -243,7 +243,7 @@ In January and February 2024 I wrote a Python pipeline that collected more than 
 
 - Freelance Full-Stack Developer, Priya Sarv Utthan Seva Sansthan (NGO), December 2025 to now
 - Field Support Engineer, Brio Interactive Technologies, March to April 2026
-- Technical Head, GFG Student Chapter, CDGI, September 2025 to now
+- Technical Head, GFG Student Chapter, CDGI, September 2025 to July 2026
 - Google Student Ambassador, 2026 to now
 
 ## Research

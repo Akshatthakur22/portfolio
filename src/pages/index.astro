@@ -93,7 +93,7 @@ const more = [
       <p class="hero__availability">{hero.availability}</p>
 
       <div class="actions">
-        {resume.available && <a class="button button--main" href={resume.href} data-sfx="nav">Resume</a>}
+        {resume.available && <a class="button button--main" href={resume.href} download={resume.fileName} data-sfx="nav">Download resume</a>}
         <a class:list={["button", { "button--main": !resume.available }]} href={mailto} data-sfx="nav">Email me</a>
         <a class="small-link" href={github} data-sfx="nav" target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
         <a class="small-link" href={linkedin} data-sfx="nav" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
@@ -140,7 +140,7 @@ const more = [
     <p class="lede home-about">{hero.availability}</p>
     <div class="actions">
       <a class="button button--main" href={mailto} data-sfx="nav">{site.email}</a>
-      {resume.available && <a class="button" href={resume.href} data-sfx="nav">Resume</a>}
+      {resume.available && <a class="button" href={resume.href} download={resume.fileName} data-sfx="nav">Download resume</a>}
       <a class="small-link" href={linkedin} data-sfx="nav" target="_blank" rel="noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="small-link" href={github} data-sfx="nav" target="_blank" rel="noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -211,60 +211,6 @@ const more = [
 
   .hero__proof a:hover {
     text-decoration-color: currentColor;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.7rem 1.1rem;
-    margin-top: 1.4rem;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    max-width: 100%;
-    padding: 0.5rem 1.15rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: 8px;
-    font-size: 0.92rem;
-    font-weight: 550;
-    overflow-wrap: anywhere;
-    text-decoration: none;
-    transition: border-color 130ms ease, opacity 130ms ease;
-  }
-
-  .button:hover {
-    border-color: var(--ink);
-  }
-
-  .button--main {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--page);
-  }
-
-  .button--main:hover {
-    opacity: 0.88;
-  }
-
-  .small-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    text-decoration: none;
-  }
-
-  .small-link:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
   }
 
   .home-about {

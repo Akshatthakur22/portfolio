@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { resume } from "../data/resume";
 import { site } from "../data/site";
 
 const escapeXml = (value: string) =>
@@ -15,6 +16,7 @@ export const GET: APIRoute = async () => {
     "/",
     "/build",
     "/about",
+    ...(resume.available ? [resume.page] : []),
     "/writing",
     "/listening",
     "/pictures",

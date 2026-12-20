@@ -19,12 +19,14 @@ npm run build    # astro check && astro build
 | `/` | First screen, three main projects, experience, more projects, about, contact |
 | `/about` | Short introduction, with links to writing, listening, pictures and life |
 | `/build` | Projects and technical case studies |
+| `/resume` | Resume preview and PDF download |
 | `/writing` | Research papers and technical writing |
 | `/listening` | Current Spotify rotation |
 | `/pictures` | Community and event photographs |
 | `/life` | Personal interests beyond software |
 
-`/work` redirects to `/build`. The resume goes in `public/resume.pdf`; its links appear once the file is there. `/reading` redirects to
+`/work` redirects to `/build`. The resume goes in `public/resume.pdf`; its links appear once the file is there. After replacing it, run
+`npm run resume:preview` on a Mac to update the picture on `/resume`. `/reading` redirects to
 `/writing`. Experimental design labs are excluded from the sitemap and marked `noindex`.
 
 ## Content
