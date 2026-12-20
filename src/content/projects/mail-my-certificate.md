@@ -13,31 +13,51 @@ links:
     href: "https://github.com/Akshatthakur22/MailMyCertificate"
 ---
 
-## Why I built it
+## The problem
 
-A college club needed certificates for more than 300 participants, so I wrote a Python script overnight. Other organisers had the same problem, so I rebuilt it as a product anyone can use.
+A college club needed certificates for more than 300 participants. Typing each name by hand would have taken far too long, so I wrote a Python script overnight that filled them in.
 
-It is free, open source under the MIT licence, and needs no account.
+Other organisers had the same problem, but a script only helps people who can run one. So I rebuilt it as a website anyone can use.
 
-## What it does
+## What I built
 
-- Upload a PNG or JPG certificate design.
-- Add names from a CSV file or a public Google Sheet, up to 400 rows per batch.
-- Drag each field to its place on the design.
-- Make all the PDFs, then download them or email them through your own Gmail.
-- Retry any emails that failed.
+You upload a certificate design, add a list of names, drag each field into place, and get a finished PDF for every person. You can download them all, or email them from your own Gmail.
+
+<figure>
+  <picture>
+    <source srcset="/images/work/mailmycertificate.webp" type="image/webp" />
+    <img src="/images/work/mailmycertificate.jpg" alt="The MailMyCertificate editor, with a name field being placed on a certificate design" width="1120" height="664" loading="lazy" decoding="async" />
+  </picture>
+  <figcaption>Placing the name field on a certificate.</figcaption>
+</figure>
+
+It is free, open source under the MIT licence, and needs no account. A batch can have up to 400 people.
 
 ## How it works
 
-- **PDFs are made in the browser** with pdf-lib, not on a server.
-- **Up to 150 certificates** are made on the main thread, with regular pauses so the page stays responsive.
-- **More than 150** are shared between 2 to 6 Web Workers, depending on the device.
-- **Each finished PDF is saved** in the browser's own database, IndexedDB.
-- **A small Flask API on Vercel** handles Google sign-in, Gmail sending and Google Sheets import.
+<ol class="flow">
+  <li><strong>Design and names</strong> PNG or JPG, plus a CSV file or public Google Sheet</li>
+  <li><strong>PDFs made in the browser</strong> with pdf-lib</li>
+  <li><strong>Saved in the browser</strong> in IndexedDB</li>
+  <li><strong>Download or email</strong> email goes through a small Flask API to Gmail</li>
+</ol>
 
-Design files and certificates are made and kept in the browser. Data goes to the server only for things that need it, such as importing a Google Sheet, sending email, or turning on public certificate verification.
+The PDFs are made on the user's own computer, not on my server. That keeps the server small, which helps keep the tool free.
 
-## Who uses it
+Data goes to the server only for the steps that need it: importing a Google Sheet, sending email, or turning on public certificate verification.
+
+## The hardest problem
+
+Making hundreds of PDFs in a browser can freeze the page. A browser tab does most of its work on one main thread. While that thread is busy, buttons and progress bars stop responding.
+
+I handle it in two ways:
+
+- **Up to 150 certificates:** they are made on the main thread, with a short pause after every second one so the page can respond. This avoids the cost of starting extra workers for a small job.
+- **More than 150:** the work is shared between 2 to 6 Web Workers, which run in the background. The number depends on the device, and stops at 6 to limit memory use. If the workers fail to start, the app goes back to the first method.
+
+Each PDF is saved as soon as it is ready, so finished files do not all have to sit in the page's memory. If one certificate fails, it is marked as failed and the rest carry on. Failed emails can be retried too.
+
+## Results
 
 **Google Analytics, 1 July to 20 December 2026**
 
@@ -53,3 +73,12 @@ Design files and certificates are made and kept in the browser. Data goes to the
 
 - 2.05K clicks and 45.8K impressions
 - 4.5% click-through rate, average position 7.6
+
+## What I'd do differently
+
+I would test the large-batch path as carefully as the small one. They are separate pieces of code, and I missed two bugs because of that kind of gap:
+
+- If you refresh during a batch, it starts again instead of offering to continue.
+- In batches over 150, optional verification QR codes are left out without an error.
+
+I have written a fix for both. Next time I would write one set of tests and run it against both paths from the start.

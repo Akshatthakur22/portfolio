@@ -10,11 +10,12 @@ interface Props {
   source: string;
   hard: string;
   page: string;
+  pageLabel?: string;
   links: readonly { label: string; href: string }[];
   eager?: boolean;
 }
 
-const { title, image, alt, what, result, source, hard, page, links, eager = false } = Astro.props;
+const { title, image, alt, what, result, source, hard, page, pageLabel = "Read more", links, eager = false } = Astro.props;
 ---
 
 <article class="card">
@@ -36,7 +37,7 @@ const { title, image, alt, what, result, source, hard, page, links, eager = fals
     <p class="card__result"><strong>{result}</strong> <span>{source}</span></p>
     <p><span class="card__label">Hard part:</span> {hard}</p>
     <p class="card__links">
-      <a href={page} data-sfx="nav" aria-label={`Read more about ${title}`}>Read more <span aria-hidden="true">→</span></a>
+      <a href={page} data-sfx="nav" aria-label={`${pageLabel}: ${title}`}>{pageLabel} <span aria-hidden="true">→</span></a>
       {links.map((link) => (
         <a href={link.href} data-sfx="nav" target="_blank" rel="noreferrer">
           {link.label} <span aria-hidden="true">↗</span>

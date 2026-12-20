@@ -36,7 +36,7 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
     url={canonicalUrl}
     image={new URL("/og.jpg", site.url).href}
   />
-  <article class="project-page column column--wide">
+  <article class="project-page column">
     <nav class="project-nav" aria-label="Breadcrumb">
       <a href="/build" class="back-link" data-sfx="nav">
         <span aria-hidden="true">←</span> Back to all projects
@@ -304,6 +304,77 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
     border-radius: 3px;
     font-family: var(--mono, ui-monospace, monospace);
     font-size: 0.88em;
+  }
+
+  .project-content :global(figure) {
+    margin: 1.6rem 0;
+  }
+
+  .project-content :global(figure img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+
+  .project-content :global(figcaption) {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* A four-step diagram: boxes in a row, with an arrow between each pair. */
+  .project-content :global(.flow) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin: 1.4rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-content :global(.flow li) {
+    position: relative;
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .project-content :global(.flow strong) {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .project-content :global(.flow li + li::before) {
+    content: "→" / "";
+    position: absolute;
+    top: 50%;
+    left: -1.6rem;
+    width: 1.6rem;
+    color: var(--muted);
+    text-align: center;
+    transform: translateY(-50%);
+  }
+
+  @media (max-width: 640px) {
+    .project-content :global(.flow) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-content :global(.flow li + li::before) {
+      content: "↓" / "";
+      top: -1.6rem;
+      left: 0;
+      width: 100%;
+      line-height: 1.6rem;
+      transform: none;
+    }
   }
 
   .project-footer {
