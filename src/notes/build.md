@@ -24,7 +24,7 @@ Products I have built, and who uses them.
 - College-funded online exam platform, used for real Java tests taken by my junior batch.
 - 8 assessments so far, with 50 to 60 students at once.
 - Detects tab switches and focus loss, logs them for the teacher, and saves answers automatically.
-- I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests. I traced it to my rate-limiting code.
+- I load-tested it with up to 150 virtual students. The database connection pool ran out at about 90 concurrent requests.
 - **Stack**: Next.js, FastAPI, PostgreSQL
 - **More**: [project page](/build/safe-exam)
 
