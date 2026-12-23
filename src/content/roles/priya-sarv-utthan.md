@@ -1,10 +1,12 @@
 ---
-organization: "Priya Sarv Utthan Seva Sansthan (NGO)"
+organization: "Priya Sarv Utthan Seva Sansthan, NGO"
 role: "Freelance Full-Stack Developer"
-location: "Indore, India (Remote)"
+location: "Remote"
 start: 2025-12-01
 displayOrder: 1
+group: "work"
 end: null
-summary: "Built and look after the NGO's website, with Razorpay donations, volunteer forms and an admin dashboard."
-href: "https://priyasarvutthan.org/"
+summary: "I built the NGO’s website and still maintain it. People can donate through Razorpay and sign up to volunteer, and staff manage it all from an admin dashboard."
+result: "382 active users, Feb to Sep 2026"
+href: "https://priyasarvutthan.org"
 ---

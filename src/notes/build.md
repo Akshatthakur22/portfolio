@@ -75,12 +75,12 @@ Products I have built, and who uses them.
 
 ### <span class="note__heading-wrapper">GFG Student Chapter (CDGI)<span class="note__heading-date">September 2025 – July 2026</span></span>
 
-- Technical Head. I run workshops and coding events.
-- Sessions on system design, Git workflows and deployment.
+- Technical Head. I led the technical side of workshops, hackathons and coding events.
+- I helped teach system design, Git and deployment.
 
-### <span class="note__heading-wrapper">Google Student Ambassador<span class="note__heading-date">2026 – Present</span></span>
+### <span class="note__heading-wrapper">Google Student Ambassador<span class="note__heading-date">July 2026 – November 2026</span></span>
 
-- Campus outreach and support for student developers.
+- I promoted Gemini and AI tools through campus events and workshops.
 
 ### <span class="note__heading-wrapper">ICSEE 2024 Speaker<span class="note__heading-date">February 2024 (MANIT Bhopal)</span></span>
 
@@ -98,4 +98,4 @@ Products I have built, and who uses them.
 - **Tools & Platforms**: Git, Vercel, Google Workspace Admin
 - **Education**: B.Tech in Computer Science & Engineering (RGPV / CDGI Indore), CGPA: 7.68 / 10.0 (up to 6th semester)
 - **Relevant Coursework**: Data Structures & Algorithms, Operating Systems, Database Management Systems, Computer Networks, Software Engineering
-- **Professional Development**: Google Student Ambassador (2026), AWS Solutions Architecture Job Simulation (Jan 2026), IIT Bombay Spoken Tutorial Python & Git (Score: 90%), GDSC Generative AI Study Jams (2025)
+- **Professional Development**: Google Student Ambassador (Jul to Nov 2026), AWS Solutions Architecture Job Simulation (Jan 2026), IIT Bombay Spoken Tutorial Python & Git (Score: 90%), GDSC Generative AI Study Jams (2025)

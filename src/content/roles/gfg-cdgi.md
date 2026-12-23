@@ -1,9 +1,10 @@
 ---
-organization: "GFG Student Chapter, CDGI"
+organization: "GeeksforGeeks Student Chapter, CDGI"
 role: "Technical Head"
-location: "Indore, India"
+location: "Indore"
 start: 2025-09-01
-displayOrder: 3
+displayOrder: 4
+group: "campus"
 end: 2026-07-01
-summary: "Ran technical events and taught workshops on system design, Git and deployment."
+summary: "I led the technical side of workshops, hackathons and coding events."
 ---

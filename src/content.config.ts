@@ -15,12 +15,16 @@ const roles = defineCollection({
     organization: z.string().optional(),
     role: z.string(),
     location: z.string(),
+    /** The Experience heading this role sits under. */
+    group: z.enum(["work", "campus"]),
     start: z.coerce.date(),
     /** Controls the visible portfolio order. Lower values appear first. */
     displayOrder: z.number(),
     /** null means "still there". */
     end: z.coerce.date().nullable().default(null),
     summary: z.string(),
+    /** One short, dated or countable outcome. */
+    result: z.string().optional(),
     href: z.url().optional(),
   }),
 });

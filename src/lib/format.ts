@@ -5,7 +5,7 @@ export function monthYear(date: Date): string {
   return date.toLocaleDateString("en-US", MONTH_YEAR);
 }
 
-/** "Jan 2026 — now" / "Jul 2022 — Dec 2024" */
+/** "Jan 2026 - Present" / "Jul 2022 - Dec 2024" */
 export function period(start: Date, end: Date | null): string {
-  return `${monthYear(start)} — ${end ? monthYear(end) : "now"}`;
+  return `${monthYear(start)} - ${end ? monthYear(end) : "Present"}`;
 }
