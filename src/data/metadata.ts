@@ -12,6 +12,6 @@ export interface PageMetadata {
  */
 export const homeMetadata: PageMetadata = {
   title: `${site.fullName} | Software Developer in Indore`,
-  description: "Akshat Thakur builds software people use: MailMyCertificate (4.5K active users, July to December 2026), SafeExam and MacVoice. See the work, resume and contact details.",
+  description: "Akshat Thakur builds software people use: MailMyCertificate (4.8K active users, July to December 2026), SafeExam and MacVoice. See the work, resume and contact details.",
 };
 

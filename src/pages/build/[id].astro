@@ -44,10 +44,7 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
     </nav>
 
     <header class="project-header">
-      <div class="project-badges">
-        <span class="badge-category">{data.category}</span>
-        <span class="badge-year">{data.year}</span>
-      </div>
+      <p class="project-meta">{data.category} · {data.year}</p>
 
       <h1 class="project-title">{data.title}</h1>
 
@@ -56,33 +53,15 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
       <p class="project-summary">{data.summary}</p>
 
       {data.href && (
-        <div class="project-actions">
-          <a
-            href={data.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-button primary"
-            data-sfx="nav"
-          >
-            <span>Visit Project</span>
-            <span class="ext-icon" aria-hidden="true">↗</span>
+        <div class="actions project-actions">
+          <a href={data.href} target="_blank" rel="noopener noreferrer" class="button button--main" data-sfx="nav">
+            Visit site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
           </a>
-          {data.links && data.links.length > 0 && (
-            <div class="project-links">
-              {data.links.map((link) => (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link"
-                  data-sfx="nav"
-                >
-                  {link.label}
-                  <span class="ext-icon" aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          )}
+          {data.links?.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" class="button" data-sfx="nav">
+              {link.label} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
         </div>
       )}
     </header>
@@ -96,7 +75,7 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
     <footer class="project-footer">
       <div class="footer-nav">
         <a href="/build" class="back-link-bottom" data-sfx="nav">
-          ← Return to Projects
+          <span aria-hidden="true">←</span> All projects
         </a>
       </div>
     </footer>
@@ -121,13 +100,12 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
     color: var(--muted);
     font-size: 0.88rem;
     text-decoration: none;
-    transition: color 0.15s ease, transform 0.15s ease;
+    transition: color 130ms var(--ease);
   }
 
   .back-link:hover,
   .back-link-bottom:hover {
-    color: var(--accent, #b45309);
-    transform: translateX(-2px);
+    color: var(--ink);
   }
 
   .project-header {
@@ -137,37 +115,24 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
     margin-bottom: 2rem;
   }
 
-  .project-badges {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
+  .project-meta {
+    margin: 0;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  .badge-category {
-    display: inline-flex;
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    background: var(--ink);
-    color: var(--page);
-    font-weight: 600;
-    font-size: 0.75rem;
+  .project-meta::first-letter {
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .badge-year {
-    font-size: 0.82rem;
-    color: var(--muted);
-    font-weight: 500;
   }
 
   .project-title {
     margin: 0;
     font-family: var(--display);
     font-size: clamp(1.8rem, 4vw, 2.6rem);
-    line-height: 1.25;
-    font-weight: 700;
+    line-height: 1.08;
+    font-weight: 600;
     letter-spacing: -0.03em;
     color: var(--ink);
     text-wrap: balance;
@@ -175,80 +140,22 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
 
   .project-descriptor {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     color: var(--muted);
-    font-weight: 500;
-    font-family: var(--mono, ui-monospace, monospace);
+    font-family: var(--mono);
   }
 
   .project-summary {
-    margin: 0.5rem 0 0;
+    max-width: 62ch;
+    margin: 0;
     font-size: 1.02rem;
     line-height: 1.6;
     color: var(--ink);
+    text-wrap: pretty;
   }
 
   .project-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    margin-top: 1rem;
-  }
-
-  .project-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.7rem 1.2rem;
-    background: var(--ink);
-    color: var(--page);
-    border: none;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    width: fit-content;
-  }
-
-  .project-button:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
-
-  .project-button.primary {
-    background: var(--accent, #b45309);
-  }
-
-  .ext-icon {
-    font-size: 0.85rem;
-    opacity: 0.7;
-  }
-
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.4rem 0.8rem;
-    background: color-mix(in srgb, var(--ink) 8%, var(--page));
-    color: var(--ink);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    font-size: 0.82rem;
-    text-decoration: none;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .project-link:hover {
-    border-color: var(--accent, #b45309);
-    background: color-mix(in srgb, var(--accent, #b45309) 8%, var(--page));
+    margin-top: 0.25rem;
   }
 
   .project-divider {
@@ -398,18 +305,6 @@ const canonicalUrl = new URL(`/build/${encodeURIComponent(project.id)}`, site.ur
 
     .project-title {
       font-size: 1.6rem;
-    }
-
-    .project-button {
-      width: 100%;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .project-link {
-      flex: 1;
-      justify-content: center;
-      text-align: center;
     }
   }
 </style>

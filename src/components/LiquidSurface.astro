@@ -6,9 +6,8 @@
  * on the grid and folded into the generated outline. The card's own styling is
  * the caller's business — this only owns the shape underneath.
  *
- * Fill comes from the three bloom colours, which are the portrait's own hues
- * taken to ~94% white. They are the one palette on this site already documented
- * as pale enough to leave text contrast alone.
+ * Fill is one neutral surface with a small tone step, so the shape reads as a
+ * raised surface and the portrait stays the only colour on the page.
  */
 interface Props {
   /** 0 = crisp corners, ~70 = gooey blobs. */
@@ -64,9 +63,8 @@ const fillId = `liquid-fill-${Math.random().toString(36).slice(2, 8)}`;
   <svg class="liquid__paint" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="var(--bloom-blue)" />
-        <stop offset="0.55" stop-color="var(--bloom-teal)" />
-        <stop offset="1" stop-color="var(--bloom-amber)" />
+        <stop offset="0" stop-color="var(--surface)" />
+        <stop offset="1" stop-color="var(--surface-deep)" />
       </linearGradient>
     </defs>
     <g fill={`url(#${fillId})`} fill-rule="evenodd"></g>

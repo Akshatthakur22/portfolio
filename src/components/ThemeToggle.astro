@@ -161,18 +161,17 @@
     padding: 0;
     cursor: pointer;
     overflow: hidden;
-    transition: color 140ms ease, border-color 140ms ease, background 140ms ease, transform 140ms var(--ease);
+    transition: color 130ms var(--ease), border-color 130ms var(--ease), background-color 130ms var(--ease), transform 120ms var(--ease);
   }
 
   .theme-toggle:hover {
     color: var(--ink);
     border-color: var(--rule-strong);
     background: color-mix(in srgb, var(--ink) 4%, transparent);
-    transform: scale(1.08);
   }
 
   .theme-toggle:active {
-    transform: scale(0.92);
+    transform: scale(0.95);
   }
 
   .theme-toggle__icon {
@@ -181,7 +180,7 @@
     align-items: center;
     justify-content: center;
     inset: 0;
-    transition: opacity 260ms cubic-bezier(0.2, 0, 0, 1), transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 200ms var(--ease), transform 240ms var(--ease);
   }
 
   /* Light theme: Moon icon active (click to switch to night) */
@@ -200,7 +199,6 @@
   :global([data-theme="dark"]) .theme-toggle__sun {
     opacity: 1;
     transform: rotate(0deg) scale(1);
-    color: var(--pop);
   }
 
   :global([data-theme="dark"]) .theme-toggle__moon {

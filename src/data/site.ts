@@ -99,8 +99,8 @@ export const lifeSections: readonly LifeSection[] = [
   {
     title: "Building things",
     eyebrow: "The itch to create",
-    note: "I have a hard time leaving ideas sitting in a notes app. When an everyday friction annoys me or an exciting idea strikes, my instinct is to open an editor and hack together a tool that works. Turning random thoughts into working products is my absolute favorite pastime.",
-    link: { label: "Check out what I've built", href: "/build" },
+    note: "I have a hard time leaving ideas sitting in a notes app. When an everyday friction annoys me or an exciting idea strikes, my instinct is to open an editor and hack together a tool that works. Turning a passing thought into something that works is my favorite way to spend an evening.",
+    link: { label: "See what I've built", href: "/build" },
   },
   {
     title: "Art & sketching",
@@ -110,12 +110,12 @@ export const lifeSections: readonly LifeSection[] = [
   {
     title: "Cricket & sports",
     eyebrow: "Pitch & courts",
-    note: "Unapologetically a cricket romantic at heart — I can debate field placements, bowling spells, and match tactics for hours. When I'm not glued to a match, you'll catch me on a badminton court, shooting hoops in basketball, or plotting moves in chess.",
+    note: "A cricket romantic at heart. I can debate field placements, bowling spells, and match tactics for hours. When I'm not glued to a match, you'll catch me on a badminton court, shooting hoops in basketball, or plotting moves in chess.",
   },
   {
     title: "Classic comedies",
-    eyebrow: "Peak Bollywood OG",
-    note: "Hardcore Bollywood buff with an unhealthy ability to quote Hera Pheri, Hungama, Hulchul, Bhool Bhulaiyaa, and Garam Masala in daily life. 2000s Priyadarshan comedies are my absolute comfort zone and peak storytelling.",
+    eyebrow: "2000s Bollywood",
+    note: "I quote Hera Pheri, Hungama, Hulchul, Bhool Bhulaiyaa and Garam Masala far more often than anyone asks me to. 2000s Priyadarshan comedies are what I put on after a long day.",
   },
   {
     title: "Food & cravings",
@@ -125,7 +125,7 @@ export const lifeSections: readonly LifeSection[] = [
   {
     title: "Curiosity & research",
     eyebrow: "First-principles thinking",
-    note: "I love digging until I hit the physics of how things actually tick under the hood. Explored academic research by presenting a paper at ICSEE 2024 (MANIT Bhopal) on sustainable energy and diving into quantum hardware bottlenecks just to see what's possible.",
+    note: "I like digging until I reach the physics of how something works. I presented a paper on AI and sustainable energy at ICSEE 2024 (MANIT Bhopal), and co-wrote another on the bottlenecks in quantum hardware.",
     link: { label: "Read the research", href: "/writing" },
   },
 ];

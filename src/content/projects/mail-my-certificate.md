@@ -2,7 +2,7 @@
 title: "MailMyCertificate"
 org: "gfg-cdgi"
 descriptor: "Next.js, TypeScript, pdf-lib, Web Workers, Flask"
-summary: "Free, open-source tool that makes certificates in bulk in your browser and emails them through your own Gmail. 4.5K active users since July 2026."
+summary: "Free, open-source tool that makes certificates in bulk in your browser and emails them through your own Gmail. 4.8K active users since July 2026 and 33 stars on GitHub."
 year: "2025"
 order: 1
 category: "system"
@@ -59,15 +59,22 @@ Each PDF is saved as soon as it is ready, so finished files do not all have to s
 
 ## Results
 
+**Google Analytics, 1 July to 30 December 2026**
+
+- 4.8K active users, with 3m 03s average engagement
+- 2.8K users opened the certificate tool
+
 **Google Analytics, 1 July to 20 December 2026**
 
-- 4.5K active users, with 3m 08s average engagement
 - 2.2K users came from Google search
-- 2.7K users opened the certificate tool
 
 **Google Analytics, 1 August to 20 December 2026**
 
 - 413 users came from ChatGPT
+
+**GitHub, 30 December 2026**
+
+- 33 stars on the repository
 
 **Google Search Console, 19 September to 18 December 2026**
 
