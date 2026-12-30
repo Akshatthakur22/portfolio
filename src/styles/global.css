@@ -13,20 +13,16 @@
   --muted: #575757;
 
   /* Derived, not chosen. */
-  --faint: #595959;
+  --faint: #6b6b6b;
   --rule: color-mix(in srgb, var(--ink) 11%, transparent);
   --rule-strong: color-mix(in srgb, var(--ink) 22%, transparent);
   --accent: var(--ink);
   --accent-soft: color-mix(in srgb, var(--ink) 12%, transparent);
 
-  /*
-   * Ground blooms. Each is one of the portrait's three dominant hues taken to
-   * ~94% white: blue #679fd4 (water and sky), teal #7fc4b7 (the railing),
-   * amber #85520a (sunflowers). Pale enough that text contrast is untouched.
-   */
-  --bloom-blue: #e2eef9;
-  --bloom-teal: #eaf6f2;
-  --bloom-amber: #faf2e6;
+  /* One raised surface, as a small tone step inside the same neutral. Used by
+     the poured cards on the Life page. */
+  --surface: #f3f3f2;
+  --surface-deep: #ededeb;
 
   /*
    * The one deliberate exception to the three-colour rule: the revealed half of
@@ -37,14 +33,8 @@
    */
   --name-accent: #217163;
 
-  /*
-   * The one vibrant note, on the hero phrase that opens the quote card.
-   *
-   * The sunflowers on the shirt in the portrait, at the hue this file already
-   * samples them at. A brighter, truer sunflower was tried and measures 1.82:1
-   * against the page ground, which is unreadable as body text; this is 6.38:1.
-   */
-  --pop: #85520a;
+  /* Kept as an alias so older markup still resolves: one accent, not two. */
+  --pop: var(--name-accent);
 
   /* Written every frame by the portrait engine; used only by the tile and
      its halo, so the image can bleed a little colour without the page
@@ -61,7 +51,6 @@
   --wide: min(100% - 2.5rem, 60rem);
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --name-gradient: linear-gradient(105deg, #217163 0%, #2f6aa6 100%);
 }
 
 [data-theme="dark"] {
@@ -77,16 +66,14 @@
   --accent: #ffffff;
   --accent-soft: color-mix(in srgb, var(--ink) 15%, transparent);
 
-  --bloom-blue: #142236;
-  --bloom-teal: #112d26;
-  --bloom-amber: #2b1f10;
+  --surface: #17181d;
+  --surface-deep: #131418;
 
   --name-accent: #5eead4;
-  --pop: #f6ad55;
+  --pop: var(--name-accent);
 
   --style-bg: #16171d;
   --style-glow: #e6a73c;
-  --name-gradient: linear-gradient(105deg, #5eead4 0%, #60a5fa 100%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -103,16 +90,14 @@
     --accent: #ffffff;
     --accent-soft: color-mix(in srgb, var(--ink) 15%, transparent);
 
-    --bloom-blue: #142236;
-    --bloom-teal: #112d26;
-    --bloom-amber: #2b1f10;
+    --surface: #17181d;
+    --surface-deep: #131418;
 
     --name-accent: #5eead4;
-    --pop: #f6ad55;
+    --pop: var(--name-accent);
 
     --style-bg: #16171d;
     --style-glow: #e6a73c;
-    --name-gradient: linear-gradient(105deg, #5eead4 0%, #60a5fa 100%);
   }
 }
 
@@ -171,7 +156,7 @@ html {
 }
 
 main#main {
-  animation: fadeInUpPage 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeInUpPage 0.3s var(--ease) both;
 }
 
 body {
@@ -339,8 +324,6 @@ button {
 .name-reveal {
   position: relative;
   display: inline-block;
-  /* The hover gradient. Stops chosen to stay legible at both ends. */
-  --name-gradient: linear-gradient(105deg, #217163 0%, #2f6aa6 100%);
 }
 
 .name-reveal__name {
@@ -380,10 +363,7 @@ button {
   opacity: 1;
 }
 
-/*
- * A single gradient on hover/active, clipped to the glyphs. Defined as one token so
- * swapping it is a one-line change; direction and stops both live in the value.
- */
+/* The whole name takes the accent on hover; no gradient. */
 .name-reveal:hover .name-reveal__name,
 .name-reveal.is-active .name-reveal__name,
 .name-reveal__name:focus-visible {
@@ -421,7 +401,7 @@ button {
   line-height: 1.45;
   text-align: left;
   text-wrap: pretty;
-  box-shadow: 0 6px 20px -8px rgba(20, 18, 14, 0.22);
+  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.16);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease, transform 220ms var(--ease);
@@ -437,7 +417,7 @@ button {
 }
 
 .name-reveal--mark .name-reveal__name {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .name-reveal--mark .name-reveal__name::after {
@@ -962,6 +942,28 @@ button {
   min-width: max-content;
 }
 
+/* Project state beside a heading: a quiet label with one accent dot. */
+.note__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.note__status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--name-accent);
+}
+
 /* Tablet (768px down to 640px) — date stays on same line unless very tight */
 @media (max-width: 768px) {
   .note__heading-wrapper {
@@ -1196,7 +1198,7 @@ select,
   border: 1px solid var(--rule-strong);
   border-radius: 9px;
   background: var(--page);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 12px 30px rgb(0 0 0 / 0.09);
+  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.16);
   padding: 0.65rem 0.8rem;
   color: var(--muted);
   font-size: 0.86rem;
@@ -1334,7 +1336,7 @@ body:has(dialog[open]) {
     font-size: 0.75rem;
     font-weight: 500;
     white-space: nowrap;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: color 130ms var(--ease), background-color 130ms var(--ease);
   }
 
   .site-header .main-nav a[aria-current] {
@@ -1354,7 +1356,7 @@ body:has(dialog[open]) {
     border-radius: 8px;
     background: color-mix(in srgb, var(--ink) 3%, transparent);
     margin-bottom: 0.45rem;
-    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background 0.16s ease;
+    transition: transform 120ms var(--ease), background-color 120ms var(--ease);
   }
 
   .row__link:active {
@@ -1462,7 +1464,7 @@ body:has(dialog[open]) {
 
   a:active, button:active, .photo-tile:active {
     transform: scale(0.975);
-    transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1);
+    transition: transform 120ms var(--ease);
   }
 
   .main-nav a, .footer-links a, .see-all {
@@ -1501,16 +1503,21 @@ body:has(dialog[open]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
   min-height: 44px;
   max-width: 100%;
-  padding: 0.5rem 1.15rem;
+  padding: 0.5rem 1.25rem;
   border: 1px solid var(--rule-strong);
-  border-radius: 8px;
-  font-size: 0.92rem;
-  font-weight: 550;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 500;
   overflow-wrap: anywhere;
   text-decoration: none;
-  transition: border-color 130ms ease, opacity 130ms ease;
+  transition: border-color 130ms var(--ease), opacity 130ms var(--ease), transform 120ms var(--ease);
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .button:hover {
@@ -1541,4 +1548,9 @@ body:has(dialog[open]) {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+
+.note__status--progress::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--name-accent);
 }

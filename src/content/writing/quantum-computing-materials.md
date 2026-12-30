@@ -32,7 +32,7 @@ This research paper investigates emerging crystalline material systems—specifi
 
 ## 1. The Conventional Superconductor Bottleneck
 
-Contemporary superconducting (SC) circuits rely on Josephson junctions formed by sandwiching an ultrathin dielectric insulator (such as aluminium oxide, $\text{Al}_2\text{O}_3$) between two superconducting electrodes. While Niobium and Aluminium have enabled early multi-qubit demonstrators, their inherent physical limits increasingly constrain commercial scaling:
+Contemporary superconducting (SC) circuits rely on Josephson junctions formed by sandwiching an ultrathin dielectric insulator (such as aluminium oxide, Al₂O₃) between two superconducting electrodes. While Niobium and Aluminium have enabled early multi-qubit demonstrators, their inherent physical limits increasingly constrain commercial scaling:
 
 ```
 [ Superconducting Electrode (Nb / Al) ]
@@ -44,10 +44,10 @@ Contemporary superconducting (SC) circuits rely on Josephson junctions formed by
 
 ### Key Limitations Identified
 
-1. **Brief Coherence Lifetimes ($T_1, T_2$):** Thin-film Niobium and Aluminium interfaces exhibit dielectric two-level system (TLS) defects and surface oxide losses, causing state decoherence within microseconds and imposing intense quantum error correction (QEC) overhead.
+1. **Brief Coherence Lifetimes (T₁, T₂):** Thin-film Niobium and Aluminium interfaces exhibit dielectric two-level system (TLS) defects and surface oxide losses, causing state decoherence within microseconds and imposing intense quantum error correction (QEC) overhead.
 2. **Extreme Thermal Fragility:**
-   - **Niobium ($T_c \approx 9.2\text{ K}$):** Despite a higher critical temperature, qubit phase states remain vulnerable to micro-Kelvin thermal fluctuations.
-   - **Aluminium ($T_c \approx 1.2\text{ K}$):** Low transition temperature mandates operating temperatures near absolute zero (10–20 mK), requiring complex and expensive multi-stage dilution refrigeration.
+   - **Niobium (T<sub>c</sub> ≈ 9.2 K):** Despite a higher critical temperature, qubit phase states remain vulnerable to micro-Kelvin thermal fluctuations.
+   - **Aluminium (T<sub>c</sub> ≈ 1.2 K):** Low transition temperature mandates operating temperatures near absolute zero (10–20 mK), requiring complex and expensive multi-stage dilution refrigeration.
 3. **Cryogenic & Manufacturing Scaling Walls:** Scaling from hundreds to thousands of physical qubits creates thermal load saturation inside dilution refrigerators, accompanied by lithographic yield variability across nanoscale junctions.
 
 ---
@@ -79,28 +79,28 @@ Kagome lattices feature a two-dimensional corner-sharing triangular network geom
 
 ### B. Perovskites: Tunable Superconductivity & Dielectric Coupling
 
-Halide and oxide perovskites ($\text{ABX}_3$ crystal lattices) offer unprecedented chemical tunability and high dielectric permittivity:
+Halide and oxide perovskites (ABX₃ crystal lattices) offer unprecedented chemical tunability and high dielectric permittivity:
 
 - **Enhanced Junction Fidelity:** Strong spin-orbit coupling inside perovskite dielectric layers increases qubit gate fidelity and minimizes dielectric loss tangents.
-- **Higher Operating Temperature:** Engineered superconducting states function at temperatures substantially above aluminium’s $1.2\text{ K}$, reducing cryogenic cooling complexity.
+- **Higher Operating Temperature:** Engineered superconducting states function at temperatures substantially above aluminium’s 1.2 K, reducing cryogenic cooling complexity.
 - **Fabrication Economy:** Amenable to solution-phase and chemical vapor deposition, drastically lowering chip fabrication capital costs compared to ultrahigh vacuum e-beam lithography.
 
-### C. Miassite ($\text{Rh}_{17}\text{S}_{15}$): High Thermal Stability
+### C. Miassite (Rh₁₇S₁₅): High Thermal Stability
 
 Miassite is a naturally occurring and synthetically replicable mineral exhibiting unconventional, noncentrosymmetric superconductivity:
 
-- **Liquid Nitrogen Regime (~77 K):** Maintains superconducting state integrity near $77\text{ K}$, opening the realistic possibility of liquid nitrogen cooling instead of liquid helium dilution refrigerators.
+- **Liquid Nitrogen Regime (~77 K):** Maintains superconducting state integrity near 77 K, opening the realistic possibility of liquid nitrogen cooling instead of liquid helium dilution refrigerators.
 - **Low Thermal Noise:** Robust crystalline symmetry shields Cooper pairs from thermal fluctuations, extending qubit operational lifetimes and lowering error correction frequencies.
 
 ---
 
 ## 3. Comparative Performance Matrix
 
-| Metric | Niobium (Nb) | Aluminium (Al) | Kagome Lattices | Perovskites | Miassite ($\text{Rh}_{17}\text{S}_{15}$) |
+| Metric | Niobium (Nb) | Aluminium (Al) | Kagome Lattices | Perovskites | Miassite (Rh₁₇S₁₅) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Primary Advantage** | Industry standard, mature | Clean native oxide barrier | Topological error suppression | Tunable bandgap, low cost | $77\text{ K}$ thermal stability |
-| **Coherence Lifetime** | Short ($\mu\text{s}$) | Short ($\mu\text{s}$) | **Significantly Extended** | Extended | **Significantly Extended** |
-| **Operational Temp** | $< 100\text{ mK}$ | $10\text{--}20\text{ mK}$ | Low to intermediate | Intermediate | **Up to ~77 K (Liquid $\text{N}_2$)** |
+| **Primary Advantage** | Industry standard, mature | Clean native oxide barrier | Topological error suppression | Tunable bandgap, low cost | 77 K thermal stability |
+| **Coherence Lifetime** | Short (µs) | Short (µs) | **Significantly Extended** | Extended | **Significantly Extended** |
+| **Operational Temp** | < 100 mK | 10–20 mK | Low to intermediate | Intermediate | **Up to ~77 K (Liquid N₂)** |
 | **Error Rate** | High / TLS sensitive | Moderate to High | **Lowest (Topological)** | Moderate | Low |
 | **Cooling Infrastructure** | Multistage Dilution Fridge | Multistage Dilution Fridge | Cryogenic / intermediate | Cryocooler / intermediate | **Liquid Nitrogen Dewar** |
 | **Fabrication Scalability** | High cost, complex | Moderate cost, cleanroom | Research-grade synthesis | **High (Bulk & Solution)** | Moderate / Emerging |

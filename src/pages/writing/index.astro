@@ -17,18 +17,14 @@ const papers = (await getCollection("writing")).sort(
   <header class="page-head column">
     <PixelHeading title="Writing" section="Writing" />
     <p class="writing-intro">
-      I don&rsquo;t only build software and run operations. I also spend time understanding systems from first principles&mdash;exploring physical bottlenecks in quantum hardware and data-driven architectures for sustainable energy.
+      Two research papers I co-wrote at CDGI. One looks at new materials for quantum hardware. The other, on AI for
+      sustainable energy, I presented at ICSEE 2024 at MANIT Bhopal.
     </p>
-    <div class="writing-credibility">
-      <p><strong>About these papers:</strong> Both papers are co-authored. The paper on AI and sustainable energy was presented at ICSEE 2024 (MANIT Bhopal).</p>
-    </div>
   </header>
 
   <section class="section column" aria-labelledby="research-papers">
-    <SectionHead id="research-papers" label="Research Papers & Technical Analysis" />
-    <p class="section-note">
-      Detailed reading versions extracted directly from source research documents, structured with key findings, material comparisons, and original PDF downloads.
-    </p>
+    <SectionHead id="research-papers" label="Papers" />
+    <p class="section-note">Each one has a short summary on this site and a link to the original PDF.</p>
 
     <div class="research-grid">
       {papers.map((paper) => (
@@ -41,32 +37,11 @@ const papers = (await getCollection("writing")).sort(
 <style>
   .writing-intro {
     max-width: 65ch;
-    margin-top: 0.75rem;
+    margin-top: 0.9rem;
     color: var(--muted);
-    font-size: 1.02rem;
+    font-size: 1.03rem;
     line-height: 1.65;
     text-wrap: pretty;
-  }
-
-  .writing-credibility {
-    max-width: 65ch;
-    margin-top: 1.2rem;
-    padding: 0.85rem 1rem;
-    background: color-mix(in srgb, var(--accent-soft) 50%, transparent);
-    border-left: 2px solid var(--rule-strong);
-    border-radius: 0 6px 6px 0;
-  }
-
-  .writing-credibility p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-
-  .writing-credibility strong {
-    color: var(--ink);
-    font-weight: 600;
   }
 
   .section-note {
@@ -81,6 +56,6 @@ const papers = (await getCollection("writing")).sort(
   .research-grid {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
   }
 </style>
